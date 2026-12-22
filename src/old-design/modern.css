@@ -1,0 +1,169 @@
+/* Tailwind for the whole site. The reset is scoped to .modern so embedded widgets keep their own styles. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source './**/*.{ts,tsx}';
+
+/* Room and permission to hold a section on screen while it animates. */
+@custom-variant held (@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference));
+
+@theme {
+  --color-lime: #b8fb3c;
+  --color-ink: #151923;
+  --color-ink-soft: #202634;
+  --color-paper: #f6f8f1;
+  --color-mist: #bcc4b4;
+  --color-slate: #4a5162;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* inline: these variables are set on .modern by next/font, not on :root */
+@theme inline {
+  --font-display: var(--font-anybody), sans-serif;
+  --font-body: var(--font-instrument-sans), system-ui, sans-serif;
+}
+
+@layer base {
+  .modern,
+  .modern *,
+  .modern ::before,
+  .modern ::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  .modern {
+    font-family: var(--font-instrument-sans), system-ui, sans-serif;
+    line-height: 1.6;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    accent-color: var(--color-lime);
+  }
+  .modern :is(h1, h2, h3, h4) {
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: balance;
+  }
+  .modern .font-display {
+    font-weight: 850;
+    font-stretch: 78%;
+  }
+  .modern a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  .modern :is(ol, ul) {
+    list-style: none;
+  }
+  .modern :is(img, svg, canvas, iframe) {
+    display: block;
+    max-width: 100%;
+  }
+  .modern img {
+    height: auto;
+  }
+  .modern button {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+  }
+  .modern table {
+    border-collapse: collapse;
+  }
+  .modern summary::-webkit-details-marker {
+    display: none;
+  }
+  .modern ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  .modern :focus-visible {
+    outline: 3px solid var(--color-lime);
+    outline-offset: 3px;
+  }
+  .modern [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+body:has(> .modern) {
+  margin: 0;
+  background: var(--color-ink);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/*
+ * Thin-to-fat headlines. --f goes from 0 (hairline) to 1 (slab); the default is the finished state,
+ * so the text is complete without JavaScript. FatHeading sets --units, the width of its longest line in em.
+ */
+.fat-heading {
+  container-type: inline-size;
+  font-family: var(--font-anybody), sans-serif;
+  text-transform: uppercase;
+}
+.fat-heading > span {
+  display: block;
+  font-size: min(var(--max, 6.5rem), calc(100cqi / var(--units)));
+  line-height: 0.86;
+}
+.fat-heading .line {
+  display: block;
+  white-space: nowrap;
+}
+.fat-heading .thin {
+  font-weight: 480;
+  font-stretch: 50%;
+}
+.fat-heading .fat {
+  font-weight: calc(480 + 420 * var(--f, 1));
+  font-stretch: calc(50% + 55% * var(--f, 1));
+}
+.fat-heading.center {
+  text-align: center;
+}
+
+/* Thin until active, then fat. Small screens start heavier, because hairlines are unreadable at small sizes. */
+@layer components {
+  .swell {
+    font-family: var(--font-anybody), sans-serif;
+    font-weight: 750;
+    font-stretch: 72%;
+    transition:
+      font-weight 0.7s var(--ease-out-expo),
+      font-stretch 0.7s var(--ease-out-expo),
+      color 0.4s;
+  }
+  @media (min-width: 1024px) {
+    .swell {
+      font-weight: 320;
+      font-stretch: 50%;
+    }
+  }
+  .swell[data-on='true'],
+  .group\/row:is(:hover, :focus-within, [open]) .swell {
+    font-weight: 900;
+    font-stretch: 125%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modern *,
+  .modern ::before,
+  .modern ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,11 @@
+# View link only. Public addresses, no secrets: secrets belong in Netlify's own settings.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"
+  WORDPRESS_URL = "https://seofat.com"
+  SITE_URL = "https://seofat.com"
+  ENABLE_ANALYTICS = "false"
+  ENABLE_PREVIEW = "false"

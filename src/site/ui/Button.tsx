@@ -1,0 +1,41 @@
+'use client';
+
+import * as m from 'motion/react-m';
+import type { ReactNode } from 'react';
+
+const tones = {
+  white: { base: 'bg-white', fill: 'bg-lime', label: 'var(--color-ink)' },
+  ink: { base: 'bg-ink', fill: 'bg-white', label: 'var(--color-white)' },
+  lime: { base: 'bg-lime', fill: 'bg-white', label: 'var(--color-ink)' },
+};
+
+const sizes = { regular: 'min-h-14 px-8', small: 'min-h-12 px-6' };
+
+type Props = { href: string; children: ReactNode; tone?: keyof typeof tones; size?: keyof typeof sizes; className?: string };
+
+/** Pill link. The second color rises from below on hover or keyboard focus; the pill gives a little when pressed. */
+export function Button({ href, children, tone = 'white', size = 'regular', className = '' }: Props) {
+  return (
+    <m.a
+      href={href}
+      initial="rest"
+      animate="rest"
+      whileHover="active"
+      whileFocus="active"
+      whileTap={{ scale: 0.95 }}
+      className={`relative inline-flex items-center overflow-hidden rounded-full font-semibold whitespace-nowrap ${sizes[size]} ${tones[tone].base} ${className}`}
+    >
+      <m.span
+        aria-hidden
+        variants={{ rest: { y: '101%' }, active: { y: '0%' } }}
+        className={`absolute inset-0 ${tones[tone].fill}`}
+      />
+      <m.span
+        variants={{ rest: { color: tones[tone].label }, active: { color: 'var(--color-ink)' } }}
+        className="relative"
+      >
+        {children}
+      </m.span>
+    </m.a>
+  );
+}

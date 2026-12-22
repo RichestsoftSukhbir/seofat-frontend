@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Contact form</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      html { overflow: hidden; }
+      body { font: 16px/1.5 'Instrument Sans', system-ui, sans-serif; color: #fff; background: #151923; }
+      .card, .card-body, .container { background: none !important; padding: 0; }
+      .demo, .industry, .d-none { display: none !important; }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .row > div { min-width: 0; }
+      .row > .col-md-12, .row > .recaptcha { grid-column: 1 / -1; }
+      .row > .col-md-6:nth-of-type(3) { grid-column: 1 / -1; }
+      label { display: block; margin-bottom: 6px; font-weight: 600; }
+      .form-control { width: 100%; padding: 14px 16px; font: inherit; color: #fff; background: #202634; border: 1px solid #6c757d; border-radius: 12px; }
+      .form-control::placeholder { color: #bcc4b4; opacity: 1; }
+      .form-control:focus { outline: 3px solid #b8fb3c; outline-offset: 1px; }
+      .form-control.has-warning { border-color: #ff9d9d !important; }
+      textarea { min-height: 120px; resize: vertical; }
+      .errors { color: #ff9d9d !important; font-size: 14px; }
+      button { width: 100%; padding: 16px 24px; font: inherit; font-weight: 700; cursor: pointer; color: #151923 !important; background: #b8fb3c !important; border: 0; border-radius: 12px; }
+      button:hover { background: #fff !important; }
+      button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      .status { color: #bcc4b4; }
+      .status a { color: #b8fb3c; }
+      @media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div id="form"><p class="status" role="status">Loading form…</p></div>
+    <script>
+      const form = new URLSearchParams(location.search).get('form');
+      const page = window.parent;
+      if (page !== window) {
+        // The form reads the page address and referrer to record where the lead came from.
+        // Without this every lead would be recorded as coming from /lead-form.html.
+        const referrer = page.document.referrer;
+        Object.defineProperty(document, 'referrer', { get: () => referrer });
+        history.replaceState(null, '', page.location.pathname + page.location.search);
+        // After a successful submit the form opens the thank-you page: open it in the full window.
+        const leave = (url) => page.location.assign(url);
+        if (window.navigation) {
+          navigation.addEventListener('navigate', (event) => {
+            if (new URL(event.destination.url).pathname !== '/thank-you/') return;
+            event.preventDefault();
+            leave('/thank-you/');
+          });
+        } else {
+          addEventListener('pagehide', () => leave('/thank-you/'));
+        }
+        new ResizeObserver(() => {
+          frameElement.style.height = document.body.scrollHeight + 8 + 'px';
+        }).observe(document.body);
+      }
+      function failed() {
+        document.getElementById('form').innerHTML =
+          '<p class="status">The form could not load. Email <a href="mailto:info@seofat.com" target="_top">info@seofat.com</a> or call <a href="tel:+16234040002" target="_top">+1 (623) 404-0002</a>.</p>';
+      }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" onerror="failed()"></script>
+    <script>
+      if (window.jQuery) {
+        jQuery
+          .get('https://rrrforms.com/api/dynamic.js', { fds: form })
+          .done((html) => {
+            // rrrforms.com answers with a plain message when this domain is not on its allow list
+            if (/<form/i.test(html)) jQuery('#form').empty().append(html);
+            else failed();
+          })
+          .fail(failed);
+      }
+    </script>
+  </body>
+</html>

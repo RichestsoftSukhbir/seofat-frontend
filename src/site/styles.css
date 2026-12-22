@@ -1,0 +1,241 @@
+/* Styles for the new design only. The old designs have their own in src/old-design/modern.css. */
+@import "tailwindcss" source(none);
+@source "./";
+@source "../app/(site)";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Anton for headlines, Google Sans Flex for everything people read. */
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-text: var(--font-google-sans-flex), system-ui, sans-serif;
+}
+
+@theme {
+  /* From the SEOFAT logo */
+  --color-lime: #b8fb3c;
+  --color-ink: #151923;
+
+  /* Paper cards in the hero picture */
+  --color-coral: #f3705f;
+  --color-sun: #f2b63c;
+  --color-sky: #5bb5dd;
+
+  /* Headlines (Anton). Sizes grow with the screen. */
+  --text-giant: clamp(4.25rem, 15vw, 19rem);
+  --text-giant--line-height: 0.98;
+  --text-mega: clamp(4.25rem, 10.5vw, 13rem);
+  --text-mega--line-height: 0.98;
+  /* Limited by height too, so the homepage hero fits short laptop screens */
+  --text-hero: clamp(3.75rem, min(7.4vw, 15.5svh), 10rem);
+  --text-hero--line-height: 1;
+  --text-title: clamp(3.25rem, 7vw, 8.5rem);
+  --text-title--line-height: 1;
+  --text-heading: clamp(2.25rem, 4vw, 4.5rem);
+  --text-heading--line-height: 1.06;
+
+  /* Reading text (Google Sans Flex) */
+  --text-subhead: clamp(1.375rem, 1.8vw, 2rem);
+  --text-subhead--line-height: 1.25;
+  --text-lead: clamp(1.1875rem, 1.4vw, 1.5rem);
+  --text-lead--line-height: 1.5;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* The header bar arrives as a thin line and gets fat. Pure CSS, so it needs no JavaScript to finish. */
+@media (prefers-reduced-motion: no-preference) {
+  .header-bar {
+    animation: get-fat 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* Footer logo: the solid letters rise into their outlines with the scroll. No JavaScript needed. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-stage {
+      view-timeline: --logo block;
+    }
+    .logo-letter {
+      animation: logo-rise cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-timeline: --logo;
+    }
+  }
+}
+
+@keyframes logo-rise {
+  from {
+    transform: translateY(130px);
+  }
+}
+
+/* The sign behind the contact form: each letter's light flickers on once the sign is in view. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .sign:not([data-seen]) .sign-light {
+    opacity: 0;
+  }
+  .sign[data-seen] .sign-light {
+    animation: sign-on 0.7s linear var(--wait) backwards;
+  }
+}
+
+@keyframes sign-on {
+  0%,
+  14%,
+  34%,
+  58% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.7;
+  }
+  24% {
+    opacity: 0.35;
+  }
+  46% {
+    opacity: 0.9;
+  }
+  72%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Letters typed into the contact form: they jump in thin and lime, and land fat and white. */
+.typed-letter {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .typed-letter {
+    transform-origin: 50% 85%;
+    animation: type-letter 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+  }
+}
+
+@keyframes type-letter {
+  from {
+    transform: translateY(70%) scale(0.3) rotate(14deg);
+    opacity: 0;
+    color: var(--color-lime);
+  }
+  55% {
+    color: var(--color-lime);
+  }
+}
+
+/* The contact pop-up opens from a thin line to its full size. */
+@media (prefers-reduced-motion: no-preference) {
+  .contact-dialog {
+    animation: open-fat 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .contact-dialog::backdrop {
+    animation: fade-in 0.3s ease-out;
+  }
+}
+
+@keyframes open-fat {
+  from {
+    clip-path: inset(49.5% 12% round 1.5rem);
+  }
+  to {
+    clip-path: inset(0 0 round 1.5rem);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Headline lines come up one after the other when the page opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise > span {
+    animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .rise > span:nth-child(2) {
+    animation-delay: 0.09s;
+  }
+  .rise > span:nth-child(3) {
+    animation-delay: 0.18s;
+  }
+}
+
+/* RevealHeadline: letters rise out of their own line, one after the other. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .letters-word {
+    display: inline-block;
+    white-space: nowrap;
+    /* Room for the comma and the full stop, without changing the line height. */
+    padding-block: 0.08em;
+    margin-block: -0.08em;
+    overflow: clip;
+  }
+  .letters-word > span {
+    display: inline-block;
+    translate: 0 115%;
+    rotate: 8deg;
+    transform-origin: 0 100%;
+    transition:
+      translate 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      rotate 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--i) * 28ms);
+  }
+  .letters[data-seen] .letters-word > span {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  /* Search bars in the industries section: the text is typed. */
+  .typed {
+    clip-path: inset(0 100% 0 0);
+  }
+  [data-seen] > .typed {
+    clip-path: inset(0);
+    transition: clip-path 1s steps(16) 0.25s;
+  }
+}
+
+/* Panels in the banner. Only upwards, so they never sink into the hand below. */
+@keyframes hover-in-air {
+  to {
+    transform: translateY(-3.5%);
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 60%;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    translate: 0 0;
+    clip-path: inset(-10% -10% -10% -10%);
+  }
+}
+
+@keyframes get-fat {
+  from {
+    clip-path: inset(48% 42% round 2rem);
+  }
+  to {
+    clip-path: inset(0 0 round 1.75rem);
+  }
+}
