@@ -49,12 +49,12 @@ export const navigation: NavGroup[] = [
     card: { color: 'coral', icon: 'store-04', line: 'Your customers search in their own words. We learn them.', button: 'Plan my market' },
     links: [
       ['Casino', '/seo-for-casino/', 'For licensed operators, when ads are off the table.', 'cards-01'],
+      ['Adult SEO', '/adult-seo-services-agency/', 'Ads say no. Search is still open.', 'fire'],
       ['Lawyer', '/lawyer-seo-services/', 'Be found before the other firm picks up.', 'justice-scale-01'],
       ['Hospitality', '/hospitality-seo-agency/', 'More direct bookings, fewer commissions.', 'hotel-bell'],
       ['Crypto', '/crypto-seo-agency/', 'Trust first. Traffic second.', 'bitcoin-01'],
       ['Education', '/education-marketing-services/', 'Students compare. Be on the shortlist.', 'mortarboard-01'],
       ['Healthcare', '/healthcare-seo-services/', 'Careful content for careful decisions.', 'stethoscope'],
-      ['Adult SEO', '/adult-seo-services-agency/', 'Ads say no. Search is still open.', 'fire'],
       ['Real Estate', '/real-estate-seo/', 'From first search to final viewing.', 'real-estate-01'],
       ['Dental', '/dental-seo-services/', 'Fill the chair from the map.', 'dental-tooth'],
       ['Plumbing', '/plumbing-seo-services/', 'A burst pipe never scrolls to page two.', 'gas-pipe'],
@@ -79,10 +79,10 @@ export const navigation: NavGroup[] = [
   },
   {
     label: 'Lead Generation',
-    card: { color: 'white', icon: 'magnet-01', line: 'Traffic is nice. Enquiries pay the bills.', button: 'Plan my leads' },
+    card: { color: 'white', icon: 'magnet-01', line: 'Traffic is nice. Inquiries pay the bills.', button: 'Plan my leads' },
     links: [
       ['Healthcare Lead Generation', '/healthcare-lead-generation/', 'Reach patients who are ready to book.', 'hospital-01'],
-      ['Education Lead Generation', '/education-lead-generation/', 'Enquiries from students who mean it.', 'school'],
+      ['Education Lead Generation', '/education-lead-generation/', 'Inquiries from students who mean it.', 'school'],
       ['Lawyer Lead Generation', '/lawyer-lead-generation/', 'Cases you want, not just calls.', 'legal-hammer'],
       ['Real Estate Lead Generation', '/real-estate-lead-generation/', 'Buyers and sellers, before the listing.', 'real-estate-02'],
       ['Lead generation Packages', '/lead-generation-packages/', 'Pick a size. Know what’s inside.', 'package-open'],

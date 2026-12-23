@@ -26,6 +26,7 @@ export function Stats() {
           if (!move) return;
           const stage = root.current!.querySelector<HTMLElement>('[data-stage]')!;
           const size = wide ? 1 : 0;
+          // Phones: shorter, and the cards set off while the section is still coming up.
           const held = { trigger: root.current, start: 'top top', end: 'bottom bottom', invalidateOnRefresh: true };
 
           gsap.utils.toArray<HTMLElement>('[data-card]', root.current).forEach((card, index) => {
@@ -34,7 +35,7 @@ export function Stats() {
             const travel = stat.travel[size];
             const y = (percent: number) => () => (percent / 100) * stage.offsetHeight;
             gsap
-              .timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { ...held, scrub: stat.delay } })
+              .timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { ...held, start: wide ? 'top top' : 'top 15%', scrub: stat.delay } })
               .fromTo(card, { y: y(start) }, { y: y(start - travel) }, 0)
               .fromTo(card.querySelector('[data-photo]'), { yPercent: -7 }, { yPercent: 7 }, 0)
               // First the photo, then the number, then the label.
@@ -58,7 +59,7 @@ export function Stats() {
   );
 
   return (
-    <section ref={root} className="relative bg-ink text-white motion-safe:h-[340svh]">
+    <section ref={root} className="relative bg-ink text-white motion-safe:h-[240svh] motion-safe:lg:h-[340svh]">
       <div data-stage className="motion-safe:sticky motion-safe:top-0 motion-safe:h-svh motion-safe:overflow-clip">
         <div
           data-title

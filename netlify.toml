@@ -8,4 +8,4 @@
   WORDPRESS_URL = "https://seofat.com"
   SITE_URL = "https://seofat.com"
   ENABLE_ANALYTICS = "false"
-  ENABLE_PREVIEW = "false"
+  ENABLE_PREVIEW = "true"

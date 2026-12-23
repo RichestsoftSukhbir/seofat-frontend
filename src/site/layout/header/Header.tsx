@@ -107,7 +107,7 @@ export function Header() {
           onBlur={(event) => {
             if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeAll();
           }}
-          className={`header-bar pointer-events-auto flex flex-col overflow-hidden rounded-[1.75rem] transition-colors duration-500 max-lg:w-full! ${open ? 'bg-ink' : top ? 'bg-ink/0' : 'bg-ink/80 backdrop-blur-lg'}`}
+          className={`header-bar pointer-events-auto flex flex-col overflow-hidden rounded-[1.75rem] transition-colors duration-500 max-lg:w-full! ${open ? 'bg-ink' : top ? 'bg-ink/0' : 'bg-ink/95 lg:bg-ink/80 lg:backdrop-blur-lg'}`}
         >
           <div className="flex shrink-0 items-center justify-between p-2 pl-5">
             <a href="/" aria-label="SEOFAT home" className="shrink-0 py-2 pr-4">

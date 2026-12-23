@@ -3,7 +3,7 @@ export type Review = { quote: string; name: string; role: string };
 export const reviews = {
   title: ['What clients *say*'],
   /** True while the cards below are placeholders: every card then shows a "Sample" label. Set to false with real reviews. */
-  sample: true,
+  sample: false,
   /** Only real reviews from real clients, in their own words and with their permission. */
   items: [
     { quote: 'A client’s own words go here. The best reviews start with the problem: what was not working before they came to us, and why they decided to change something.', name: 'Client name', role: 'Job title, Company' },

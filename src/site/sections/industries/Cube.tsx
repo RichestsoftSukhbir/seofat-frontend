@@ -2,42 +2,17 @@
 
 import { useSectionMotion } from '@/site/ui/useSectionMotion';
 import { gsap } from 'gsap';
-import { useRef } from 'react';
+import { type RefObject, useRef } from 'react';
+import { facing, photoFor } from './sides';
 
-
-/** Where each photo sits on the cube, in the order of TURNS. */
+/** Where each side sits on the cube. */
 const SIDES = ['', 'rotateX(90deg)', 'rotateY(90deg)', 'rotateY(90deg) rotateX(-90deg)', 'rotateY(180deg)', 'rotateY(270deg)'];
 
-/** How the cube stands when side 1 to 6 faces the visitor: down, across, up, across, sideways. */
-export const TURNS = [
-  { x: 0, y: 0 },
-  { x: -90, y: 0 },
-  { x: 0, y: -90 },
-  { x: 90, y: -90 },
-  { x: 0, y: -180 },
-  { x: 0, y: -270 },
-];
-
-/** Which way each photo looks when the cube is not turned: [right, down, towards the visitor]. */
-const LOOKS = [
-  [0, 0, 1],
-  [0, -1, 0],
-  [1, 0, 0],
-  [0, 1, 0],
-  [0, 0, -1],
-  [-1, 0, 0],
-];
-
-const turn = (a: number, b: number, degrees: number) => {
-  const [sin, cos] = [Math.sin((degrees * Math.PI) / 180), Math.cos((degrees * Math.PI) / 180)];
-  return [a * cos - b * sin, a * sin + b * cos];
-};
-
 /**
- * A cube of six photos. Industries.tsx turns [data-turn-x] and [data-turn-y] with the scroll;
+ * A cube of photos. A side that is turned away gets the photo it needs next, so there can be more photos than sides. Industries.tsx turns [data-turn-x] and [data-turn-y] with the scroll;
  * here it can be grabbed and spun. It never moves with the mouse alone.
  */
-export function Cube({ images }: { images: string[] }) {
+export function Cube({ images, place }: { images: string[]; place: RefObject<number> }) {
   const root = useRef<HTMLDivElement>(null);
 
   useSectionMotion(
@@ -50,6 +25,8 @@ export function Cube({ images }: { images: string[] }) {
       const shades = gsap.utils.toArray<HTMLElement>('[data-shade]', root.current);
       const turnX = root.current!.querySelector('[data-turn-x]')!;
       const turnY = root.current!.querySelector('[data-turn-y]')!;
+      const photos = shades.map((element) => element.parentElement!.querySelector('img')!);
+      const shown = SIDES.map((_, index) => index);
       let before = '';
       const shade = () => {
         const angles = [
@@ -62,11 +39,13 @@ export function Cube({ images }: { images: string[] }) {
         if (now === before) return;
         before = now;
         shades.forEach((element, index) => {
-          let [right, down, front] = LOOKS[index];
-          [front, right] = turn(front, right, angles[0]);
-          [down, front] = turn(down, front, angles[1]);
-          [down, front] = turn(down, front, angles[2]);
-          [front, right] = turn(front, right, angles[3]);
+          const front = facing(index, angles);
+          const next = photoFor(index, place.current, images.length);
+          // Normally changed while nobody can see it. The second case is for very fast scrolling.
+          if (next !== shown[index] && (front < 0 || front > 0.6)) {
+            shown[index] = next;
+            photos[index].src = images[next];
+          }
           element.style.opacity = String(0.7 * (1 - Math.max(0, front)));
         });
       };
@@ -74,6 +53,8 @@ export function Cube({ images }: { images: string[] }) {
       let grab: { id: number; x: number; y: number } | null = null;
 
       const down = contextSafe!((event: PointerEvent) => {
+        // On small screens a swipe rolls the cube together with the cards: roll.ts.
+        if (innerWidth < 1024) return;
         grab = { id: event.pointerId, x: event.clientX, y: event.clientY };
         root.current!.setPointerCapture(event.pointerId);
       });
@@ -108,7 +89,7 @@ export function Cube({ images }: { images: string[] }) {
       <div data-lean className="size-full transform-3d">
         <div data-turn-x className="size-full transform-3d">
           <div data-turn-y className="relative size-full transform-3d">
-            {images.map((image, index) => (
+            {images.slice(0, SIDES.length).map((image, index) => (
               <div key={image} className="absolute inset-0 backface-hidden" style={{ transform: `${SIDES[index]} translateZ(calc(var(--cube) / 2))` }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={image} alt="" loading="lazy" decoding="async" draggable={false} className="size-full object-cover" />

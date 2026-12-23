@@ -10,7 +10,7 @@ const field = 'block w-full rounded-none border-b border-white/25 bg-transparent
 const line = 'pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-bottom scale-y-0 rounded-full bg-lime transition-transform duration-300 ease-out peer-focus:scale-y-100 motion-reduce:transition-none';
 
 /** The contact form. Used in the last section of the page and in the pop-up. */
-export function ContactForm() {
+export function ContactForm({ button = contact.button }: { button?: string }) {
   const [state, action, sending] = useActionState<RequestState, FormData>(sendRequest, { status: 'idle' });
   const form = useRef<HTMLFormElement>(null);
   const answer = useRef<HTMLDivElement>(null);
@@ -82,7 +82,7 @@ export function ContactForm() {
           className="group relative min-h-14 cursor-pointer overflow-hidden rounded-full bg-lime px-9 font-semibold text-ink transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:scale-95"
         >
           <span aria-hidden className="absolute inset-0 translate-y-[101%] bg-white transition-transform duration-300 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0" />
-          <span className="relative">{sending ? 'Sending…' : contact.button}</span>
+          <span className="relative">{sending ? 'Sending…' : button}</span>
         </button>
         <div role="alert" className="text-base">
           {state.status === 'failed' && (

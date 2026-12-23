@@ -19,10 +19,10 @@ export const hero = {
 export const heroCards: ServiceCardData[] = [
   { name: 'PPC ads', picture: 'ppc', big: 0.34, href: '/ppc-services/', color: 'sky', left: 85, size: 0.85, start: 0.3, time: 0.36, turn: [-14, 10], sway: -35 },
   { name: 'Local SEO', picture: 'local', big: 0.34, href: '/local-seo-services/', color: 'white', left: 5, size: 0.95, start: 0.29, time: 0.37, turn: [12, -8], sway: 25 },
-  { name: 'Content marketing', picture: 'content', big: 0.25, href: '/content-marketing-services/', color: 'sun', left: 71, size: 1, start: 0.24, time: 0.36, turn: [-10, 14], sway: 70 },
-  { name: 'Ecommerce SEO', picture: 'ecommerce', big: 0.176, href: '/ecommerce-seo-services/', color: 'coral', left: 23, size: 1.15, start: 0.27, time: 0.35, turn: [16, -12], sway: -35 },
+  { name: 'Lead generation', picture: 'leads', big: 0.42, href: '/lead-generation-packages/', color: 'sun', left: 71, size: 1, start: 0.24, time: 0.36, turn: [-10, 14], sway: 70 },
+  { name: 'Casino SEO', picture: 'casino', big: 0.29, href: '/seo-for-casino/', color: 'coral', left: 23, size: 1.15, start: 0.27, time: 0.35, turn: [16, -12], sway: -35 },
   { name: 'AI SEO', picture: 'ai', big: 0.34, href: '/ai-seo-agency/', color: 'lime', left: 41, size: 1.3, start: 0.37, time: 0.29, turn: [-18, 8], sway: -20 },
-  { name: 'Technical SEO', picture: 'technical', big: 0.21, href: '/technical-seo-services/', color: 'white', left: 8, size: 1.5, start: 0.44, time: 0.26, turn: [10, -16], sway: 60 },
+  { name: 'Adult SEO', picture: 'adult', big: 0.34, href: '/adult-seo-services-agency/', color: 'white', left: 8, size: 1.5, start: 0.44, time: 0.26, turn: [10, -16], sway: 60 },
 ];
 
 /** Banner after the services. */

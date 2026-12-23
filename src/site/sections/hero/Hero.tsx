@@ -91,7 +91,7 @@ export function Hero() {
   );
 
   return (
-    <section ref={root} className="relative bg-ink text-white [--w:max(100vw,177.78svh)] motion-safe:h-[560svh]">
+    <section ref={root} className="relative bg-ink text-white [--w:max(100vw,177.78svh)] motion-safe:h-[370svh] motion-safe:md:h-[560svh]">
       <div className="motion-safe:sticky motion-safe:top-0 motion-safe:h-svh motion-safe:overflow-hidden">
         <div className="relative h-svh overflow-hidden">
           <div data-stage className={stage}>

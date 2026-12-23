@@ -1,5 +1,7 @@
 export type Question = { question: string; answer: string };
 
+export type FaqContent = { title: string[]; questions: Question[]; more?: { text: string; button: string } };
+
 export const faq = {
   title: ['Frequently asked *questions*'],
   /** Neon sign from unsplash.com (free licence), photo-1599508704512-2f19efd1e35f. Recoloured from red to our lime. */
@@ -33,7 +35,7 @@ export const faq = {
     {
       question: 'Should I choose SEO or Google Ads?',
       answer:
-        'Ads can bring visitors this week, but they stop when the budget stops. SEO takes longer and keeps working after a page is published. Many businesses use both: ads for quick enquiries, and SEO to depend less on paid clicks over time.',
+        'Ads can bring visitors this week, but they stop when the budget stops. SEO takes longer and keeps working after a page is published. Many businesses use both: ads for quick inquiries, and SEO to depend less on paid clicks over time.',
     },
     {
       question: 'Do you work with businesses like mine?',
@@ -41,6 +43,5 @@ export const faq = {
         'We work with small businesses, B2B companies and enterprises. Our industries include law firms, healthcare, real estate, hospitality, crypto, online stores, licensed casinos and local trades. If yours is not on the list, ask us, and we will tell you honestly if we are a good fit.',
     },
   ] satisfies Question[] as Question[],
-  more: 'Your question is not here?',
-  button: 'Ask us',
+  more: { text: 'Your question is not here?', button: 'Ask us' },
 };

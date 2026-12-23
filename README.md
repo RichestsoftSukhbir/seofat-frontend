@@ -20,37 +20,36 @@ npm run build && npm start
 ```
 src/
   app/                 Addresses only. Each folder is a URL.
-    (site)/            New design: / (homepage) and /style/
-    preview/           /preview/ shows the old designs
-    [...path]/         Every other address: asks WordPress which design to use
+    (site)/            All pages, inside header and footer: / (homepage), /style/, preview/ (list of page designs), [...path]/ (every other address: asks WordPress which design to use)
     api/               Sitemap, design list and refresh for WordPress
-  site/                NEW DESIGN. Everything we build now goes here.
+  site/                The design. Everything we build goes here.
     styles.css         Fonts, sizes, colors
     ui/                Small reusable parts: Headline, Button, Icon, ServicePicture (the moving drawing of each service). icon-names.ts lists the Hugeicons in use
     layout/            Around every page: header, smooth scrolling, the blur at the bottom of the screen (PageBlur.tsx), motion settings, footer/ (dark, with the giant logo whose letters rise with the scroll, CSS only)
     contact/           The contact form, its pop-up (every link to /contact-us/ opens it) and send-request.ts, which passes messages on to CONTACT_FORM_URL
-    sections/          One folder per page section. hero/ is the homepage opening (scene/man.ts: the living photo and the eye, scene/storm.ts: the paper notes, cut out of the original picture into hero-notes.avif, ServiceCard.tsx: the cards you can throw), services/ is the sideways row of photo cards (photos open while scrolling), look-closer/ the banner after it, stats/ the numbers that float up at different speeds, journey/ the four steps from search to sale as stepped bars, where the open one grows and fills with a photo (StepBar.tsx), industries/ the photo cube that stays in place and can be spun by hand (Cube.tsx) while glass cards and typed search bars scroll past it (IndustryCard.tsx), why/ the giant "Why choose SEOFAT?" with the office photo, page-one/ the blue banner where the first search result is printed out of a laptop, rules/ three cards that grow from thin to fat, team/ the whole team in front of the headline, reviews/ pile of review cards that opens into a slider, faq/ questions beside a neon question mark, contact/ the form
+    sections/          One folder per page section. hero/ is the homepage opening (scene/man.ts: the living photo and the eye, scene/storm.ts: the paper notes, cut out of the original picture into hero-notes.avif, ServiceCard.tsx: the cards you can throw), services/ is the sideways row of photo cards (photos open while scrolling), look-closer/ the banner after it, stats/ the numbers that float up at different speeds, cases/ projects by industry in a ring of bent cards around a 3D figure (useRing.ts turns the ring; scene/ draws it: cards.ts, figures.ts with the chips, heart and magnet, dust.ts for the change between them; CaseDetails.tsx has the texts and rolling numbers; names, texts, results and own pictures in content/cases.ts), studio/ the look into our room, journey/ the four steps from search to sale as stepped bars, where the open one grows and fills with a photo (StepBar.tsx), industries/ the photo cube that stays in place and can be spun by hand (Cube.tsx; sides.ts: which photo is on which side; roll.ts: the short version for phones) while glass cards and typed search bars scroll past it (IndustryCard.tsx), why/ the giant "Why choose SEOFAT?" with the office photo, page-one/ the blue banner where the first search result is printed out of a laptop, rules/ three cards that grow from thin to fat, team/ the team as ID badges on lanyards that swing, can be thrown and turned around (swing.ts has the physics), reviews/ pile of review cards that opens into a slider, faq/ questions beside a neon question mark, contact/ the form
+    casino/            The casino pages. types.ts lists every section with what it is good for, sections/ has one file per section (ten-seats/ is the 3D opening), parts/ the chips, cards, suits and the wheel, content/ one file per page, CasinoPage.tsx puts them together. FAQ and form come from the homepage
     content/           Text and links, kept apart from design. navigation.ts is the menu, home.ts the homepage
-  old-design/          First homepage, casino and marketing automation. Kept, not changed.
   templates/index.ts   Designs WordPress can pick
   lib/                 WordPress and SEO connection
   components/          Analytics
 public/                Images and other files served as they are
 scripts/avif.mjs       Turns a picture into AVIF. All pictures in the new design are AVIF
+scripts/casino-red.mjs Gives photos the red light of the casino pages
 scripts/icons.mjs      Downloads the icons listed in icon-names.ts (run it after adding one)
-scripts/stills/        Renders the old design's banner pictures from 3D
 ```
 
-Rules: the new design never imports from `old-design`. Styling is Tailwind only. Scroll animation uses GSAP; hover, menus and other interface movement use Motion. For speed: sections below the first screen use `useSectionMotion` instead of `useGSAP`, and Motion is only used as `m.div`, never `motion.div`. Measure speed on a production build (`npm run build`, `npm start`), not on `npm run dev`.
+Rules: styling is Tailwind only. Scroll animation uses GSAP; hover, menus and other interface movement use Motion. For speed: sections below the first screen use `useSectionMotion` instead of `useGSAP`, and Motion is only used as `m.div`, never `motion.div`. Measure speed on a production build (`npm run build`, `npm start`), not on `npm run dev`.
 
-## Old design: add a page to a category
+## Add a casino page
 
-1. Copy a file in `src/old-design/category/content/<category>/` and change its text. `src/old-design/category/types.ts` explains every section; use the ones the content needs, in any order.
-2. Add one line to `src/templates/index.ts`. The key is stored by WordPress, so don't rename it later.
-3. Check it at `/preview/<key>/`.
-4. In WordPress, create the page, choose "Next.js: …" under Template, and fill in Yoast. Choose an old template again to switch back.
+1. Copy a file in `src/site/casino/content/` and fill in the page's words, exactly as on the live page plus the changes in the content sheet (its tabs only list changes). Words between `*stars*` in a title are lime.
+2. Choose sections from `src/site/casino/types.ts`, in an order that tells this page's story. So that pages don't feel the same: give each page its own opening and one big moment, and don't repeat those of a page it links to. If nothing fits, add a section.
+3. Add one line to `src/templates/index.ts`. The key is stored by WordPress, so don't rename it later.
+4. Check it at `/preview/<key>/`.
+5. In WordPress, create the page, choose "Next.js: …" under Template, and fill in Yoast.
 
-In headlines, words between `*stars*` are set fat.
+Other categories (adult, …) get their own folder beside `casino/`, with their own sections.
 
 WordPress side: `wp-content/mu-plugins/seofat-headless.php` and the constants listed at its top, in `wp-config.php`.
 

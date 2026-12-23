@@ -3,6 +3,7 @@ import * as m from 'motion/react-m';
 import { useState } from 'react';
 import { navigation } from '@/site/content/navigation';
 import { Button } from '@/site/ui/Button';
+import { Icon } from '@/site/ui/Icon';
 
 /** Full-screen menu on small screens: giant labels that open to their links. */
 export function PhoneMenu({ onNavigate }: { onNavigate: () => void }) {
@@ -27,9 +28,13 @@ export function PhoneMenu({ onNavigate }: { onNavigate: () => void }) {
               type="button"
               aria-expanded={open === label}
               onClick={() => setOpen(open === label ? null : label)}
-              className={`w-full py-4 text-left font-display text-[clamp(2.5rem,12vw,4.5rem)] leading-none uppercase transition-colors ${open === label ? 'text-lime' : ''}`}
+              className={`flex w-full items-center justify-between gap-4 py-4 text-left font-display text-[clamp(2.5rem,12vw,4.5rem)] leading-none uppercase transition-colors ${open === label ? 'text-lime' : ''}`}
             >
               {label}
+              {/* Points down, and up while the links are open. */}
+              <span className={`grid size-11 shrink-0 place-items-center rounded-full transition-colors duration-300 ${open === label ? 'bg-lime text-ink' : 'bg-white/10 text-white'}`}>
+                <Icon name="arrow-up-right-01" className={`size-6 transition-transform duration-300 ${open === label ? '-rotate-45' : 'rotate-135'}`} />
+              </span>
             </button>
             <AnimatePresence initial={false}>
               {open === label && (
@@ -42,8 +47,9 @@ export function PhoneMenu({ onNavigate }: { onNavigate: () => void }) {
                 >
                   {links.map(([name, href]) => (
                     <li key={href} className="last:pb-4">
-                      <a href={href} onClick={onNavigate} className="block py-2.5 text-white/80 active:text-lime">
+                      <a href={href} onClick={onNavigate} className="flex items-center justify-between gap-4 py-2.5 pr-3 text-white/80 active:text-lime">
                         {name}
+                        <Icon name="arrow-up-right-01" className="size-5 shrink-0 text-white/50" />
                       </a>
                     </li>
                   ))}

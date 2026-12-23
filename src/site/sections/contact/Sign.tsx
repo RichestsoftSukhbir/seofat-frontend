@@ -1,6 +1,7 @@
 'use client';
 
-import { type CSSProperties, useEffect, useRef } from 'react';
+import { type CSSProperties, useRef } from 'react';
+import { useSeen } from '@/site/ui/useSeen';
 
 /** Light of each letter, cut from the picture with the sign switched on: place and size in % of the picture, and when it switches on (seconds). */
 const lights = [
@@ -20,19 +21,7 @@ const lights = [
 export function Sign() {
   const root = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const element = root.current!;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        element.dataset.seen = '';
-        observer.disconnect();
-      },
-      { threshold: 0.55 },
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+  useSeen(root, 0.55);
 
   return (
     <div

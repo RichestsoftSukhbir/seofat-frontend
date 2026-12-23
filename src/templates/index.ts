@@ -1,6 +1,5 @@
 import { type ComponentType, createElement } from 'react';
-import { CategoryPage } from '@/old-design/category/CategoryPage';
-import type { CategoryContent } from '@/old-design/category/types';
+import type { CasinoContent } from '@/site/casino/types';
 
 export type Template = {
   /** Label shown in the WordPress "Template" dropdown. */
@@ -8,27 +7,21 @@ export type Template = {
   load: () => Promise<{ default: ComponentType }>;
 };
 
-/** A page of a category: the shared design filled with one content file. */
-const category = (name: string, load: () => Promise<{ default: CategoryContent }>): Template => ({
-  name,
+/** A casino page: the casino sections filled with one content file. */
+const casino = (name: string, load: () => Promise<{ default: CasinoContent }>): Template => ({
+  name: `Casino: ${name}`,
   load: async () => {
-    const { default: content } = await load();
-    return { default: () => createElement(CategoryPage, { content }) };
+    const [{ CasinoPage }, { default: content }] = await Promise.all([import('@/site/casino/CasinoPage'), load()]);
+    return { default: () => createElement(CasinoPage, { content }) };
   },
 });
 
 /**
  * Every design an editor can pick in WordPress. The key is what WordPress stores on the page,
  * so do not rename a key that is in use. A key must differ from the old theme's file names (no ".php").
+ * The homepage is not here, it has its own address: src/app/(site)/page.tsx
  */
 export const templates: Record<string, Template> = {
-  home: { name: 'Home', load: () => import('@/old-design/home/Home') },
-  'casino/seo-for-casino': category(
-    'Casino: Casino SEO services',
-    () => import('@/old-design/category/content/casino/seo-for-casino'),
-  ),
-  'marketing-automation-agency': {
-    name: 'Marketing Automation Agency',
-    load: () => import('@/old-design/marketing-automation/MarketingAutomation'),
-  },
+  'casino/igaming-seo-services': casino('iGaming SEO services', () => import('@/site/casino/content/igaming-seo-services')),
+  'casino/seo-for-casino': casino('Casino SEO services', () => import('@/site/casino/content/seo-for-casino')),
 };

@@ -205,7 +205,83 @@ function Technical({ front }: Props) {
   );
 }
 
-const pictures = { ppc: Ppc, local: Local, content: Content, ecommerce: Ecommerce, ai: Ai, technical: Technical };
+/** Two playing cards. The chip jumps and turns over. */
+function Casino({ front }: Props) {
+  const spade = 'M0-13C7-6 13-2 13 4a6 6 0 0 1-11 3c0 3 1 5 4 7H-6c3-2 4-4 4-7a6 6 0 0 1-11-3c0-6 6-10 13-17z';
+  return (
+    <>
+      <m.g variants={{ rest: { rotate: -10 }, active: { rotate: -18, transition: { type: 'spring', stiffness: 160, damping: 9 } } }} style={{ ...lifted, originX: 0.5, originY: 1 }}>
+        <rect x="24" y="8" width="66" height="94" rx="8" fill={INK} stroke="#fff" strokeWidth="4" />
+        <path d="m57 34 14 21-14 21-14-21z" fill="var(--color-coral)" />
+      </m.g>
+      <m.g variants={{ rest: { rotate: 7 }, active: { rotate: 15, transition: { type: 'spring', stiffness: 160, damping: 9 } } }} style={{ ...lifted, originX: 0.5, originY: 1 }}>
+        <rect x="62" y="8" width="66" height="94" rx="8" fill="#fff" stroke={INK} strokeWidth="2.5" />
+        <text x="69" y="29" fontSize="19" fill={INK} style={{ fontFamily: 'var(--font-display)' }}>A</text>
+        <path d={spade} fill={INK} transform="translate(95 56) scale(1.5)" />
+      </m.g>
+      <m.g style={front}>
+        <m.g variants={{ rest: { y: 0, scaleX: 1 }, active: { y: [0, -30, 0, -5, 0], scaleX: [1, 0.1, 1, 0.1, 1], transition: { duration: 0.9 } } }} style={lifted}>
+          <circle cx="128" cy="86" r="25" fill="var(--color-lime)" stroke={INK} strokeWidth="2.5" />
+          <circle cx="128" cy="86" r="20" fill="none" stroke={INK} strokeWidth="6" strokeDasharray="10.5 10.44" />
+          <circle cx="128" cy="86" r="13" fill="#fff" stroke={INK} strokeWidth="2.5" />
+        </m.g>
+      </m.g>
+    </>
+  );
+}
+
+/** An 18+ sign at the door. Its tube flickers on, and the key card swings. */
+function Adult({ front }: Props) {
+  return (
+    <>
+      <g style={lifted}>
+        <rect x="22" y="2" width="106" height="106" rx="26" fill={INK} />
+      </g>
+      <m.g variants={{ rest: { opacity: 1 }, active: { opacity: [1, 0.15, 0.8, 0.1, 1], transition: { duration: 0.7, times: [0, 0.15, 0.35, 0.5, 1] } } }}>
+        <circle cx="75" cy="55" r="41" fill="none" stroke="var(--color-coral)" strokeWidth="15" strokeOpacity="0.22" />
+        <circle cx="75" cy="55" r="41" fill="none" stroke="var(--color-coral)" strokeWidth="6" />
+        <text x="75" y="70" textAnchor="middle" fontSize="40" fill="#fff" style={{ fontFamily: 'var(--font-display)' }}>18+</text>
+      </m.g>
+      <m.g style={front}>
+        <m.g variants={{ rest: { rotate: 12 }, active: { rotate: [12, -14, 20, 4, 12], transition: { duration: 1.1 } } }} style={{ ...lifted, originX: 0.5, originY: 0 }}>
+          <rect x="112" y="56" width="34" height="54" rx="7" fill="var(--color-lime)" stroke={INK} strokeWidth="2.5" />
+          <circle cx="129" cy="66" r="4" fill={INK} />
+          <path d="M129 96c-8-6-10-9-10-13a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-2 7-10 13z" fill={INK} />
+        </m.g>
+      </m.g>
+    </>
+  );
+}
+
+/** A magnet. Letters from new customers fly to it. */
+function Leads({ front }: Props) {
+  const letters = [
+    { x: 104, y: 6, turn: 12 },
+    { x: 116, y: 42, turn: -7 },
+    { x: 100, y: 80, turn: 6 },
+  ];
+  return (
+    <>
+      {letters.map(({ x, y, turn }, index) => (
+        <m.g key={y} variants={{ rest: { x: 0, opacity: 1 }, active: { x: [46, 0, -7, 0], opacity: [0, 1, 1, 1], transition: { duration: 0.7, delay: index * 0.14, times: [0, 0.6, 0.8, 1] } } }} style={lifted}>
+          <g transform={`rotate(${turn} ${x + 20} ${y + 14})`}>
+            <rect x={x} y={y} width="42" height="29" rx="4" fill="#fff" stroke={INK} strokeWidth="2.5" />
+            <path d={`m${x + 2} ${y + 3} 19 14 19-14`} fill="none" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+          </g>
+        </m.g>
+      ))}
+      <m.g style={front}>
+        <m.g variants={{ rest: { x: 0 }, active: { x: [0, -5, 6, 0], transition: { duration: 0.7 } } }} style={lifted}>
+          <path d="M92 10H56a48 48 0 0 0 0 96h36V78H56a20 20 0 0 1 0-40h36z" fill="var(--color-coral)" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M72 10h20v28H72zM72 78h20v28H72z" fill="#fff" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M52 19a39 39 0 0 0-32 26" fill="none" stroke="#fff" strokeOpacity="0.5" strokeWidth="6" strokeLinecap="round" />
+        </m.g>
+      </m.g>
+    </>
+  );
+}
+
+const pictures = { ppc: Ppc, local: Local, content: Content, ecommerce: Ecommerce, ai: Ai, technical: Technical, casino: Casino, adult: Adult, leads: Leads };
 export type ServicePictureName = keyof typeof pictures;
 
 /** Small moving picture of a service. Plays when the element around it becomes "active". */

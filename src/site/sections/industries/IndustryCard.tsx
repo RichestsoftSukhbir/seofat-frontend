@@ -12,14 +12,14 @@ export function IndustryCard({ industry, side }: { industry: Industry; side: 'le
   return (
     <li
       data-industry
-      className={`flex items-end px-3 motion-safe:h-(--step) motion-safe:pb-[8svh] lg:items-center lg:justify-between lg:px-[6vw] lg:motion-safe:pb-0 ${side === 'right' ? 'lg:flex-row-reverse' : ''}`}
+      className={`flex px-5 max-lg:w-full max-lg:shrink-0 max-lg:snap-center max-lg:justify-center max-lg:[grid-area:1/1] max-lg:motion-safe:not-first:invisible max-lg:motion-safe:will-change-transform lg:items-center lg:justify-between lg:px-[6vw] lg:motion-safe:h-(--step) ${side === 'right' ? 'lg:flex-row-reverse' : ''}`}
     >
-      <div className="pointer-events-auto w-full rounded-3xl border border-white/15 bg-ink/45 p-7 backdrop-blur-xl lg:w-[30vw] lg:max-w-[34rem] lg:p-10">
+      <div className="pointer-events-auto flex w-full max-w-[34rem] flex-col rounded-3xl bg-[#282b35] p-6 lg:block lg:w-[30vw] lg:border lg:border-white/15 lg:bg-ink/45 lg:backdrop-blur-xl lg:p-10">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={image} alt="" loading="lazy" className="mb-6 aspect-square w-full rounded-2xl object-cover motion-safe:hidden" />
+        <img src={image} alt="" loading="lazy" className="mb-6 aspect-square w-full rounded-2xl object-cover max-lg:aspect-video motion-safe:hidden" />
         <RevealHeadline as="h3" size="heading" lines={[name]} />
-        <p className="mt-4 text-body text-white/85 lg:mt-6">{text}</p>
-        <Button href={href} className="mt-7 w-full justify-center lg:mt-9">
+        <p className="mt-4 text-body text-white/85 max-lg:mb-auto lg:mt-6">{text}</p>
+        <Button href={href} className="mt-6 w-full justify-center lg:mt-9">
           Explore {name}
         </Button>
       </div>

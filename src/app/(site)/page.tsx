@@ -1,3 +1,4 @@
+import { Cases } from '@/site/sections/cases/Cases';
 import { Contact } from '@/site/sections/contact/Contact';
 import { Faq } from '@/site/sections/faq/Faq';
 import { Hero } from '@/site/sections/hero/Hero';
@@ -9,6 +10,7 @@ import { Reviews } from '@/site/sections/reviews/Reviews';
 import { Rules } from '@/site/sections/rules/Rules';
 import { Services } from '@/site/sections/services/Services';
 import { Stats } from '@/site/sections/stats/Stats';
+import { Studio } from '@/site/sections/studio/Studio';
 import { Team } from '@/site/sections/team/Team';
 import { Why } from '@/site/sections/why/Why';
 
@@ -20,6 +22,7 @@ export default function Home() {
       <Services />
       <LookCloser />
       <Stats />
+      <Cases />
       <Journey />
       <Industries />
       <PageOne />
@@ -27,6 +30,7 @@ export default function Home() {
       <Rules />
       <Team />
       <Reviews />
+      <Studio />
       <Faq />
       <Contact />
     </main>

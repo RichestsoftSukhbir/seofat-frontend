@@ -21,7 +21,7 @@ export const rules = {
     {
       not: 'Thick reports',
       title: 'Plain answers',
-      text: 'You see what we changed, what it did for your traffic and enquiries, and what comes next. It is written in words you can pass on to your team, not in forty pages of charts.',
+      text: 'You see what we changed, what it did for your traffic and inquiries, and what comes next. It is written in words you can pass on to your team, not in forty pages of charts.',
       image: photo('paper-stack'),
     },
     {

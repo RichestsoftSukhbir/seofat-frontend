@@ -4,14 +4,14 @@ import { useSectionMotion } from '@/site/ui/useSectionMotion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useRef, useState } from 'react';
-import { faq } from '@/site/content/faq';
+import type { Question } from '@/site/content/faq';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ease = 'duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none';
 
 /** The list of questions. One can be open at a time; the answers are always in the page for search engines. */
-export function Questions() {
+export function Questions({ questions }: { questions: Question[] }) {
   const root = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState(0);
 
@@ -26,7 +26,7 @@ export function Questions() {
 
   return (
     <ul ref={root}>
-      {faq.questions.map(({ question, answer }, index) => {
+      {questions.map(({ question, answer }, index) => {
         const isOpen = index === open;
         const id = `faq-answer-${index}`;
         return (

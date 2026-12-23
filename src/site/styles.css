@@ -1,4 +1,4 @@
-/* Styles for the new design only. The old designs have their own in src/old-design/modern.css. */
+/* Styles of the whole site. */
 @import "tailwindcss" source(none);
 @source "./";
 @source "../app/(site)";
@@ -7,6 +7,9 @@
   --background: #ffffff;
   --foreground: #171717;
 }
+
+/* Computers with little height, such as small laptops */
+@custom-variant short (@media (width >= 64rem) and (height < 54rem));
 
 @theme inline {
   --color-background: var(--background);
@@ -25,6 +28,11 @@
   --color-coral: #f3705f;
   --color-sun: #f2b63c;
   --color-sky: #5bb5dd;
+
+  /* Casino pages: the felt of a table, playing cards and their red */
+  --color-felt: #0b3a2c;
+  --color-cream: #f6f0e2;
+  --color-suit: #c4102b;
 
   /* Headlines (Anton). Sizes grow with the screen. */
   --text-giant: clamp(4.25rem, 15vw, 19rem);
@@ -116,6 +124,16 @@ body {
   72%,
   100% {
     opacity: 1;
+  }
+}
+
+/* The studio lamps: they flicker on one after the other once the room is in view. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .studio-picture:not([data-seen]) .studio-lamp {
+    opacity: 0;
+  }
+  .studio-picture[data-seen] .studio-lamp {
+    animation: sign-on 0.9s linear var(--wait, 0.3s) backwards;
   }
 }
 
@@ -237,5 +255,80 @@ body {
   }
   to {
     clip-path: inset(0 0 round 1.75rem);
+  }
+}
+
+/* RollingNumber: a strip with 0 to 9 behind a window of one digit. New digits start at 0. */
+.roll {
+  overflow: clip;
+  height: 1.1em;
+}
+.roll > span {
+  display: block;
+  translate: 0 calc(var(--digit) * -1.1em);
+}
+.roll > span::before {
+  content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9';
+  white-space: pre;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .roll > span {
+    transition: translate 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--place) * 90ms);
+  }
+  @starting-style {
+    .roll > span {
+      translate: 0 0;
+    }
+  }
+}
+
+/* SwapText: every letter or word stands in its own window. New text rises into it, old text leaves at the top. */
+.swap {
+  display: inline-block;
+  white-space: nowrap;
+}
+[data-swap] {
+  visibility: hidden;
+}
+[data-swap='in'] {
+  visibility: visible;
+}
+@media (scripting: none) {
+  article[data-swap]:first-child,
+  span[data-swap] {
+    visibility: visible;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .swap {
+    padding-block: 0.08em;
+    margin-block: -0.08em;
+    overflow: clip;
+    vertical-align: bottom;
+  }
+  .swap > span {
+    display: inline-block;
+    translate: 0 118%;
+  }
+  [data-swap='in'] .swap > span {
+    translate: 0 0;
+    transition: translate 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--start) + var(--n, 0) * var(--gap));
+  }
+  [data-swap='out'] {
+    transition: visibility 0s 0.6s;
+  }
+  [data-swap='out'] .swap > span {
+    translate: 0 -118%;
+    transition: translate 0.32s cubic-bezier(0.6, 0, 0.9, 0.4) calc(var(--n, 0) * var(--gap) * 0.4);
+  }
+}
+
+/* The badges of the team hang ready but unseen until they fall into their bands. */
+.badge-row {
+  scrollbar-width: none;
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .badge-place:not([data-live]) {
+    visibility: hidden;
   }
 }

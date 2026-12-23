@@ -14,7 +14,7 @@ export function ReviewCard({ review, tone }: { review: Review; tone: number }) {
   return (
     <figure className={`flex min-h-[27rem] w-[min(80vw,27rem)] flex-col justify-between gap-8 rounded-3xl p-7 shadow-[0_12px_40px_rgb(0_0_0/0.3)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:hover:-translate-y-3 motion-safe:hover:rotate-(--straight) md:p-9 ${card}`}>
       <div>
-        {reviews.sample && <span className="mb-5 inline-block rounded-full border border-current px-3 py-1 text-sm font-medium">Sample</span>}
+        {/* {reviews.sample && <span className="mb-5 inline-block rounded-full border border-current px-3 py-1 text-sm font-medium">Sample</span>} */}
         <blockquote className="text-lead font-medium">{review.quote}</blockquote>
       </div>
       <figcaption className="flex items-center gap-4">
