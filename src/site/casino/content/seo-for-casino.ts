@@ -127,9 +127,11 @@ export default {
       ],
     },
     {
-      type: 'stacks',
+      type: 'fill',
       title: 'What *Results* Can Casino SEO Services Deliver?',
-      text: 'A well-planned casino SEO strategy aims to improve search visibility, attract relevant visitors and generate more business opportunities over time. We do not guarantee rankings, traffic or specific results, as search engine algorithms and competition are constantly changing.',
+      texts: [
+        'A well-planned casino SEO strategy aims to improve search visibility, attract relevant visitors and generate more business opportunities over time. We do not guarantee rankings, traffic or specific results, as search engine algorithms and competition are constantly changing.',
+      ],
       points: [
         'Better visibility for targeted casino keywords in licensed markets',
         'More relevant organic traffic from users researching casinos and games',

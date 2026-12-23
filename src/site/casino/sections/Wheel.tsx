@@ -44,15 +44,15 @@ export function Wheel({ title, text, items, action }: Of<'wheel'>) {
             </div>
           </div>
 
-          <div className="relative flex flex-col px-5 pt-[calc(min(128vw,62svh)*0.4+1.25rem)] pb-14 motion-safe:h-full lg:ml-[calc(min(122svh,74vw)*0.54+3.5vw)] lg:flex-1 lg:justify-center lg:px-0 lg:pt-20 lg:pr-12 lg:pb-10">
-            <RevealHeadline size="heading" lines={[title]} className="max-md:text-[clamp(1.75rem,7.6vw,3rem)] lg:text-[min(3.7vw,7.4svh)]" />
-            <p className="mt-3 text-white/80 max-lg:text-[0.9375rem] max-lg:leading-snug lg:mt-4 short:text-base">{text}</p>
-            <div className="mt-5 grid border-t border-white/15 pt-5 lg:mt-7 lg:pt-7 short:mt-5 short:pt-5">
+          <div className="relative flex flex-col px-5 pt-[calc(min(128vw,62svh)*0.4+1.25rem)] max-md:[@media(max-height:46rem)]:pt-[calc(min(128vw,62svh)*0.36+0.75rem)] max-md:[@media(max-height:46rem)]:pb-4 pb-14 motion-safe:h-full lg:ml-[calc(min(122svh,74vw)*0.54+3.5vw)] lg:flex-1 lg:justify-center lg:px-0 lg:pt-20 lg:pr-12 lg:pb-10">
+            <RevealHeadline size="heading" lines={[title]} className="max-md:text-[clamp(1.75rem,7.6vw,3rem)] max-md:[@media(max-height:46rem)]:text-[1.45rem] lg:text-[min(3.7vw,7.4svh)]" />
+            <p className="mt-3 text-white/80 max-lg:text-[0.9375rem] max-lg:leading-snug max-md:[@media(max-height:46rem)]:mt-2 max-md:[@media(max-height:46rem)]:text-sm max-md:[@media(max-height:46rem)]:leading-[1.35] lg:mt-4 short:text-base">{text}</p>
+            <div className="mt-5 grid border-t border-white/15 pt-5 max-md:[@media(max-height:46rem)]:mt-3 max-md:[@media(max-height:46rem)]:pt-3 lg:mt-7 lg:pt-7 short:mt-5 short:pt-5">
               {items.map((item, index) => (
-                <StepText key={item.title} item={item} state={stateOf(index, active)} titleClass="font-display text-[clamp(1.6rem,3vw,3.25rem)] leading-[1.1] text-lime uppercase" className="lg:text-lead short:text-body" />
+                <StepText key={item.title} item={item} state={stateOf(index, active)} titleClass="font-display text-[clamp(1.6rem,3vw,3.25rem)] leading-[1.1] text-lime uppercase" className="max-md:[@media(max-height:46rem)]:text-[0.9375rem] max-md:[@media(max-height:46rem)]:leading-snug max-md:[@media(max-height:46rem)]:[&>p]:mt-1 lg:text-lead short:text-body" />
               ))}
             </div>
-            <div className="mt-5 flex gap-2 motion-reduce:hidden lg:mt-7">
+            <div className="mt-5 flex gap-2 max-md:[@media(max-height:46rem)]:mt-3 motion-reduce:hidden lg:mt-7">
               {items.map(({ title: name }, index) => (
                 <button
                   key={name}

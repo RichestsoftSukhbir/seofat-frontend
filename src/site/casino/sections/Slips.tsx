@@ -8,6 +8,7 @@ import { Rich } from '@/site/ui/Rich';
 import { useSectionMotion } from '@/site/ui/useSectionMotion';
 import { Suit } from '../parts/Suit';
 import { suitNames } from '../parts/suits';
+import { Outside } from '../parts/Outside';
 import type { Of } from '../types';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -16,7 +17,7 @@ gsap.registerPlugin(ScrollTrigger);
 const torn = { mask: 'conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 1.25rem 100%' };
 
 /** Long printed slips, one per service. Computers: the row runs sideways with the scroll. Phones: a row to swipe. */
-export function Slips({ title, text, items }: Of<'slips'>) {
+export function Slips({ title, text, items, end }: Of<'slips'>) {
   const root = useRef<HTMLElement>(null);
 
   useSectionMotion(
@@ -26,8 +27,8 @@ export function Slips({ title, text, items }: Of<'slips'>) {
         const row = root.current!.querySelector<HTMLElement>('[data-row]')!;
         const run = gsap.fromTo(row, { x: 0 }, { x: () => innerWidth - row.scrollWidth, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: 0.4, invalidateOnRefresh: true } });
         gsap.utils.toArray<HTMLElement>('[data-slip]', row).forEach((slip) => {
-          // It comes out of the printer at the top while it passes.
-          if (slip.offsetLeft > innerWidth * 0.9) gsap.fromTo(slip.firstElementChild, { yPercent: -101 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: slip, containerAnimation: run, start: 'left 104%', end: 'left 66%', scrub: true } });
+          // It comes out of the printer at the top while it moves in, and is complete once the whole slip is on the screen.
+          if (slip.offsetLeft > innerWidth * 0.9) gsap.fromTo(slip.firstElementChild, { yPercent: -101 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: slip, containerAnimation: run, start: 'left 100%', end: 'right 100%', scrub: true } });
           else gsap.from(slip.firstElementChild, { yPercent: -101, duration: 1.1, ease: 'steps(14)', scrollTrigger: { trigger: root.current, start: 'top 45%' } });
         });
       });
@@ -47,8 +48,8 @@ export function Slips({ title, text, items }: Of<'slips'>) {
         </div>
         <ul data-row className="flex snap-x snap-mandatory scroll-px-3 [scrollbar-width:none] gap-3 px-3 max-lg:mt-8 max-lg:overflow-x-auto md:max-lg:scroll-px-12 md:px-12 motion-reduce:lg:mt-10 motion-reduce:lg:flex-wrap lg:gap-6 motion-safe:lg:w-max motion-safe:lg:will-change-transform">
           <li aria-hidden className="hidden w-[38vw] shrink-0 flex-col justify-center pr-[3vw] motion-safe:lg:flex">
-            <p className="font-display text-[min(6.6vw,14svh)] leading-[1.08] uppercase">{title}</p>
-            {text && <p className="mt-5 max-w-[42ch]">{text}</p>}
+            <p className={`font-display leading-[1.08] uppercase ${title.length > 34 ? 'text-[min(4.6vw,9svh)]' : 'text-[min(6.6vw,14svh)]'}`}>{title}</p>
+            {text && <p className="mt-5 max-w-[46ch] short:mt-3 short:text-base">{text}</p>}
           </li>
           {items.map((item, index) => (
             <li key={item.title} data-slip className="w-[82vw] max-w-[24rem] shrink-0 snap-start overflow-hidden drop-shadow-[0_1rem_1.4rem_rgb(60_0_10/0.4)] lg:w-[min(25rem,31vw)] lg:max-w-none">
@@ -57,14 +58,18 @@ export function Slips({ title, text, items }: Of<'slips'>) {
                   <img src="/assets/images/seo-fat.svg" alt="" className="h-8 rounded-md bg-ink px-2 py-1.5" />
                   <Suit name={suitNames[index % 4]} className={`size-7 ${index % 2 ? 'text-suit' : ''}`} />
                 </div>
-                <h3 className="mt-5 font-display text-[1.7rem] leading-[1.1] uppercase lg:text-[clamp(1.6rem,2vw,2.5rem)]">{item.title}</h3>
+                <h3 className="mt-5 font-display text-[1.7rem] leading-[1.1] uppercase lg:text-[clamp(1.6rem,2vw,2.5rem)]">
+                  <Outside href={item.href}>{item.title}</Outside>
+                </h3>
                 <p className="mt-3 mb-6 text-base leading-normal 2xl:text-lg">
                   <Rich text={item.text} />
                 </p>
+                {item.note && <p className="mb-6 border-t-2 border-dashed border-ink/25 pt-4 font-semibold">{item.note}</p>}
                 <div aria-hidden className="mt-auto h-10 bg-[repeating-linear-gradient(90deg,var(--color-ink)_0_2px,transparent_2px_5px,var(--color-ink)_5px_6px,transparent_6px_11px,var(--color-ink)_11px_15px,transparent_15px_17px)]" />
               </div>
             </li>
           ))}
+          {end && <li className="flex w-[82vw] max-w-[24rem] shrink-0 snap-start items-center px-4 text-lead font-semibold lg:w-[30vw]">{end}</li>}
         </ul>
       </div>
     </section>

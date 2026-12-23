@@ -69,6 +69,20 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Pages that open on a light screen (data-light-start): the see-through header is dark there. */
+header[data-clear] :is(img, nav, button) {
+  transition: filter 0.4s, color 0.4s;
+}
+body:has([data-light-start]) header[data-clear] {
+  color: var(--color-ink);
+  img {
+    filter: brightness(0);
+  }
+  .menu-button {
+    background: var(--color-ink);
+  }
+}
+
 /* The header bar arrives as a thin line and gets fat. Pure CSS, so it needs no JavaScript to finish. */
 @media (prefers-reduced-motion: no-preference) {
   .header-bar {

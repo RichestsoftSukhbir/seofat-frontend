@@ -67,7 +67,7 @@ function ChipFlip() {
 }
 
 /** Call to action like the one of the homepage: one color, one person who comes out over the edge, and something in the air. */
-export function Banner({ title, text, action, look }: Of<'banner'>) {
+export function Banner({ title, text, action, next, look }: Of<'banner'>) {
   const root = useRef<HTMLElement>(null);
   const cards = look === 'cards';
 
@@ -99,6 +99,11 @@ export function Banner({ title, text, action, look }: Of<'banner'>) {
         <Button href={action.href} tone={cards ? 'white' : 'ink'} className="mt-7 self-start">
           {action.label}
         </Button>
+        {next && (
+          <a href={next.href} className="mt-5 self-start font-semibold underline decoration-2 underline-offset-4">
+            {next.label}
+          </a>
+        )}
         {/* Open at the top, so the person can stand out over the edge. */}
         <div data-stage aria-hidden className="pointer-events-none absolute inset-x-0 -top-44 bottom-0 -z-10 overflow-hidden rounded-b-3xl max-lg:top-0">
           {cards ? <Cards /> : <ChipFlip />}

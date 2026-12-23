@@ -5,16 +5,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useRef } from 'react';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
 import { useSectionMotion } from '@/site/ui/useSectionMotion';
+import { CardBack } from '../parts/CardBack';
 import { Suit } from '../parts/Suit';
 import { isRed, suitNames } from '../parts/suits';
 import type { Of } from '../types';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const back =
-  'grid place-items-center rounded-2xl border-[0.45rem] border-cream bg-ink bg-[repeating-linear-gradient(45deg,rgb(183_255_60/0.16)_0_1px,transparent_1px_0.8rem),repeating-linear-gradient(-45deg,rgb(183_255_60/0.16)_0_1px,transparent_1px_0.8rem)] shadow-[0_0.8rem_2rem_rgb(0_0_0/0.45)]';
-
-const Logo = () => <img src="/assets/images/seo-fat.svg" alt="" className="w-[78%] rounded-lg bg-ink p-2" />;
 
 /**
  * The way of the throwing hand from the deck to the point where it lets go, and the same for the card, as part of the width of both hands.
@@ -106,9 +102,7 @@ export function Dealer({ title, lead, text, items }: Of<'dealer'>) {
                     <p className="mt-3 max-md:[@media(max-height:46rem)]:mt-1.5 text-[clamp(1rem,7.6cqw,1.45rem)] max-md:[@media(max-height:46rem)]:text-base leading-snug">{item.text}</p>
                     <Suit name={suit} className={`absolute -right-6 -bottom-6 size-28 rotate-180 opacity-10 ${isRed(suit) ? 'text-suit' : ''}`} />
                   </div>
-                  <div aria-hidden className={`${back} absolute inset-0 backface-hidden [transform:rotateY(180deg)] motion-reduce:hidden`}>
-                    <Logo />
-                  </div>
+                  <CardBack className="absolute inset-0 backface-hidden [transform:rotateY(180deg)] motion-reduce:hidden" />
                 </div>
               </li>
             );

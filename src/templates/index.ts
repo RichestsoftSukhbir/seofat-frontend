@@ -24,4 +24,14 @@ const casino = (name: string, load: () => Promise<{ default: CasinoContent }>): 
 export const templates: Record<string, Template> = {
   'casino/igaming-seo-services': casino('iGaming SEO services', () => import('@/site/casino/content/igaming-seo-services')),
   'casino/seo-for-casino': casino('Casino SEO services', () => import('@/site/casino/content/seo-for-casino')),
+  'casino/seo-services-for-casino-industry': casino('SEO services for the casino industry', () => import('@/site/casino/content/seo-services-for-casino-industry')),
+  'casino/casino-backlinks': casino('Casino backlinks', () => import('@/site/casino/content/casino-backlinks')),
+  'casino/seo-for-gambling-websites': casino('Gambling SEO strategies', () => import('@/site/casino/content/seo-for-gambling-websites')),
+  'casino/seo-strategy-for-online-casino-gambling-agency': casino('SEO strategy for online casinos', () => import('@/site/casino/content/seo-strategy-for-online-casino-gambling-agency')),
+  'casino/link-building-strategies-for-casino-websites': casino('Link building for casinos', () => import('@/site/casino/content/link-building-strategies-for-casino-websites')),
+  'casino/casino-lead-generation-agencies-usa': casino('Casino lead generation agencies', () => import('@/site/casino/content/casino-lead-generation-agencies-usa')),
+  'casino/online-casino-marketing-agencies': casino('Online casino marketing agencies', () => import('@/site/casino/content/online-casino-marketing-agencies')),
+  'casino/online-casino-marketing-companies-usa': casino('Online casino marketing companies', () => import('@/site/casino/content/online-casino-marketing-companies-usa')),
+  'casino/casino-seo-services-in-fujairah': casino('Casino SEO in Fujairah', () => import('@/site/casino/content/casino-seo-services-in-fujairah')),
+  'casino/casino-seo-agency-in-ukraine': casino('Casino SEO in Ukraine', () => import('@/site/casino/content/casino-seo-agency-in-ukraine')),
 };

@@ -9,7 +9,7 @@ const tones = {
   lime: { base: 'bg-lime', fill: 'bg-white', label: 'var(--color-ink)' },
 };
 
-const sizes = { regular: 'min-h-14 px-8', small: 'min-h-12 px-6' };
+const sizes = { regular: 'min-h-14 px-8 max-[23.5rem]:px-6 max-[23.5rem]:text-base max-[23.5rem]:whitespace-normal', small: 'min-h-12 px-6' };
 
 type Props = { href: string; children: ReactNode; tone?: keyof typeof tones; size?: keyof typeof sizes; className?: string };
 

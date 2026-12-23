@@ -124,14 +124,14 @@ export default {
       end: 'Rules change often, so we recommend that your compliance or legal team approves market-specific copy before it goes live. If you are still planning your platform, read our guide on [how to start an online casino business](/start-online-casino-business/).',
     },
     {
-      type: 'stacks',
+      type: 'fold',
       title: 'Benefits of *Professional* iGaming SEO',
-      points: [
-        'Search visibility for the queries your future players already use.',
-        'Targeted reach in the markets where you hold a licence.',
-        'Organic traffic without per-click costs, which matters when paid gambling ads are restricted.',
-        'Stronger brand trust from accurate content and visible compliance information.',
-        'Long-term growth from content and links that keep working after publication.',
+      items: [
+        { text: 'Search visibility for the queries your future players already use.', image: '/assets/images/casino/old-binoculars.avif' },
+        { text: 'Targeted reach in the markets where you hold a licence.', image: '/assets/images/casino/market-flags.avif' },
+        { text: 'Organic traffic without per-click costs, which matters when paid gambling ads are restricted.', image: '/assets/images/casino/night-traffic.avif' },
+        { text: 'Stronger brand trust from accurate content and visible compliance information.', image: '/assets/images/casino/desk-handshake.avif' },
+        { text: 'Long-term growth from content and links that keep working after publication.', image: '/assets/images/casino/tall-towers.avif' },
       ],
     },
     {

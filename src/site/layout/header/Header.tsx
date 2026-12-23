@@ -95,7 +95,7 @@ export function Header() {
         transition={{ duration: 0.3 }}
         className="pointer-events-none fixed inset-0 z-40 bg-black/55"
       />
-      <header ref={root} className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 text-white md:px-7">
+      <header ref={root} data-clear={(top && !open) || undefined} className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 text-white md:px-7">
         <m.div
           initial={false}
           animate={{ width: group ? screen.width : top ? '100%' : 'auto', height: phone ? screen.height : 'auto' }}
@@ -154,7 +154,7 @@ export function Header() {
                 aria-expanded={phone}
                 aria-label={phone ? 'Close menu' : 'Open menu'}
                 onClick={() => (matchMedia('(min-width: 1024px)').matches ? setSlim(false) : setPhone(!phone))}
-                className={`group grid size-12 cursor-pointer place-items-center rounded-full bg-white/12 ${compact ? '' : 'lg:hidden'}`}
+                className={`menu-button group grid size-12 cursor-pointer place-items-center rounded-full bg-white/12 ${compact ? '' : 'lg:hidden'}`}
               >
                 <MenuIcon open={phone} />
               </button>

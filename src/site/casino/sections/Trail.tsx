@@ -11,7 +11,7 @@ import type { Of } from '../types';
 gsap.registerPlugin(ScrollTrigger);
 
 /** A row for every point. A chip rolls along the line and stops at its name. */
-export function Trail({ title, text, items }: Of<'trail'>) {
+export function Trail({ title, text, items, end }: Of<'trail'>) {
   const root = useRef<HTMLElement>(null);
 
   useSectionMotion(
@@ -32,9 +32,9 @@ export function Trail({ title, text, items }: Of<'trail'>) {
 
   return (
     <section ref={root} className="overflow-x-clip bg-cream px-5 py-20 text-ink md:px-12 lg:py-24">
-      <div className="lg:flex lg:items-end lg:justify-between lg:gap-[5vw]">
+      <div className={title.length > 32 ? '' : 'lg:flex lg:items-end lg:justify-between lg:gap-[5vw]'}>
         <RevealHeadline size="heading" accent="text-suit" lines={[title]} className="lg:shrink-0 lg:text-[clamp(2.75rem,4.2vw,5.5rem)]" />
-        <p className="mt-5 max-w-[52ch] lg:mt-0 lg:pb-1">{text}</p>
+        <p className={`mt-5 ${title.length > 32 ? 'max-w-[75ch]' : 'max-w-[52ch] lg:mt-0 lg:pb-1'}`}>{text}</p>
       </div>
       <ul className="mt-8 border-b-2 border-ink/15 lg:mt-10">
         {items.map((item) => (
@@ -47,6 +47,7 @@ export function Trail({ title, text, items }: Of<'trail'>) {
           </li>
         ))}
       </ul>
+      {end && <p className="mt-8 max-w-[75ch] text-lead">{end}</p>}
     </section>
   );
 }

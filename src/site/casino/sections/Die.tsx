@@ -1,28 +1,15 @@
 'use client';
 
 import { gsap } from 'gsap';
-import { type CSSProperties, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
+import { Rich } from '@/site/ui/Rich';
+import { DieCube, Dots, sides } from '../parts/DieCube';
 import { useSteps } from '../parts/useProgress';
 import type { Of } from '../types';
 
-/** Places of the dots on a face of 3 by 3 fields, for one to six. */
-const dots = [[4], [2, 6], [2, 4, 6], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
-/** Where each number sits on the die, as turns around x and y. */
-const sides = [[0, 0], [0, 90], [90, 0], [-90, 0], [0, -90], [0, 180]];
-
-function Dots({ count, className }: { count: number; className: string }) {
-  return (
-    <span className="grid size-full grid-cols-3 grid-rows-3 place-items-center p-[13%]">
-      {Array.from({ length: 9 }, (_, place) => (
-        <i key={place} className={dots[count - 1].includes(place) ? `size-[72%] rounded-full ${className}` : ''} />
-      ))}
-    </span>
-  );
-}
-
 /** A big red die rolls with the scroll and shows the number of the point that is lit. Needs up to 6 points. */
-export function Die({ title, text, items }: Of<'die'>) {
+export function Die({ title, text, items, end }: Of<'die'>) {
   const root = useRef<HTMLElement>(null);
   const die = useRef<HTMLDivElement>(null);
   const hop = useRef<HTMLDivElement>(null);
@@ -52,9 +39,9 @@ export function Die({ title, text, items }: Of<'die'>) {
 
   return (
     <section ref={root} className="bg-cream text-ink motion-safe:lg:h-[300svh]">
-      <div className="flex flex-col justify-center gap-8 overflow-clip px-3 py-16 motion-safe:lg:sticky motion-safe:lg:top-0 md:px-12 lg:min-h-svh lg:gap-[5svh] lg:pt-24 lg:pb-10 short:gap-[3.5svh] short:pt-21 short:pb-9">
+      <div className="flex flex-col justify-center gap-8 overflow-clip px-3 py-16 motion-safe:lg:sticky motion-safe:lg:top-0 md:px-12 lg:min-h-svh lg:gap-[5svh] lg:pt-24 lg:pb-10 short:gap-[2.5svh] short:pt-21 short:pb-6">
         <div className="px-2 lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-[5vw] lg:px-0">
-          <RevealHeadline size="title" accent="text-suit" lines={[title]} className={`text-balance max-md:text-[clamp(2.4rem,11vw,4rem)] ${long ? 'lg:text-[min(4vw,8.4svh)]' : 'lg:text-[min(5vw,10svh)]'}`} />
+          <RevealHeadline size="title" accent="text-suit" lines={[title]} className={`text-balance max-md:text-[clamp(2.4rem,11vw,4rem)] ${long ? 'lg:text-[min(4vw,8.4svh)] short:text-[min(3.6vw,7.2svh)]' : 'lg:text-[min(5vw,10svh)]'}`} />
           <p className="mt-4 max-w-[62ch] lg:mt-0 short:text-base">{text}</p>
         </div>
         <div className="grid gap-4 md:grid-cols-[1fr_1.6fr] md:items-center lg:grid-cols-[1fr_1.25fr] lg:gap-[5vw]">
@@ -63,17 +50,7 @@ export function Die({ title, text, items }: Of<'die'>) {
             <div ref={hop} className="will-change-transform [perspective:75rem]">
               {/* Seen a little from above and from the side. */}
               <div className="size-(--die) [transform-style:preserve-3d] [transform:rotateX(-20deg)_rotateY(-27deg)]">
-                <div ref={die} className="relative size-full [transform-style:preserve-3d]">
-                  {sides.map(([x, y], index) => (
-                    <div key={index} style={{ '--turn': `rotateX(${x}deg) rotateY(${y}deg)` } as CSSProperties} className="absolute inset-0 [transform-style:preserve-3d] [transform:var(--turn)]">
-                      {/* The flat core closes the round corners. */}
-                      <div className="absolute inset-[8%] bg-[#8d0a1e] [transform:translateZ(calc(var(--die)*0.47))]" />
-                      <div className="absolute inset-0 rounded-[17%] bg-[radial-gradient(circle_at_32%_26%,#ee3350,var(--color-suit)_52%,#9c0c20)] shadow-[inset_0_0_calc(var(--die)*0.07)_rgb(80_0_10/0.55)] [transform:translateZ(calc(var(--die)*0.5))]">
-                        <Dots count={index + 1} className="bg-cream shadow-[inset_0_0.18rem_0.3rem_rgb(60_10_16/0.45)]" />
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <DieCube ref={die} />
               </div>
             </div>
           </div>
@@ -92,8 +69,10 @@ export function Die({ title, text, items }: Of<'die'>) {
                         {item.title}
                       </button>
                     </h3>
-                    <div className={long ? `grid transition-[grid-template-rows] duration-500 ease-out motion-reduce:grid-rows-[1fr] ${on ? 'grid-rows-[1fr]' : 'lg:grid-rows-[0fr]'}` : ''}>
-                      <p className="overflow-hidden pt-0.5 text-base leading-snug 2xl:text-lg">{item.text}</p>
+                    <div className={long ? `grid transition-[grid-template-rows] duration-500 ease-out motion-reduce:grid-rows-[1fr] ${on ? 'grid-rows-[1fr]' : 'motion-safe:lg:grid-rows-[0fr]'}` : ''}>
+                      <p className="overflow-hidden pt-0.5 text-base leading-snug 2xl:text-lg short:text-[0.95rem]">
+                        <Rich text={item.text} />
+                      </p>
                     </div>
                   </div>
                 </li>
@@ -101,6 +80,7 @@ export function Die({ title, text, items }: Of<'die'>) {
             })}
           </ol>
         </div>
+        {end && <p className="max-w-[90ch] px-2 lg:px-0 short:text-base">{end}</p>}
       </div>
     </section>
   );

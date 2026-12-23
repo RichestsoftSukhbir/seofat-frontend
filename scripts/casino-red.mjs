@@ -1,7 +1,8 @@
 // Gives photos the red light of the casino pages, so photos from different places look like one set:
 // node scripts/casino-red.mjs <file> <new-name> [<file> <new-name> ...]
 // In use, all from burst.shopify.com (free for business use): social-hands (man-hand-holding-iphone), ad-keyboard (laptop-keyboard-illuminated-in-red),
-// night-stadium (soccer-stadium-at-night), app-phone (businessman-on-smartphone), writing-desk (wrtiting-tools), film-camera (shooting-high-8-camera)
+// night-stadium (soccer-stadium-at-night), app-phone (businessman-on-smartphone), writing-desk (wrtiting-tools), film-camera (shooting-high-8-camera),
+// old-binoculars (antique-binoculars-and-map), market-flags (provincial-flags-in-wind), night-traffic (freeway-aerial-view), desk-handshake (cross-table-hand-shake), tall-towers (skyscrapers-looking-up), red-mountains (misty-mountain-ranges-at-sunrise)
 import { join } from 'node:path';
 import sharp from 'sharp';
 

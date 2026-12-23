@@ -2,15 +2,20 @@ import { Fragment } from 'react';
 import { Contact } from '@/site/sections/contact/Contact';
 import { Faq } from '@/site/sections/faq/Faq';
 import { Banner } from './sections/Banner';
+import { Board } from './sections/Board';
+import { Chapters } from './sections/Chapters';
 import { Dealer } from './sections/Dealer';
 import { Dealt } from './sections/Dealt';
 import { Die } from './sections/Die';
 import { Felt } from './sections/Felt';
+import { Fill } from './sections/Fill';
+import { Fold } from './sections/Fold';
 import { HouseRules } from './sections/HouseRules';
 import { Lead } from './sections/Lead';
+import { Pile } from './sections/Pile';
 import { Proof } from './sections/Proof';
 import { Slips } from './sections/Slips';
-import { Stacks } from './sections/Stacks';
+import { Start } from './sections/start/Start';
 import { Suits } from './sections/Suits';
 import { TenSeats } from './sections/ten-seats/TenSeats';
 import { ThreeTables } from './sections/ThreeTables';
@@ -25,6 +30,14 @@ function show(section: Section) {
       return <TenSeats {...section} />;
     case 'three-tables':
       return <ThreeTables {...section} />;
+    case 'start':
+      return <Start {...section} />;
+    case 'chapters':
+      return <Chapters {...section} />;
+    case 'pile':
+      return <Pile {...section} />;
+    case 'board':
+      return <Board {...section} />;
     case 'slips':
       return <Slips {...section} />;
     case 'lead':
@@ -39,8 +52,10 @@ function show(section: Section) {
       return <Proof {...section} />;
     case 'house-rules':
       return <HouseRules {...section} />;
-    case 'stacks':
-      return <Stacks {...section} />;
+    case 'fold':
+      return <Fold {...section} />;
+    case 'fill':
+      return <Fill {...section} />;
     case 'banner':
       return <Banner {...section} />;
     case 'dealt':
