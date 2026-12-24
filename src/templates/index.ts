@@ -24,6 +24,13 @@ const casino = (name: string, load: () => Promise<{ default: CasinoContent }>): 
 export const templates: Record<string, Template> = {
   'casino/igaming-seo-services': casino('iGaming SEO services', () => import('@/site/casino/content/igaming-seo-services')),
   'casino/seo-for-casino': casino('Casino SEO services', () => import('@/site/casino/content/seo-for-casino')),
+};
+
+/**
+ * Finished blog and listing pages, hidden for now: not in WordPress, not under /preview/, no address of their own.
+ * To show one, move its line up into `templates`.
+ */
+export const hidden: Record<string, Template> = {
   'casino/seo-services-for-casino-industry': casino('SEO services for the casino industry', () => import('@/site/casino/content/seo-services-for-casino-industry')),
   'casino/casino-backlinks': casino('Casino backlinks', () => import('@/site/casino/content/casino-backlinks')),
   'casino/seo-for-gambling-websites': casino('Gambling SEO strategies', () => import('@/site/casino/content/seo-for-gambling-websites')),
