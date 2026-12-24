@@ -34,6 +34,11 @@
   --color-cream: #f6f0e2;
   --color-suit: #c4102b;
 
+  /* Adult pages: night, satin pink and powder */
+  --color-plum: #1b0c1c;
+  --color-rose: #ff4f93;
+  --color-blush: #ffe6ec;
+
   /* Headlines (Anton). Sizes grow with the screen. */
   --text-giant: clamp(4.25rem, 15vw, 19rem);
   --text-giant--line-height: 0.98;

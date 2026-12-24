@@ -4,8 +4,8 @@ import { gsap } from 'gsap';
 import { useEffect, useRef } from 'react';
 import { Button } from '@/site/ui/Button';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
-import { StepText, stateOf } from '../parts/StepText';
-import { useSteps } from '../parts/useProgress';
+import { StepText, stateOf } from '@/site/ui/StepText';
+import { useSteps } from '@/site/ui/useSteps';
 import { WheelDrawing } from '../parts/WheelDrawing';
 import type { Of } from '../types';
 

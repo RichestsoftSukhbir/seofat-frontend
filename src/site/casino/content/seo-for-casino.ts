@@ -11,8 +11,8 @@ export default {
         '*Online Casinos*',
       ],
       texts: [
-        "Casino SEO is the process of improving a licensed online casino, sportsbook or iGaming website's visibility in organic search results when users search for relevant games, reviews, bonuses and trusted operators in permitted markets.",
-        'As a specialized casino SEO agency, SEOFAT provides tailored casino SEO services, including technical SEO, keyword research, geo-targeted content optimization and compliant link building, to help online casinos improve search rankings, attract qualified organic traffic and strengthen their visibility in competitive iGaming markets.',
+        'Casino SEO helps licensed online casinos, sportsbooks and iGaming websites improve their visibility in organic search results across permitted markets.',
+        'As a specialized casino SEO agency, SEOFAT provides casino SEO services covering technical optimization, keyword research, geo-targeted content and compliant link building. Our strategies focus on improving search performance, reaching relevant audiences and building sustainable organic visibility in competitive iGaming markets.',
       ],
       action: { label: 'Get a Free Custom Casino SEO Strategy', href: '/contact-us/' },
     },
@@ -20,8 +20,8 @@ export default {
       type: 'lead',
       title: 'What Is Casino SEO and Why Do Online Casinos *Need It?*',
       texts: [
-        "Casino SEO is the process of improving an online casino's visibility in search engines through keyword research, on-page optimization, technical SEO, content and link building. Unlike general SEO, SEO for online casinos requires an understanding of the iGaming industry, licensing requirements, player expectations and competitive search markets. Players compare casino licences, game selections, payment methods, withdrawal times and bonus terms before registering. Casino SEO services help ensure your website provides relevant information and reaches users searching for trusted online gaming platforms.",
-        'Organic search also helps online casinos reduce their dependence on paid advertising. Since gambling ads face platform restrictions and country-specific requirements, a strong organic presence can provide a sustainable source of relevant traffic. With the right casino SEO strategy, businesses can improve search visibility, attract qualified visitors and reduce their overall reliance on paid acquisition channels.',
+        'Casino SEO involves optimizing an online casino website to reach users searching for relevant gaming platforms, games, reviews and offers. It requires industry-specific knowledge of licensing requirements, regional search intent, player expectations and competition. Before registering, players often research casino licences, game selections, payment methods, withdrawal times and bonus terms. A well-planned SEO strategy helps operators provide useful information and build search visibility around these decision-making queries.',
+        "Organic search can also reduce an online casino's reliance on paid advertising. Since gambling advertisements are subject to platform restrictions and country-specific regulations, investing in organic visibility gives operators another channel to reach relevant audiences over time.",
       ],
       photos: [
         '/assets/images/industries/poker-table.avif',

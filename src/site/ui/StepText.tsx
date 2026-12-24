@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import { SwapText, type SwapState, useSwap } from '@/site/ui/SwapText';
-import type { Item } from '../types';
+type Item = { title: string; text: string };
 
 export const stateOf = (index: number, active: number): SwapState => (index === active ? 'in' : index < active ? 'out' : 'wait');
 

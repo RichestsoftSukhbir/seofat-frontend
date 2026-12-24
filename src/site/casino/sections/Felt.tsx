@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
 import { Rich } from '@/site/ui/Rich';
 import { Chip } from '../parts/Chip';
-import { useSteps } from '../parts/useProgress';
+import { useSteps } from '@/site/ui/useSteps';
 import type { Of } from '../types';
 
 /** A betting table. The chip moves to the next field as the page scrolls, and to any field that is clicked. */

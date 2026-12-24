@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { type CSSProperties, useRef } from 'react';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
+import { Rich } from '@/site/ui/Rich';
 import { useSectionMotion } from '@/site/ui/useSectionMotion';
 import { Suit } from '../parts/Suit';
 import { suitNames } from '../parts/suits';
@@ -30,7 +31,7 @@ function Words({ item, index }: { item: Point; index: number }) {
       <span aria-hidden className="self-start lg:absolute lg:top-[2vw] lg:left-[2vw]">
         {mark}
       </span>
-      <p className="font-display text-[clamp(1.45rem,6.6vw,2.6rem)] leading-[1.12] text-balance uppercase max-lg:max-w-[18ch] lg:px-[2.8vw] lg:pt-[2vw] lg:text-[min(3vw,6.4svh)]">{item.text}</p>
+      <p className="font-display text-[clamp(1.45rem,6.6vw,2.6rem)] leading-[1.12] text-balance uppercase max-lg:max-w-[18ch] lg:px-[2.8vw] lg:pt-[2vw] lg:text-[min(3vw,6.4svh)]"><Rich text={item.text} /></p>
       <span aria-hidden className="absolute right-[2vw] bottom-[2vw] hidden rotate-180 lg:block">
         {mark}
       </span>

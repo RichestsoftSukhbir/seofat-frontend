@@ -1,0 +1,177 @@
+import type { AdultContent } from '../types';
+import { guides } from './adult-guides';
+
+/** seofat.com/adult-seo-services-agency/. The words are those of the live page and must stay as they are. */
+export default {
+  sections: [
+    {
+      type: 'keyhole',
+      title: ['Confidential *Adult*', '*SEO Agency* for Dating,', 'Creator & eCommerce', 'Brands'],
+      texts: [
+        'An adult SEO agency helps legal, age-restricted businesses earn organic search traffic when most paid advertising channels are closed to them. SEOFAT is an adult SEO agency for adult toy stores, dating platforms, creator and subscription brands, webcam and video platforms and adult publishers. We combine technical SEO, intent-based keyword strategy, compliant content and ethical link building, and we work under NDA so your brand and data stay private.',
+        'Unlike a generalist agency, an adult SEO agency understands SafeSearch labeling, the limits on adult link sources, payment-processor rules and age-verification laws, and builds a strategy that respects them. We do not promise specific rankings; we do commit to transparent work and monthly reporting.',
+      ],
+      action: { label: 'Request a 30-Minute Free Adult SEO Consultation', href: '/contact-us/' },
+      inside: {
+        title: 'What Does an *Adult SEO Agency* Do?',
+        text: 'Adult SEO follows the same principles as any search strategy, but in a stricter environment shaped by:',
+        points: ['Content restrictions', 'Stigma and public perception', 'Compliance and legal regulations', 'Privacy expectations'],
+        texts: [
+        'An adult SEO agency handles that complexity end to end: it audits crawlability, indexing, speed and SafeSearch labeling; maps keywords to pages by search intent; plans non-explicit supporting content such as category copy, buying guides and FAQs; earns links from legitimate industry sources; and reports progress in plain language every month.',
+        'The goal is durable organic visibility for lawful adult businesses, without the ad bans, account suspensions and rising CPCs that come with paid channels. For a breakdown of deliverables and pricing, see [our adult SEO plans](/adult-seo-plan/).',
+      ],
+      },
+    },
+    {
+      type: 'counters',
+      items: [
+        { value: '100%', label: 'Adult SEO Focus' },
+        { value: '100%', label: 'White-Label SEO' },
+        { value: '500+', label: 'Team of Experts' },
+        { value: '98%', label: 'Client Retention' },
+        { value: '100%', label: 'On-Time Project Delivery' },
+      ],
+    },
+    {
+      type: 'paper',
+      title: 'Why Adult Brands Choose SEOFAT as Their *Adult SEO Agency*',
+      texts: [
+        'SEOFAT is an adult SEO agency that understands the real constraints adult brands face: content restrictions, advertising bans, limited link sources and public perception. Strategies start from the realities of your niche rather than a generic template.',
+        'Whether you run an adult toy store, a creator brand or a video platform, we combine technical SEO, intent-led content and white-hat link building, and we report on traffic, sign-ups and sales rather than vanity metrics.',
+      ],
+      points: ['Adult-industry specialists', 'NDA-backed confidentiality', 'Global and local campaigns', 'Transparent monthly reporting'],
+      action: { label: 'Start An Adult Business With US', href: '/contact-us/' },
+    },
+    {
+      type: 'doors',
+      title: 'Selected Adult SEO Agency *Case Studies*',
+      text: 'The results below were reported for past SEOFAT projects. Results depend on each site’s starting point, competition and execution, and are not a guarantee of future outcomes.',
+      items: [
+        { title: 'JS Doll', text: 'In three months, JS Doll gained 35.2K+ backlinks and 69.5K+ new organic visitors and ranked on page one for key adult doll searches after we added niche content, improved speed and refined the user flow.', value: '69.5K+', label: 'new organic visitors' },
+        { title: 'Snifffr', text: 'Organic traffic climbed 250% and user sign-ups rose 300% after we improved site navigation and supported community-focused campaigns for this fetish community platform.', value: '300%', label: 'user sign-ups' },
+        { title: 'FantasyGF', text: 'Paying subscribers increased by 240% and organic traffic by 200%, and the conversion rate rose from 2% to 4.5%, after changes to app store listings and landing pages.', value: '240%', label: 'paying subscribers' },
+        { title: 'SugarLab.ai', text: 'Over three months of content and UX work, organic traffic climbed 350%, 90+ long-tail keywords started ranking, the speed score moved from 60% to 95% and the sign-up rate rose from 1.8% to 3.2%.', value: '350%', label: 'organic traffic' },
+        { title: 'Candy AI App', text: 'Downloads grew 4x and retention improved 180% in three months, and conversion rose from 1.5% to 3% through better app pages, metadata, retargeting and personalized campaigns.', value: '4x', label: 'downloads' },
+        { title: 'AllYourDolls App', text: 'In three months, organic visits rose 200%, monthly sales tripled and targeted emails lifted conversion from 1.7% to 3%, supported by faster, easier-to-navigate pages.', value: '200%', label: 'organic visits' },
+      ],
+    },
+    {
+      type: 'dial',
+      title: 'What Challenges Do Adult Websites Face, and How Does *SEOFAT Help?*',
+      text: 'Adult websites run into the same ten roadblocks again and again. Here is each challenge and how our adult SEO agency addresses it.',
+      labels: ['The Challenge', 'How SEOFAT Helps'],
+      items: [
+        { title: 'Advertising Bans', problem: 'Popular channels like Google, Facebook, and Instagram restrict adult content, limiting your ability to run PPC or social media ads to boost traffic and sales.', help: 'We build organic visibility through high-intent keyword targeting and content optimization that do not depend on ad approval.' },
+        { title: 'High Competition', problem: 'Large tube platforms and established brands dominate head terms, so standing out without data-driven adult SEO is hard.', help: 'We analyze competitors’ keywords and content gaps and target winnable long-tail and niche terms they are missing.' },
+        { title: 'Difficulty in Getting Backlinks', problem: 'Due to reputational risks or platform policies, most websites avoid linking to adult content. This restricts building backlinks for adult sites.', help: 'We run outreach to relevant industry publications, directories, forums and partners and earn links editorially, without paid link networks or private blog networks.' },
+        { title: 'Privacy Requirements', problem: 'Adult websites and similar platforms require a high level of privacy. Sharing data with the wrong agency can be dangerous.', help: 'We work under NDA, keep reporting private and do not disclose client relationships without permission.' },
+        { title: 'Legal Compliance', problem: 'Adult sites must comply with the laws and content policies of every market they serve, or they risk de-indexing, penalties or losing payment partners.', help: 'Our SEO audits flag missing age gates, disclaimers, privacy policies and consent documentation for your legal team to review, and we implement fixes without harming rankings.' },
+        { title: 'Indexing & Crawlability Issues', problem: 'Search engines may skip pages or block them from SERPs in case you have an unstructured website.', help: 'We set up XML sitemaps, crawl-friendly architecture and correct explicit-content labeling so search engines can index your key pages.' },
+        { title: 'Duplicate Content and Tag Overuse', problem: 'Copied descriptions and thousands of thin tag pages dilute rankings and waste crawl budget.', help: 'We write unique category copy, set canonical rules and clean up tag pages.' },
+        { title: 'Poor User Experience', problem: 'Due to the large size of media files, such as videos and images, adult websites often encounter loading issues, which can negatively impact their search engine ranking factors.', help: 'We improve Core Web Vitals, compress media and set up content delivery networks so pages load fast on mobile.' },
+        { title: 'Negative Perception', problem: 'The adult industry is often perceived negatively, which can damage your brand reputation and limit partnerships, affecting SEO performance.', help: 'We position your brand professionally with clean design signals, clear policies and trust pages that reassure users and partners.' },
+        { title: 'Lack of SEO Specialists', problem: 'SEO companies often avoid working with adult website owners and content creators, as they lack a comprehensive understanding of the industry.', help: 'As a dedicated adult SEO agency, SEOFAT works with adult websites every day and knows which tactics are safe in this niche.' },
+      ],
+    },
+    { type: 'banner', look: 'lady', title: 'Grow Adult Search Visibility With SEOFAT', texts: ['Talk to SEOFAT about your adult brand, your markets and your goals, and get a confidential plan for sustainable organic growth.'], action: { label: 'Hire an Adult SEO Agency!', href: '/contact-us/' } },
+    {
+      type: 'lipsticks',
+      title: 'Why SEO Matters for *Adult Businesses*',
+      texts: [
+        'The adult industry is one of the most commercially active yet most restricted online sectors. Paid ads are limited, social reach is fragile and partnerships are harder to win, so organic search carries more weight than it does for mainstream brands.',
+        'Here is why SEO is essential for adult businesses:',
+      ],
+      items: [
+        { title: 'Boost Organic Growth', text: 'Ranking for the category, product and feature terms your audience searches builds traffic that keeps arriving without per-click costs.' },
+        { title: 'High Buyer Intent', text: 'People searching for a specific product, platform or feature are often ready to buy or subscribe, so ranking for those terms reaches them at the right moment.' },
+        { title: 'Search Engines Are Traffic Drivers', text: 'Search engines such as Google and Bing are a major traffic source for many adult websites, so a search-friendly site supports visibility, user growth and revenue.' },
+        { title: 'Outrank Your Competition', text: 'Small and large sites alike can win by targeting the right keywords, especially long-tail and niche terms large competitors ignore.' },
+        { title: 'Maximize ROI', text: 'Unlike paid ads that stop when spending stops, well-ranking pages can keep bringing traffic and sales for months or years.' },
+        { title: 'Build Trust', text: 'Appearing for relevant searches, with clear policies and quality content, builds trust and authority even in niches some consider taboo.' },
+        { title: 'Mobile Responsiveness', text: 'Most adult traffic is mobile. SEO work on speed, responsive layout and structure improves rankings, clicks and conversions on phones.' },
+      ],
+    },
+    {
+      type: 'price',
+      title: 'How Much Does an Adult SEO Agency *Cost at SEOFAT?*',
+      from: '$500',
+      to: '$3,000',
+      unit: 'per month',
+      texts: [
+        'SEOFAT adult SEO plans range from $500 to $3,000 per month. Cost depends on site size, niche competition, the number of markets and how much technical work, content and link building is needed. A small niche site needs less than a large multi-country platform. Ask for a custom plan and we will explain exactly what each month includes.',
+        'Compare scope and tiers on our [adult SEO plans page](/adult-seo-plan/) before you talk to us.',
+      ],
+      action: { label: 'Get Custom Adult SEO Plan', href: '/contact-us/' },
+    },
+    {
+      type: 'matchboxes',
+      title: 'What Services Does Our *Adult SEO Agency* Offer?',
+      text: 'Every engagement combines the services below, scoped to your site and goals and delivered with white-hat methods.',
+      items: [
+        { title: 'Adult SEO Audits', text: 'A technical, content, link and compliance-readiness audit that finds slow pages, broken links, index bloat and thin content holding your site back.', icon: 'search-01' },
+        { title: 'Keyword Research', text: 'Intent-based keyword research covering head, long-tail and low-competition terms, mapped so each keyword cluster has one page.', icon: 'key-01' },
+        { title: 'On-Page SEO Optimization', text: 'Titles, meta descriptions, headings, content structure and internal links optimized for crawlability and engagement.', icon: 'content-writing' },
+        { title: 'Adult Link Building', text: 'Editorial outreach to relevant, reputable adult-industry sites; no paid link networks or private blog networks.', icon: 'link-01' },
+        { title: 'Content Creation', text: 'Unique, non-explicit product descriptions, category copy, guides and landing pages written to rank and convert.', icon: 'ai-magic' },
+        { title: 'Site Structure & UX Optimization', text: 'A clean, mobile-first structure and fast pages that make crawling easier and keep visitors engaged.', icon: 'dashboard-speed-01' },
+        { title: 'Monthly Reporting', text: 'Monthly reports on rankings, organic traffic, conversions, technical fixes, content and links earned, with next steps.', icon: 'chart-increase' },
+        { title: 'Confidential SEO Consulting', text: 'Confidential strategy advice under NDA, with private reporting and discreet communication.', icon: 'mask-theater-01' },
+      ],
+    },
+    { type: 'banner', look: 'laces', title: 'Get a Tailored Adult SEO Strategy for Your Website', texts: [
+        'Every plan is built around your business model, niche, markets and growth goals.',
+        'Hire an adult SEO agency that improves your site’s visibility, traffic and revenue safely and transparently.',
+      ], action: { label: 'Talk to us', href: '/contact-us/' } },
+    {
+      type: 'bands',
+      title: 'Which Adult Industries Does *SEOFAT Serve?*',
+      text: 'We provide SEO for lawful adult businesses that serve adults (18+), including:',
+      names: [
+        'Adult video sites',
+        'Webcam platforms',
+        'Fetish communities',
+        'Lawful companionship directories',
+        'Adult toy stores',
+        'Creator and subscription platforms',
+        'Adult blogs and creator promo pages',
+      ],
+      action: { label: 'Book a Free Consultation', href: '/contact-us/' },
+    },
+    {
+      type: 'blinds',
+      title: 'Why Choose SEOFAT as Your *Adult SEO Agency?*',
+      text: 'SEOFAT is a dedicated adult SEO agency. Our team understands adult niches, respects your privacy and focuses on measurable outcomes in a restricted search environment.',
+      items: [
+        { title: 'Adult-Industry Focused', text: 'Our team specializes in SEO for adult websites, from adult toy stores to fetish communities, and knows what works and what is risky in this niche.' },
+        { title: 'Privacy and Confidentiality', text: 'Every project runs under NDA, with private reporting and discreet communication.' },
+        { title: 'Performance-Oriented Solutions', text: 'We measure success in qualified traffic, engagement and conversions, not rankings alone.' },
+        { title: 'Custom SEO Campaigns', text: 'Plans are tailored to your business model, services, markets and audience rather than a fixed package.' },
+        { title: 'Experience in Restricted Industries', text: 'We work across adult and other restricted industries, and we share relevant case examples on request.' },
+        { title: 'Complete SEO Services', text: 'Keyword planning, technical SEO, content, link building and reporting under one roof.' },
+        { title: 'Global and Local SEO', text: 'We plan geo-targeted and multi-country campaigns, taking into account that adult-content laws differ by country and state.' },
+        { title: 'Responsive Support', text: 'Our team responds quickly and keeps you updated on what is happening and what comes next.' },
+      ],
+    },
+    {
+      type: 'book',
+      title: 'Adult SEO Agency Services Across *Global Markets*',
+      text: 'We support adult brands in many cities and countries, adapting each campaign to local search behavior and legal requirements. Explore our local and topic guides below.',
+      links: guides,
+    },
+    { type: 'banner', look: 'silk', title: 'Partner With SEOFAT, an Adult SEO Agency You Can Trust', texts: ['Whether you are launching a new adult website or scaling an established NSFW brand, SEOFAT builds a confidential, compliant SEO plan around your goals. Read [how to hire an adult SEO agency](/hire-adult-seo-agency/) first if you are comparing options.'], action: { label: 'Get Adult SEO Pricing and Packages', href: '/contact-us/' } },
+    {
+      type: 'faq',
+      title: 'Adult SEO Agency FAQs',
+      questions: [
+        { question: 'How do I choose the right adult SEO agency?', answer: 'Ask for verifiable case studies in your niche, check that link building avoids paid link networks and private blog networks, confirm the agency understands SafeSearch, age verification and payment-processor rules, look for clear reporting with no guaranteed rankings, and make sure an NDA is offered as standard.' },
+        { question: 'How much does an adult SEO agency cost?', answer: 'SEOFAT adult SEO plans range from $500 to $3,000 per month, depending on site size, competition, markets and scope.' },
+        { question: 'Do you work with escort or companionship websites?', answer: 'Only lawful companionship businesses, and only where local law allows. In the US, FOSTA-SESTA makes promoting or facilitating prostitution online illegal. SEOFAT does not provide SEO for services that offer sexual services for payment where that is illegal, and we do not work with any business linked to trafficking or exploitation.' },
+        { question: 'Is SEO for adult sites legal?', answer: 'Yes. SEO itself is a legal marketing practice. The business and content being promoted must comply with the laws of each market served, and SEOFAT uses white-hat methods only.' },
+        { question: 'What types of adult businesses do you work with?', answer: 'We work with lawful adult businesses that serve adults, including:\n• Adult video sites\n• Webcam platforms\n• Fetish communities\n• Lawful companionship directories, where permitted\n• Adult toy stores\n• Creator and subscription platforms\n• Adult blogs and creator promo pages' },
+        { question: 'How long does it take to see SEO results?', answer: 'Many sites see early movement in 2 to 3 months, while significant gains often take 4 to 6 months or longer, depending on competition, niche and starting point. Results are not guaranteed.' },
+        { question: 'Do you offer link building for adult websites?', answer: 'Yes. We earn links through outreach to relevant industry blogs, publications, forums and directories, and avoid paid link networks.' },
+      ],
+    },
+    { type: 'contact', title: 'Let’s Drive Results Together', texts: ['Fill your requirements to get started!'], button: 'Get In Touch' },
+  ],
+} satisfies AdultContent;

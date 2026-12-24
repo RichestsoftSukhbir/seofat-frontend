@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useRef } from 'react';
 import { useSectionMotion } from '@/site/ui/useSectionMotion';
-import { LitText, lightUp } from '../../parts/LitText';
+import { LitText, lightUp } from '@/site/ui/LitText';
 
 gsap.registerPlugin(ScrollTrigger);
 

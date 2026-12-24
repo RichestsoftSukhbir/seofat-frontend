@@ -129,7 +129,7 @@ export default {
       items: [
         { text: 'Search visibility for the queries your future players already use.', image: '/assets/images/casino/old-binoculars.avif' },
         { text: 'Targeted reach in the markets where you hold a licence.', image: '/assets/images/casino/market-flags.avif' },
-        { text: 'Organic traffic without per-click costs, which matters when paid gambling ads are restricted.', image: '/assets/images/casino/night-traffic.avif' },
+        { text: 'Organic traffic without per-click costs, which matters when [paid gambling ads](/blog/seo-for-gambling-websites/) are restricted.', image: '/assets/images/casino/night-traffic.avif' },
         { text: 'Stronger brand trust from accurate content and visible compliance information.', image: '/assets/images/casino/desk-handshake.avif' },
         { text: 'Long-term growth from content and links that keep working after publication.', image: '/assets/images/casino/tall-towers.avif' },
       ],
@@ -238,7 +238,7 @@ export default {
       type: 'contact',
       title: 'Conclusion',
       texts: [
-        'iGaming SEO services work best for operators and affiliates that combine strong SEO fundamentals with strict compliance. SEOFAT handles strategy, content, technical SEO, link building and reporting for licensed iGaming brands, so you can focus on running your platform responsibly. Request a proposal to see what a plan for your markets would look like.',
+        'iGaming SEO services work best for operators and affiliates that combine strong SEO fundamentals with strict compliance. SEOFAT handles strategy, content, technical SEO, [link building](/blog/the-complete-casino-backlinks-guide/) and reporting for licensed iGaming brands, so you can focus on running your platform responsibly. Request a proposal to see what a plan for your markets would look like.',
       ],
       button: 'Get Proposal',
     },

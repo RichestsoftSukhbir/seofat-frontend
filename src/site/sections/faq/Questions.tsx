@@ -50,7 +50,7 @@ export function Questions({ questions }: { questions: Question[] }) {
             </h3>
             <div id={id} className={`grid transition-[grid-template-rows,visibility] ${ease} ${isOpen ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'}`}>
               <div className="overflow-hidden">
-                <p className={`max-w-[62ch] pr-6 pb-8 text-lead text-white/80 transition-opacity ${ease} ${isOpen ? '' : 'opacity-0'}`}>{answer}</p>
+                <p className={`max-w-[62ch] pr-6 pb-8 whitespace-pre-line text-lead text-white/80 transition-opacity ${ease} ${isOpen ? '' : 'opacity-0'}`}>{answer}</p>
               </div>
             </div>
           </li>

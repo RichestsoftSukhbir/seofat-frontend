@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
 import { Rich } from '@/site/ui/Rich';
 import { DieCube, Dots, sides } from '../parts/DieCube';
-import { useSteps } from '../parts/useProgress';
+import { useSteps } from '@/site/ui/useSteps';
 import type { Of } from '../types';
 
 /** A big red die rolls with the scroll and shows the number of the point that is lit. Needs up to 6 points. */

@@ -1,4 +1,5 @@
 import { type ComponentType, createElement } from 'react';
+import type { AdultContent } from '@/site/adult/types';
 import type { CasinoContent } from '@/site/casino/types';
 
 export type Template = {
@@ -16,6 +17,15 @@ const casino = (name: string, load: () => Promise<{ default: CasinoContent }>): 
   },
 });
 
+/** An adult page: the adult sections filled with one content file. */
+const adult = (name: string, load: () => Promise<{ default: AdultContent }>): Template => ({
+  name: `Adult: ${name}`,
+  load: async () => {
+    const [{ AdultPage }, { default: content }] = await Promise.all([import('@/site/adult/AdultPage'), load()]);
+    return { default: () => createElement(AdultPage, { content }) };
+  },
+});
+
 /**
  * Every design an editor can pick in WordPress. The key is what WordPress stores on the page,
  * so do not rename a key that is in use. A key must differ from the old theme's file names (no ".php").
@@ -24,6 +34,7 @@ const casino = (name: string, load: () => Promise<{ default: CasinoContent }>): 
 export const templates: Record<string, Template> = {
   'casino/igaming-seo-services': casino('iGaming SEO services', () => import('@/site/casino/content/igaming-seo-services')),
   'casino/seo-for-casino': casino('Casino SEO services', () => import('@/site/casino/content/seo-for-casino')),
+  'adult/adult-seo-services-agency': adult('Adult SEO agency', () => import('@/site/adult/content/adult-seo-services-agency')),
   'casino/seo-services-for-casino-industry': casino('SEO services for the casino industry', () => import('@/site/casino/content/seo-services-for-casino-industry')),
   'casino/casino-backlinks': casino('Casino backlinks', () => import('@/site/casino/content/casino-backlinks')),
   'casino/seo-for-gambling-websites': casino('Gambling SEO strategies', () => import('@/site/casino/content/seo-for-gambling-websites')),

@@ -7,8 +7,8 @@ import { Rich } from '@/site/ui/Rich';
 import { type SwapState, SwapText, useSwap } from '@/site/ui/SwapText';
 import { useSectionMotion } from '@/site/ui/useSectionMotion';
 import { Chip } from '../parts/Chip';
-import { stateOf } from '../parts/StepText';
-import { useSteps } from '../parts/useProgress';
+import { stateOf } from '@/site/ui/StepText';
+import { useSteps } from '@/site/ui/useSteps';
 import type { Of } from '../types';
 
 gsap.registerPlugin(ScrollTrigger);

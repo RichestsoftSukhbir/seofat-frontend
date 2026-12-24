@@ -7,7 +7,7 @@ import { Icon } from '@/site/ui/Icon';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
 import { Rich } from '@/site/ui/Rich';
 import { useSectionMotion } from '@/site/ui/useSectionMotion';
-import { LitText, lightUp } from '../parts/LitText';
+import { LitText, lightUp } from '@/site/ui/LitText';
 import type { Of } from '../types';
 
 gsap.registerPlugin(ScrollTrigger);
