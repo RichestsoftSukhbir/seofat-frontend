@@ -1,8 +1,5 @@
-/** One rectangle over the whole canvas. */
-export const vertex = 'attribute vec2 at;void main(){gl_Position=vec4(at,0.,1.);}';
-
 /** Silk: a few waves bent into each other, lit from the left. If `hole` has a size, a keyhole with a metal rim is cut out. All positions in canvas pixels. */
-export const fragment = `
+export const silk = `
 precision highp float;
 uniform vec2 size,touch;
 uniform float time;

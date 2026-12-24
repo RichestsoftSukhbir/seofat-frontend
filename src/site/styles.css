@@ -277,6 +277,14 @@ body:has([data-light-start]) header[data-clear] {
   }
 }
 
+/* Rows of a list that has just been swapped */
+@keyframes line-in {
+  from {
+    translate: 0 1rem;
+    opacity: 0;
+  }
+}
+
 /* RollingNumber: a strip with 0 to 9 behind a window of one digit. New digits start at 0. */
 .roll {
   overflow: clip;

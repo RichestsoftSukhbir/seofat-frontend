@@ -3,16 +3,16 @@ import { Contact } from '@/site/sections/contact/Contact';
 import { Faq } from '@/site/sections/faq/Faq';
 import { Bands } from './sections/Bands';
 import { Banner } from './sections/Banner';
+import { Billboard } from './sections/Billboard';
 import { Blinds } from './sections/Blinds';
-import { Book } from './sections/Book';
 import { Counters } from './sections/Counters';
 import { Dial } from './sections/Dial';
-import { Doors } from './sections/Doors';
+import { Globe } from './sections/Globe';
 import { Keyhole } from './sections/Keyhole';
 import { Lipsticks } from './sections/Lipsticks';
-import { Matchboxes } from './sections/Matchboxes';
 import { Paper } from './sections/Paper';
 import { Price } from './sections/Price';
+import { Wall } from './sections/Wall';
 import type { AdultContent, Section } from './types';
 
 function show(section: Section) {
@@ -23,24 +23,24 @@ function show(section: Section) {
       return <Counters {...section} />;
     case 'paper':
       return <Paper {...section} />;
-    case 'doors':
-      return <Doors {...section} />;
+    case 'billboard':
+      return <Billboard {...section} />;
     case 'dial':
       return <Dial {...section} />;
     case 'lipsticks':
       return <Lipsticks {...section} />;
     case 'price':
       return <Price {...section} />;
-    case 'matchboxes':
-      return <Matchboxes {...section} />;
+    case 'wall':
+      return <Wall {...section} />;
     case 'banner':
       return <Banner {...section} />;
     case 'bands':
       return <Bands {...section} />;
     case 'blinds':
       return <Blinds {...section} />;
-    case 'book':
-      return <Book {...section} />;
+    case 'globe':
+      return <Globe {...section} />;
     case 'faq':
       return <Faq faq={{ title: [section.title], questions: section.questions }} />;
     case 'contact':
