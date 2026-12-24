@@ -285,6 +285,25 @@ body:has([data-light-start]) header[data-clear] {
   }
 }
 
+/* The square of a camera that looks for the focus, and its flash */
+@keyframes find-focus {
+  0%,
+  100% {
+    scale: 1.18;
+    opacity: 0.55;
+  }
+  45%,
+  70% {
+    scale: 0.86;
+    opacity: 1;
+  }
+}
+@keyframes camera-flash {
+  from {
+    opacity: 0.85;
+  }
+}
+
 /* RollingNumber: a strip with 0 to 9 behind a window of one digit. New digits start at 0. */
 .roll {
   overflow: clip;

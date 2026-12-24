@@ -23,7 +23,7 @@ const looks = [
 ];
 
 /** Paper wristbands from a club, one for each name. They are pulled in from both sides and lie over each other. */
-export function Bands({ title, text, names, action }: Of<'bands'>) {
+export function Bands({ title, text, names, end, action }: Of<'bands'>) {
   const root = useRef<HTMLElement>(null);
 
   useSectionMotion(
@@ -41,7 +41,11 @@ export function Bands({ title, text, names, action }: Of<'bands'>) {
     <section ref={root} className="overflow-clip bg-plum pt-16 pb-16 text-white lg:pt-24 lg:pb-24 short:pt-20">
       <div className="px-5 text-center md:px-12">
         <RevealHeadline size="title" accent="text-rose" lines={[title]} className="text-balance lg:text-[clamp(3rem,5.4vw,6.5rem)]" />
-        <p className="mx-auto mt-4 max-w-[70ch] text-lead text-white/80">{text}</p>
+        {[text].flat().map((part) => (
+          <p key={part} className="mx-auto mt-4 max-w-[70ch] text-lead text-white/80">
+            {part}
+          </p>
+        ))}
       </div>
       <ul className="mt-10 lg:mt-12">
         {names.map((name, index) => {
@@ -51,19 +55,22 @@ export function Bands({ title, text, names, action }: Of<'bands'>) {
               <h3
                 data-band
                 style={{ '--at': at } as React.CSSProperties}
-                className={`relative -mx-6 flex min-h-13 items-center py-2 pr-4 pl-10 shadow-[0_0.5rem_1.2rem_rgb(0_0_0/0.4)] lg:min-h-17 lg:pl-(--at) short:min-h-14 ${color}`}
+                className={`relative -mx-6 flex min-h-13 items-center py-2 pr-4 pl-10 shadow-[0_0.5rem_1.2rem_rgb(0_0_0/0.4)] lg:min-h-17 ${name.length > 34 ? 'lg:pl-[min(var(--at),26%)]' : 'lg:pl-(--at)'} short:min-h-14 ${color}`}
               >
                 {/* Holes of the strap, and the glued end */}
                 <span aria-hidden className="absolute inset-y-0 right-8 w-24 bg-[radial-gradient(circle,var(--color-plum)_0.24rem,transparent_0.26rem)] bg-size-[1.5rem_100%] max-sm:hidden lg:w-60" />
-                <span className="font-display text-[clamp(1.4rem,6.3vw,2.4rem)] leading-none uppercase lg:text-[min(3.1vw,3.6rem)]">{name}</span>
+                <span className={`font-display relative leading-none uppercase ${name.length > 34 ? 'text-[clamp(1.1rem,5vw,2rem)] lg:text-[min(2.5vw,3rem)]' : 'text-[clamp(1.4rem,6.3vw,2.4rem)] lg:text-[min(3.1vw,3.6rem)]'} lg:whitespace-nowrap`}>{name}</span>
               </h3>
             </li>
           );
         })}
       </ul>
-      <div className="mt-11 text-center lg:mt-14">
-        <Button href={action.href}>{action.label}</Button>
-      </div>
+      {end && <p className="mx-auto mt-11 max-w-[64ch] px-5 text-center text-subhead lg:mt-14">{end}</p>}
+      {action && (
+        <div className="mt-11 text-center lg:mt-14">
+          <Button href={action.href}>{action.label}</Button>
+        </div>
+      )}
     </section>
   );
 }

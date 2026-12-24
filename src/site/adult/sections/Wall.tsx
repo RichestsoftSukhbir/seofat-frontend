@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useRef } from 'react';
 import { scrollToY } from '@/site/layout/SmoothScroll';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
+import { Rich } from '@/site/ui/Rich';
 import { useSectionMotion } from '@/site/ui/useSectionMotion';
 import type { Of } from '../types';
 
@@ -78,7 +79,7 @@ export function Wall({ title, text, items }: Of<'wall'>) {
                   </div>
                   <div className="p-5 pt-1 lg:min-h-[41%] lg:p-6 lg:pt-1 short:p-5 short:pt-0">
                     <h3 className="font-display text-[1.9rem] leading-[1.08] uppercase transition-colors duration-300 group-hover:text-lime lg:text-[clamp(1.5rem,2.1vw,2.6rem)]">{item.title}</h3>
-                    <p className="mt-2 text-base leading-normal text-white/80 lg:text-[clamp(0.9375rem,1.05vw,1.1875rem)]">{item.text}</p>
+                    <p className="mt-2 text-base leading-normal text-white/80 lg:text-[clamp(0.9375rem,1.05vw,1.1875rem)]"><Rich text={item.text} /></p>
                   </div>
                   <span aria-hidden data-shade={index} className="pointer-events-none absolute inset-0 bg-ink opacity-0" />
                 </li>

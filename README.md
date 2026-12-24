@@ -38,6 +38,8 @@ public/                Images and other files served as they are
 scripts/avif.mjs       Turns a picture into AVIF. All pictures in the new design are AVIF
 scripts/casino-red.mjs Gives photos the red light of the casino pages
 scripts/adult-shadow.mjs  Cuts out the silhouette of the adult pages
+scripts/adult-thing.mjs   Gives a photo of an object a white background, for the banner `thing`
+scripts/adult-photos.md   Where the photos of the adult pages come from
 scripts/icons.mjs      Downloads the icons listed in icon-names.ts (run it after adding one)
 ```
 
@@ -51,7 +53,7 @@ Rules: styling is Tailwind only. Scroll animation uses GSAP; hover, menus and ot
 4. Check it at `/preview/<key>/`.
 5. In WordPress, create the page, choose "Next.js: …" under Template, and fill in Yoast.
 
-Adult pages work the same way in `src/site/adult/`: `types.ts` lists the sections, `content/` has one file per page, keys start with `adult/`. Nothing explicit, and nobody who can be recognized. Only landing pages get a design here, not the blog and listing pages of the site. Every further category gets its own folder beside these two, with its own sections.
+Adult pages work the same way in `src/site/adult/`: `types.ts` lists the sections, `content/` has one file per page, keys start with `adult/`. Every page starts with its own `opening` scene, so no two feel the same. `Show.tsx` loads only the code of the sections a page has. Nothing explicit, and nobody who can be recognized. Only landing pages get a design here, not the blog and listing pages of the site. Every further category gets its own folder beside these two, with its own sections.
 
 WordPress side: `wp-content/mu-plugins/seofat-headless.php` and the constants listed at its top, in `wp-config.php`.
 

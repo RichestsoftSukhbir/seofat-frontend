@@ -64,8 +64,32 @@ function Laces({ title, texts, action }: Omit<Of<'banner'>, 'look'>) {
   );
 }
 
+const colors = { rose: 'bg-[#ff6da5]', lime: 'bg-lime', blush: 'bg-[#ffc4d5]' };
+
+/** One object that lies on the color. Its photo has a white background, which `multiply` turns into the color. */
+function Thing({ title, texts, action, image, tone = 'rose' }: Omit<Of<'banner'>, 'look'>) {
+  return (
+    <section className="bg-ink px-3 py-8 md:px-12 lg:py-14">
+      <div data-stage className={`relative isolate flex flex-col overflow-hidden rounded-3xl text-ink lg:min-h-[29rem] lg:justify-center 2xl:min-h-[34rem] ${colors[tone]}`}>
+        <img data-thing src={image} alt="" width={1200} height={900} loading="lazy" decoding="async" className="order-last -z-10 -mt-4 w-full mix-blend-multiply [mask-image:linear-gradient(transparent,#000_18%)] lg:absolute lg:top-1/2 lg:right-0 lg:mt-0 lg:h-[112%] lg:w-[56%] lg:-translate-y-1/2 lg:object-cover lg:[mask-image:linear-gradient(90deg,transparent,#000_28%)]" />
+        <div className="p-6 md:p-12 lg:w-[62%]">
+          <RevealHeadline size="title" accent="text-white" lines={[title]} className="text-balance max-md:text-[clamp(2.4rem,10.8vw,4rem)] lg:text-[clamp(2.75rem,4.7vw,6rem)]" />
+          {texts.map((text) => (
+            <p key={text} className="mt-5 max-w-[46ch] text-lead font-semibold [&_a]:decoration-ink [&_a:hover]:text-inherit">
+              <Rich text={text} />
+            </p>
+          ))}
+          <Button href={action.href} tone="ink" className="mt-7">
+            {action.label}
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** Call to action in one color with one thing: the lady with the pearls, moving silk, or laces that are pulled tight. */
-export function Banner({ look, title, texts, action }: Of<'banner'>) {
+export function Banner({ look, title, texts, action, image, tone }: Of<'banner'>) {
   const root = useRef<HTMLDivElement>(null);
 
   useSectionMotion(
@@ -82,6 +106,7 @@ export function Banner({ look, title, texts, action }: Of<'banner'>) {
         if (!motion) return;
         const scrollTrigger = { trigger: stage, start: 'top 92%', end: wide ? 'top 25%' : 'top 15%', scrub: 0.5 };
         if (look === 'lady') gsap.from('[data-lady]', { yPercent: 22, xPercent: 6, ease: 'none', scrollTrigger });
+        if (look === 'thing') gsap.from('[data-thing]', { rotation: 7, xPercent: 14, ease: 'none', scrollTrigger });
         if (look === 'silk') gsap.from(stage, { clipPath: 'inset(18% 14% 18% 14% round 3rem)', ease: 'none', scrollTrigger });
         if (look === 'laces') {
           const pull = wide ? innerWidth * 0.13 : 60;
@@ -102,6 +127,13 @@ export function Banner({ look, title, texts, action }: Of<'banner'>) {
     return (
       <div ref={root}>
         <Laces title={title} texts={texts} action={action} />
+      </div>
+    );
+
+  if (look === 'thing')
+    return (
+      <div ref={root}>
+        <Thing title={title} texts={texts} action={action} image={image} tone={tone} />
       </div>
     );
 

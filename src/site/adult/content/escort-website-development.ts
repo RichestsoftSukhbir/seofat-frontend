@@ -1,0 +1,147 @@
+import type { AdultContent } from '../types';
+
+const image = (name: string) => `/assets/images/adult/${name}.avif`;
+
+/** seofat.com/escort-website-development/. A website is put together. The words come from the content sheet and the live page and must stay as they are. */
+export default {
+  sections: [
+    {
+      type: 'opening',
+      scene: 'layers',
+      title: ['Escort *Website*', '*Development* for', 'Legal Companionship', 'Businesses'],
+      texts: [
+        'SEOFAT provides escort website development for lawful, non-sexual companionship businesses. We create professional, mobile-friendly websites with custom layouts, secure inquiry forms, content management features and an SEO-ready structure. Our website development approach focuses on usability, website performance, data security and a clear presentation of eligible companionship and social services.',
+        "Website-related laws and platform policies vary by location and business model. In the United States, for example, 18 U.S.C. § 2421A addresses operating an interactive computer service with the intent to promote or facilitate another person's prostitution. Businesses should review applicable federal, state and local requirements before launching a website.",
+        'SEOFAT does not develop websites intended to promote unlawful sexual services or facilitate exploitation or trafficking. We recommend obtaining advice from a qualified legal professional before launch.',
+      ],
+      points: [
+        'Lawful Business Focus: Website development for eligible, non-sexual companionship services.',
+        'Professional, Custom Design: Clear layouts and consistent branding across devices.',
+        'Security and Privacy: Secure website configurations and protected inquiry forms.',
+        'Mobile-First Development: Responsive pages designed for usability and performance.',
+      ],
+      action: { label: 'Book a Free Consultation', href: '/contact-us/' },
+    },
+    {
+      type: 'checks',
+      title: 'Why Professional *Escort Website Development* Matters',
+      texts: ['A professional website helps lawful companionship businesses present their services clearly while supporting privacy and usability.'],
+      points: [
+        'Professional design: Builds credibility through consistent branding.',
+        'Privacy and security: Protects visitor and business information.',
+        'Mobile-friendly experience: Ensures smooth browsing across mobile devices.',
+        'SEO-friendly structure: Supports search visibility and website accessibility.',
+        'Payment options: Includes provider-approved, legally permitted payment methods.',
+        'Suitable hosting: Follows hosting and third-party usage policies.',
+        'Flexible development: Supports future content and website expansion.',
+      ],
+      end: 'SEOFAT provides website development for eligible, lawful companionship businesses, with a focus on usability, privacy and technical quality.',
+      action: { label: 'Discuss Your Website Needs', href: '/contact-us/' },
+    },
+    {
+      type: 'rooms',
+      look: 'browser',
+      title: 'SEOFAT’s Escort *Website Development* Services',
+      text: 'We handle the full build, from design and development to launch, for companionship websites that are ready to grow.',
+      items: [
+        {
+          title: 'Custom Website Design',
+          text: 'We create professional layouts with clear branding, intuitive navigation and suitable, non-explicit imagery.',
+          label: 'You receive:',
+          points: ['Custom layouts: Reflect your brand identity.', 'Responsive design: Adapt across desktop and mobile.', 'Easy navigation: Simplify browsing across website pages.', 'Suitable imagery: Follow non-explicit content guidelines.', 'Clear information: Display policies and contact details.'],
+          end: 'Every design guides visitors through essential website information.',
+          image: image('color-swatches'),
+        },
+        {
+          title: 'Secure Inquiry Form Development',
+          text: 'We build secure contact forms that protect visitor information and simplify general business inquiries.',
+          label: 'We add:',
+          points: ['Encrypted contact forms: Protect submitted information.', 'Custom inquiry fields: Collect essential visitor details.', 'Optional verification steps: Support responsible inquiry handling.', 'Automatic email confirmations: Acknowledge submitted inquiries.', 'Spam and bot protection: Reduce unwanted automated submissions.'],
+          end: 'Forms collect essential information and use appropriate security controls for handling submissions.',
+          image: image('retro-phone'),
+        },
+        {
+          title: 'SEO-Ready Website Structure',
+          text: 'Search visibility starts with a well-organized website structure and accessible technical SEO elements.',
+          label: 'Our development includes:',
+          points: ['Clean URLs: Create descriptive website addresses.', 'Metadata templates: Organize titles and descriptions.', 'Quality content: Publish useful, non-explicit information.', 'Location pages: Create unique, relevant local content.', 'Schema markup: Add appropriate structured data.', 'Internal linking: Connect relevant website pages.', 'XML sitemaps: Support search engine discovery.'],
+          end: 'After launch, our [escort SEO agency](/escort-seo-agency-in-usa/) team can take over ongoing optimization.',
+          image: image('spiral-stairs'),
+        },
+        {
+          title: 'Profile and Gallery Management',
+          text: 'Agencies need to manage many companion profiles without developer help, while keeping control over what is published.',
+          label: 'Features include:',
+          points: ['Individual profile panels with editable descriptions.', 'Discreet galleries with watermarking and image compression.', 'Languages and interests for each profile.', 'Availability calendars.', 'Private and public image controls.'],
+          end: 'Profile approval workflows mean nothing goes live until it has been reviewed against your content policy.',
+          image: image('photo-table'),
+        },
+        {
+          title: 'Membership and Payment Options (Where Permitted)',
+          text: 'Where it is lawful and your payment provider accepts your business, premium brands can add:',
+          points: ['Subscription billing.', 'Membership or VIP areas.', 'Gift cards.', 'PCI-compliant payment gateways.'],
+          end: 'Many mainstream processors restrict escort-related merchants, so we confirm provider acceptance in writing before building payment features.',
+          image: image('cash-wallet'),
+        },
+        {
+          title: 'Security, Privacy and Compliance Features',
+          text: 'Security and compliance are built into the site from day one, not added later.',
+          label: 'Every build includes:',
+          points: ['SSL/TLS encryption and a web application firewall.', 'An 18+ (or local legal age) age gate for visitors.', 'Age and identity verification records for everyone featured.', 'GDPR-ready consent, privacy policy and data-retention rules.', 'Terms that prohibit sexual services, plus an abuse and anti-trafficking reporting channel.'],
+          end: 'Automated off-site backups and malware scanning keep the site stable and recoverable.',
+          image: image('wet-glass'),
+        },
+      ],
+    },
+    { type: 'banner', look: 'thing', tone: 'rose', image: image('white-keyboard'), title: 'Build Your Escort Website With Professionals!', texts: [], action: { label: 'Book a Free Consultation', href: '/contact-us/' } },
+    {
+      type: 'pearls',
+      title: 'Our Development Approach: *Strategy First, Design Next*',
+      text: 'Every escort website development project follows six steps, starting with a scope review so the site stays lawful.',
+      items: [
+        { title: 'Consultation & Requirements', text: 'We learn about your market, brand and goals, and review your business model and jurisdiction so the scope stays lawful.' },
+        { title: 'Site Structure & Visual Design', text: 'We map pages and user journeys, then design intuitive layouts that guide visitors toward an inquiry.' },
+        { title: 'Custom Development', text: 'Clean, fast, scalable code with an easy-to-use content management backend.' },
+        { title: 'Content & SEO Setup', text: 'Page copy and metadata optimized for search, written in a professional, non-explicit tone.' },
+        { title: 'Launch & Optimization', text: 'Security checks, Core Web Vitals and performance testing, cross-device QA and analytics setup.' },
+        { title: 'Continued Support', text: 'Updates, backups, monitoring, upgrades and new features as your business grows.' },
+      ],
+    },
+    {
+      type: 'blinds',
+      title: 'Compliance Checklist *Before You Launch*',
+      text: 'We are web developers and marketers, not lawyers, so treat these points as a launch checklist to review with your legal adviser:',
+      items: [
+        { title: 'Local law', text: 'confirm your services are lawful in every city, state and country where you operate and advertise.' },
+        { title: 'US federal law', text: 'FOSTA-SESTA makes it a crime to operate a website with intent to promote or facilitate prostitution.' },
+        { title: 'Anti-trafficking', text: 'provide a way to report abuse or suspected trafficking, and remove content and cooperate with authorities when required.' },
+        { title: 'Age and consent', text: 'keep verified age and written consent records for everyone pictured or profiled, and show an 18+ notice.' },
+        { title: 'Data protection', text: 'GDPR, UK GDPR and US state privacy laws may apply to inquiry data.' },
+        { title: 'Platform policies', text: 'hosting, payment, email and ad platforms set their own rules; Google Ads, for example, prohibits ads for compensated sexual acts.' },
+      ],
+      action: { label: 'Request Your Free Consultation', href: '/contact-us/' },
+    },
+    {
+      type: 'story',
+      title: 'Why Businesses Choose *SEOFAT* for Website Development',
+      image: image('desk-lamp'),
+      texts: ['Businesses work with SEOFAT for four practical reasons:'],
+      points: ['Industry understanding: Experience with regulated business requirements.', 'Easy management: Websites with user-friendly content management.', 'Flexible pricing: Project costs based on required features.', 'Integrated services: Website development, technical SEO and content.'],
+      end: 'Share your website requirements, preferred features and project goals. SEOFAT can provide a suitable development plan, estimated timeline and project quote for eligible, lawful businesses.',
+      action: { label: 'Start Your Escort Website Project Today!', href: '/contact-us/' },
+    },
+    {
+      type: 'faq',
+      title: 'Frequently Asked Questions',
+      questions: [
+        { question: 'Do you develop websites for agencies and independent businesses?', answer: 'SEOFAT provides custom website development for eligible, lawful businesses, based on their requirements and project scope.' },
+        { question: 'Can you build a secure and privacy-focused website?', answer: 'Yes. We can implement SSL/TLS encryption, secure forms, access controls and appropriate privacy features.' },
+        { question: 'Do you provide SEO services after website development?', answer: 'Yes. SEO services may include technical audits, on-page optimization, content improvements and performance monitoring.' },
+        { question: 'How do you address website misuse and safety concerns?', answer: 'We can implement content policies, reporting options, access controls and appropriate verification features to support responsible website management.' },
+        { question: 'Can you integrate online payments or membership features?', answer: 'Integrations depend on business eligibility, applicable laws and written approval from the relevant service providers.' },
+        { question: 'Do you provide ongoing website maintenance and support?', answer: 'Yes. Maintenance options can include software updates, backups, security monitoring and technical troubleshooting.' },
+      ],
+    },
+    { type: 'contact', title: 'Let’s Drive Results Together', texts: ['Fill your requirements to get started!'], button: 'Get In Touch' },
+  ],
+} satisfies AdultContent;

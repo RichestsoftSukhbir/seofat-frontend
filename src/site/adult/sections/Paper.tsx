@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useRef } from 'react';
 import { Button } from '@/site/ui/Button';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
+import { Rich } from '@/site/ui/Rich';
 import { useSectionMotion } from '@/site/ui/useSectionMotion';
 import type { Of } from '../types';
 
@@ -24,7 +25,7 @@ export function Paper({ title, texts, points, action }: Of<'paper'>) {
           // The text is as dark as the bars behind it, so it can be read where they have gone.
           gsap.fromTo(text, { backgroundSize: '100% 100%' }, { backgroundSize: '0% 100%', ease: 'none', scrollTrigger: { trigger: text, start: 'top 78%', end: 'bottom 60%', scrub: 0.4 } });
         });
-        gsap.from('[data-stamp]', { scale: 2.4, autoAlpha: 0, rotation: '+=24', duration: 0.38, ease: 'power4.in', stagger: 0.16, scrollTrigger: { trigger: '[data-stamps]', start: 'top 82%' } });
+        if (points) gsap.from('[data-stamp]', { scale: 2.4, autoAlpha: 0, rotation: '+=24', duration: 0.38, ease: 'power4.in', stagger: 0.16, scrollTrigger: { trigger: '[data-stamps]', start: 'top 82%' } });
       });
     },
     { scope: root },
@@ -39,10 +40,11 @@ export function Paper({ title, texts, points, action }: Of<'paper'>) {
         {texts.map((text) => (
           <p key={text} className="mb-6 text-lead leading-[1.75] font-semibold md:text-[clamp(1.25rem,1.65vw,1.75rem)] md:leading-[1.65]">
             <span data-hidden className="bg-[linear-gradient(var(--color-ink),var(--color-ink))] bg-right bg-no-repeat box-decoration-slice py-[0.12em] [background-size:0%_100%]">
-              {text}
+              <Rich text={text} />
             </span>
           </p>
         ))}
+        {points && (
         <ul data-stamps className="mt-9 grid gap-4 sm:grid-cols-2 md:gap-x-8 md:gap-y-6 lg:grid-cols-4">
           {points.map((point, index) => (
             <li key={point} className={tilts[index % tilts.length]}>
@@ -52,12 +54,15 @@ export function Paper({ title, texts, points, action }: Of<'paper'>) {
             </li>
           ))}
         </ul>
+        )}
       </div>
-      <div className="mt-10 text-center lg:mt-12">
-        <Button href={action.href} tone="lime">
-          {action.label}
-        </Button>
-      </div>
+      {action && (
+        <div className="mt-10 text-center lg:mt-12">
+          <Button href={action.href} tone="lime">
+            {action.label}
+          </Button>
+        </div>
+      )}
     </section>
   );
 }

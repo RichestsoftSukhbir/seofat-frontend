@@ -9,6 +9,8 @@ const tones = {
   lime: { base: 'bg-lime', fill: 'bg-white', label: 'var(--color-ink)' },
 };
 
+/** Long labels are a little smaller on phones, so the pill stays inside the page. */
+const long = 'max-md:px-5 max-md:text-[clamp(0.8125rem,3.75vw,1.0625rem)]';
 const sizes = { regular: 'min-h-14 px-8 max-[23.5rem]:px-6 max-[23.5rem]:text-base max-[23.5rem]:whitespace-normal', small: 'min-h-12 px-6' };
 
 type Props = { href: string; children: ReactNode; tone?: keyof typeof tones; size?: keyof typeof sizes; className?: string };
@@ -23,7 +25,7 @@ export function Button({ href, children, tone = 'white', size = 'regular', class
       whileHover="active"
       whileFocus="active"
       whileTap={{ scale: 0.95 }}
-      className={`relative inline-flex items-center overflow-hidden rounded-full font-semibold whitespace-nowrap ${sizes[size]} ${tones[tone].base} ${className}`}
+      className={`relative inline-flex items-center overflow-hidden rounded-full font-semibold whitespace-nowrap ${sizes[size]} ${tones[tone].base} ${typeof children === 'string' && children.length > 28 ? long : ''} ${className}`}
     >
       <m.span
         aria-hidden
