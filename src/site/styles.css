@@ -10,6 +10,8 @@
 
 /* Computers with little height, such as small laptops */
 @custom-variant short (@media (width >= 64rem) and (height < 54rem));
+/* Room for one whole card on the screen (casino Suits); smaller screens and reduced motion get a plain list. */
+@custom-variant deck (@media (prefers-reduced-motion: no-preference) and (height >= 36rem));
 
 @theme inline {
   --color-background: var(--background);
