@@ -74,7 +74,7 @@ export default {
           label: 'Features include:',
           points: ['Individual profile panels with editable descriptions.', 'Discreet galleries with watermarking and image compression.', 'Languages and interests for each profile.', 'Availability calendars.', 'Private and public image controls.'],
           end: 'Profile approval workflows mean nothing goes live until it has been reviewed against your content policy.',
-          image: image('photo-table'),
+          image: image('polaroid-wall'),
         },
         {
           title: 'Membership and Payment Options (Where Permitted)',
@@ -93,7 +93,7 @@ export default {
         },
       ],
     },
-    { type: 'banner', look: 'thing', tone: 'rose', image: image('white-keyboard'), title: 'Build Your Escort Website With Professionals!', texts: [], action: { label: 'Book a Free Consultation', href: '/contact-us/' } },
+    { type: 'banner', look: 'thing', tone: 'rose', image: image('key-ribbon'), title: 'Build Your Escort Website With Professionals!', texts: [], action: { label: 'Book a Free Consultation', href: '/contact-us/' } },
     {
       type: 'pearls',
       title: 'Our Development Approach: *Strategy First, Design Next*',

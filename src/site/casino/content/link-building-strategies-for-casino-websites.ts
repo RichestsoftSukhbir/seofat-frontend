@@ -29,7 +29,7 @@ export default {
         'Therefore, if you want your casino brand to be at the top of the list of the search results, above other competitors, then you need to have a well-planned, long-lasting link-building strategy and not spammy or black-hat tactics that put your brand at risk of penalties.',
       ],
       photos: [
-        '/assets/images/casino/market-flags.avif',
+        '/assets/images/casino/globe-chips.avif',
       ],
     },
     {

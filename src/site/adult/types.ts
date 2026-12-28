@@ -13,10 +13,10 @@ export type Section =
   | { type: 'keyhole'; title: string[]; texts: string[]; action: Action; inside: { title: string; text: string; points: string[]; texts: string[] } }
   /**
    * Opening. A photo with an effect that changes with the scroll: `rain` on a window, a `harbour` at night, a censored `mosaic`, a `torch` in a dark shop,
-   * a camera that finds its `focus`, a `stage` with lights. `layers` (a website in its parts) and `apps` (a wall of app tiles) have their own pictures.
+   * a camera that finds its `focus`, a `stage` with lights, `sand` in the wind, `smoke` that clears, the `glitter` of a mirror ball. `layers` (a website in its parts) and `apps` (a wall of app tiles) have their own pictures.
    * `middle`: the part of the photo that must stay visible on phones, 0 to 1 from the top left.
    */
-  | { type: 'opening'; scene: 'rain' | 'harbour' | 'mosaic' | 'torch' | 'focus' | 'stage' | 'layers' | 'apps'; title: string[]; texts: string[]; points?: string[]; action: Action; image?: string; middle?: [number, number] }
+  | { type: 'opening'; scene: 'rain' | 'harbour' | 'mosaic' | 'torch' | 'focus' | 'stage' | 'sand' | 'smoke' | 'glitter' | 'layers' | 'apps'; title: string[]; texts: string[]; points?: string[]; action: Action; image?: string; middle?: [number, number] }
   /** A wide photo that fades into the night, the headline on it, then texts that light up. Points can be "Name: what it means". */
   | { type: 'story'; title: string; texts: string[]; image: string; points?: string[]; end?: string; action?: Action }
   /** Services with a photo that fills the screen. `shop`: opens in a circle. `trip`: slides in. `camera`: seen through a camera. `browser`: in a browser window with tabs. Up to 6. */
@@ -35,8 +35,8 @@ export type Section =
   | { type: 'checks'; title: string; texts?: string[]; label?: string; points: string[]; end?: string; action?: Action }
   /** A big phone with one screen for each service. For many short texts. */
   | { type: 'phone'; title: string; text: string; items: (Item & { image: string })[] }
-  /** A film as wide as the screen, one frame for each point. */
-  | { type: 'reel'; title: string; text: string; items: (Item & { image: string })[] }
+  /** A film as wide as the screen, one frame for each point. Without a title it goes on with the points of the section before it. */
+  | { type: 'reel'; title?: string; text?: string; items: (Item & { image: string })[] }
   /** Long texts to read. A string is a paragraph, a list of strings a list. */
   | { type: 'chapters'; title: string; texts?: string[]; items: { title: string; blocks: (string | string[])[] }[]; end?: { title: string; texts: string[] } }
   /** A row of big rolling numbers. Up to 5. */

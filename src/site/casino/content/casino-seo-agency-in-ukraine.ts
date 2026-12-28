@@ -36,19 +36,19 @@ export default {
         'A specialized casino SEO agency helps businesses improve their website structure, create relevant content and build a stronger backlink profile while following applicable regulations.',
       ],
       photos: [
-        '/assets/images/casino/ad-keyboard.avif',
+        '/assets/images/casino/neon-slots.avif',
       ],
     },
     {
       type: 'fold',
       title: '*Casino SEO* typically focuses on:',
       items: [
-        { text: 'Improving organic search visibility for relevant keywords.', image: '/assets/images/casino/social-hands.avif' },
-        { text: 'Understanding search intent across casino and gaming topics.', image: '/assets/images/casino/old-binoculars.avif' },
-        { text: 'Optimizing website content, metadata and internal links.', image: '/assets/images/casino/writing-desk.avif' },
-        { text: 'Improving technical performance and mobile usability.', image: '/assets/images/casino/tall-towers.avif' },
-        { text: 'Earning relevant backlinks through editorial outreach.', image: '/assets/images/casino/desk-handshake.avif' },
-        { text: 'Monitoring organic traffic, keyword rankings and website performance.', image: '/assets/images/casino/night-traffic.avif' },
+        { text: 'Improving organic search visibility for relevant keywords.', image: '/assets/images/casino/poker-phone.avif' },
+        { text: 'Understanding search intent across casino and gaming topics.', image: '/assets/images/casino/roulette-binoculars.avif' },
+        { text: 'Optimizing website content, metadata and internal links.', image: '/assets/images/casino/card-pen.avif' },
+        { text: 'Improving technical performance and mobile usability.', image: '/assets/images/casino/chip-towers.avif' },
+        { text: 'Earning relevant backlinks through editorial outreach.', image: '/assets/images/casino/poker-shake.avif' },
+        { text: 'Monitoring organic traffic, keyword rankings and website performance.', image: '/assets/images/casino/casino-crowd.avif' },
       ],
     },
     {

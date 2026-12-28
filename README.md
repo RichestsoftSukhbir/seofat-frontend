@@ -39,7 +39,9 @@ scripts/avif.mjs       Turns a picture into AVIF. All pictures in the new design
 scripts/casino-red.mjs Gives photos the red light of the casino pages
 scripts/adult-shadow.mjs  Cuts out the silhouette of the adult pages
 scripts/adult-thing.mjs   Gives a photo of an object a white background, for the banner `thing`
-scripts/adult-photos.md   Where the photos of the adult pages come from
+scripts/made-photo.mjs    Turns generated pictures into AVIF for the adult and casino pages
+scripts/made-photos.txt   Name, shape and prompt of every generated picture
+scripts/adult-photos.md   Where the other photos of the adult pages come from
 scripts/icons.mjs      Downloads the icons listed in icon-names.ts (run it after adding one)
 ```
 

@@ -29,7 +29,7 @@ export default {
         'Before choosing a partner, casino businesses should understand which services align with their target audience, acquisition objectives and licensed markets. Factors such as industry experience, traffic quality, conversion tracking, campaign transparency and regulatory awareness can help determine whether an agency is the right fit.',
       ],
       photos: [
-        '/assets/images/casino/desk-handshake.avif',
+        '/assets/images/casino/poker-shake.avif',
       ],
     },
     {

@@ -170,7 +170,7 @@ export default {
             'Create engaging branded images and video content.',
             'Monitor audience engagement and brand sentiment.',
           ],
-          image: '/assets/images/casino/social-hands.avif',
+          image: '/assets/images/casino/poker-phone.avif',
         },
         {
           title: 'PPC Advertising for Casino Brands',
@@ -182,7 +182,7 @@ export default {
             'Use remarketing where platform policies permit.',
             'Track conversions and optimize campaign performance.',
           ],
-          image: '/assets/images/casino/ad-keyboard.avif',
+          image: '/assets/images/casino/neon-slots.avif',
         },
         {
           title: 'iGaming SEO Services',
@@ -206,7 +206,7 @@ export default {
             'Track installs, engagement and user retention.',
             'Encourage genuine app reviews and ratings.',
           ],
-          image: '/assets/images/casino/app-phone.avif',
+          image: '/assets/images/casino/chips-phone.avif',
         },
         {
           title: 'Casino Content Marketing',
@@ -218,7 +218,7 @@ export default {
             'Strengthen internal linking and content structure.',
             'Build brand credibility through informative content.',
           ],
-          image: '/assets/images/casino/writing-desk.avif',
+          image: '/assets/images/casino/card-pen.avif',
         },
         {
           title: 'YouTube Marketing for Casinos',
@@ -230,7 +230,7 @@ export default {
             'Promote content only where platform rules allow.',
             'Analyze video engagement to improve performance.',
           ],
-          image: '/assets/images/casino/film-camera.avif',
+          image: '/assets/images/casino/live-dealer.avif',
         },
       ],
     },

@@ -41,7 +41,7 @@ export default {
         { title: 'Reputation Management', text: "Monitor genuine customer feedback, respond professionally and maintain accurate business information across relevant platforms. Follow each platform's review and content policies.", image: image('white-sails') },
       ],
     },
-    { type: 'banner', look: 'thing', tone: 'lime', image: image('ink-cloud'), title: 'Escort SEO Agency- Increase inquiries. Dominate Australia’s escort searches.', texts: [], action: { label: 'Book Consultation', href: '/contact-us/' } },
+    { type: 'banner', look: 'thing', tone: 'lime', image: image('pearl-heel'), title: 'Escort SEO Agency- Increase inquiries. Dominate Australia’s escort searches.', texts: [], action: { label: 'Book Consultation', href: '/contact-us/' } },
     {
       type: 'chapters',
       title: 'How to Choose the Right *Escort SEO Agency* in Australia',

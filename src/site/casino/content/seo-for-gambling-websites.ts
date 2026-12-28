@@ -28,7 +28,7 @@ export default {
       ],
       photos: [
         '/assets/images/casino/night-stadium.avif',
-        '/assets/images/casino/ad-keyboard.avif',
+        '/assets/images/casino/neon-slots.avif',
       ],
     },
     {

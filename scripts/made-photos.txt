@@ -1,0 +1,118 @@
+Pictures made with Google Flow and ChatGPT for the adult and casino pages.
+Every line: folder|name|shape|opening (needs a small file for phones)|prompt
+
+Added to every adult prompt: Realistic cinematic editorial photograph, fashion magazine quality, low key light, colors deep plum black, crimson and rose pink with small warm gold lights. If a person is in it: an adult, fully dressed, elegant, face not visible. No text, no letters, no logos.
+Added to every casino prompt: Realistic cinematic editorial photograph, low key light, colors near black, deep casino red and warm white. If a person is in it: an adult, fully dressed, elegant, face not visible. No text, no letters, no logos.
+Added to every white one: Realistic studio product photo on a pure white background, soft shadow, colors crimson, rose and gold. No text, no letters, no logos.
+
+adult|dubai-terrace|16:9|opening|Dubai at blue hour seen from a dark penthouse terrace, the lit skyline with one very tall tower in soft haze. On the right side, seen from behind, an elegant adult woman in a floor-length flowing crimson silk evening gown stands at the railing, the train lifted by the wind. Left half dark and calm
+adult|masked-lady|16:9|opening|An elegant adult woman in a black velvet evening gown and an ornate black Venetian lace mask, seen in profile on the right side, drifting rose colored smoke around her, dark left half
+adult|sequin-stage|16:9|opening|An adult performer seen from behind in a long sparkling sequin evening gown standing on a dark theatre stage on the right side, a big mirror ball above throwing hundreds of small light dots over the red curtain, dark left half
+adult|dubai-highway|16:9||Sheikh Zayed Road in Dubai at night from above, red and gold light trails of cars between futuristic glass towers, pink haze
+adult|white-mask|16:9||Two hands in long black satin gloves holding a plain white blank theatre mask in front of a dark red velvet curtain, spotlight
+adult|mask-chair|16:9||A plain white theatre mask left on a crimson velvet armchair on an empty dark stage, one warm spotlight, rose petals on the floor
+adult|heel-race|16:9||A long row of glamorous high heeled shoes in different reds lined up at the edge of a red carpet, camera flashes glowing in the dark background, low angle
+adult|curtain-storm|16:9||A huge crimson theatre curtain blown open by a strong wind on a dark stage, light bursting through the gap
+adult|red-carpet|16:9||An adult woman in a long flowing crimson gown walking away from the camera along a red carpet towards bright photographers lights at night, seen from behind
+adult|crystal-skyline|3:4||A crystal ball on a dark marble balcony ledge, the glowing night skyline of Dubai upside down inside it, bokeh city lights
+adult|gold-pen|3:4||A hand in a long crimson satin glove writing with a gold fountain pen on thick cream paper, a small oriental brass lantern and a candle beside it
+adult|gold-atrium|3:4||Looking up through the golden atrium of a very luxurious Dubai hotel, perfectly ordered symmetrical floors glowing in the dark
+adult|marina-arrival|3:4||A black luxury car with an open door in front of a palm lined Dubai hotel at night, an elegant red high heel stepping out onto the carpet
+adult|gold-souk|3:4||Fine gold chains linked together hanging in the window of a Dubai gold souk at night, warm sparkle, dark background
+adult|phone-dusk|3:4||A manicured hand with red nails holding a smartphone with a softly glowing pink screen, blurred fast city lights of Dubai at night behind it
+adult|lattice-light|3:4||The dark silhouette of an adult woman in an evening gown behind a carved oriental mashrabiya lattice screen, pink light falling through the pattern
+adult|jewel-lens|4:3||A magnifying glass on dark velvet enlarging a ruby necklace, one bright light, jeweller's table
+adult|velvet-boxes|4:3||Rows of identical small closed black velvet jewellery boxes, one of them open and glowing rose pink from inside
+adult|pearl-strings|4:3||Several strings of pearls knotted together on dark crimson satin, close up
+adult|sealed-letter|4:3||A white gloved hand carrying a silver tray with one cream envelope closed with a red wax seal, dark background
+adult|champagne-tower|4:3||A tall champagne glass tower being filled, golden champagne running down from glass to glass, dark party background with rose lights
+adult|tailor-hands|4:3||White gloved hands straightening the black bow tie of a man in a perfect tuxedo, cropped below the chin
+adult|night-ride|4:3||A sleek black car racing through a neon lit city street at night in the rain, motion blur, pink reflections
+adult|glass-dome|4:3||A sparkling diamond ring protected under a glass dome on red velvet, one spotlight in the dark
+adult|velvet-rope|4:3||A closed crimson velvet rope between golden posts in front of the dark door of an exclusive nightclub, pink light from inside
+adult|perfume-shelf|4:3||A dark shelf with many elegant perfume bottles in shadow, only one bottle in the middle glowing rose pink
+adult|silk-knot|4:3||Two long satin ribbons, one crimson and one rose, tied into one strong knot, dark background, close up
+adult|wax-contract|4:3||A contract on dark wood with a red wax seal, a gold fountain pen and a small brass key, moody light
+adult|film-projector|4:3||A vintage film projector throwing a rose pink beam of light through a small dark private cinema with red velvet seats
+adult|hush-lips|4:3||Close up of glossy red lips with one finger in a black satin glove laid across them in a be quiet gesture, only the mouth visible, dark background
+adult|toy-boutique|16:9|opening|A luxurious dark pink boutique at night full of elegant closed gift boxes with satin ribbons, glass shelves, neon light and a velvet sofa, nobody inside
+adult|boutique-window|16:9||The glowing window of an elegant lingerie boutique on a dark rainy street, closed gift boxes, ribbons and roses in the display, pink neon reflections on the wet pavement
+adult|satin-magazine|16:9||An open glossy fashion magazine with abstract pink pages on crinkled crimson satin sheets, a cup of coffee and a rose beside it, seen from above
+adult|neon-lips|16:9||A big glowing red neon sign in the shape of lips on a dark brick wall above an empty bar, pink light
+adult|feather-phone|16:9||A hand with red nails holding a smartphone, a pink feather boa falling around the arm, dark background with rose bokeh
+adult|kiss-letter|16:9||Several cream envelopes closed with red lipstick kiss prints lying on dark red velvet, a rose and a lipstick beside them
+adult|gift-steps|16:9||Pink and crimson gift boxes with satin ribbons stacked as ascending steps like a rising chart, dark background, spotlight
+adult|silk-boxes|16:9||Hands with red nails pulling open the satin ribbon of a luxurious black gift box, soft rose light coming out of the box
+adult|creator-studio|16:9|opening|An adult content creator in an elegant red dress seen from behind, sitting in front of a glowing ring light and a phone on a tripod in a dark stylish studio, right side of the picture
+adult|mirror-hall|16:9||An endless dark mirror corridor with pink and crimson neon light lines leading into the distance, glossy floor
+adult|light-search|16:9||A single search spotlight moving over a dark velvet curtain and finding a red high heel on the stage floor
+adult|clock-roses|16:9||An antique gold pocket watch lying on dark red rose petals, close up, soft candle light
+adult|pearl-chart|16:9||Pearls and rubies arranged as five rising columns on black velvet like a bar chart, one spotlight
+adult|rose-garden|16:9||A small glowing glass greenhouse at night full of dark red roses in full bloom, warm light inside, dark garden around
+adult|hollywood-mirror|16:9||A glamorous dressing room mirror surrounded by warm light bulbs, red lipsticks, perfume and a satin robe on a hanger, nobody in the room
+adult|heart-phone|16:9||A smartphone standing on a dark mirror table, many small glowing pink glass hearts floating out of its screen
+adult|polaroid-wall|16:9||A dark pink wall with a string of instant photos hanging on clips, the photos show only roses, high heels, lips and perfume bottles, small warm lights
+adult|pearl-bars|16:9||A hand with red nails placing the last pearl on a rising staircase made of pearls on dark crimson satin
+adult|studio-roses|16:9||A dark photo studio with one softbox glowing pink, an empty velvet chair with a feather boa over it and roses on the floor
+adult|fan-lights|16:9||A dark concert crowd seen from the stage, hundreds of glowing pink phone lights held up like stars
+adult|ring-camera|4:3||A professional camera in front of a glowing ring light in a dark studio, pink reflections in the lens
+adult|dress-rack|4:3||A row of glamorous evening gowns in crimson, rose, black and gold on a rack in a dark dressing room
+adult|ribbon-price|4:3||A small blank price tag on a crimson satin ribbon tied around a black gift box, spotlight, dark background
+adult|glove-shake|4:3||Two hands in long satin gloves, one black and one crimson, shaking hands, dark background with rose light
+adult|red-telephone|4:3||A glossy red vintage telephone on a dark mirror table, a hand in a black satin glove lifting the receiver
+adult|zip-gown|3:4||Close up of the golden zipper on the back of a crimson satin evening gown on a tailor mannequin, dark workshop
+adult|keyhole-glow|3:4||Pink light shining through an ornate golden keyhole of a dark crimson door, close up
+adult|lipstick-mirror|3:4||An open red lipstick standing in front of an oval vanity mirror with warm bulbs, dark room
+adult|velvet-diary|3:4||A closed crimson velvet diary with a small golden lock and a feather pen on black satin, candle light
+adult|heel-stairs|3:4||One red high heeled shoe on each step of a dark staircase with a crimson carpet, climbing upwards, spotlight
+adult|red-cinema|4:3||An empty luxurious small cinema with red velvet love seats, a glowing pink screen, two glasses of champagne on a small table
+adult|stream-room|4:3||A cozy dark streaming room with a camera on a tripod, a microphone, pink neon light and an empty velvet armchair
+adult|camera-rose|4:3||A vintage camera with a red rose lying across it on dark satin, close up
+adult|manhattan-lady|16:9|opening|Manhattan skyline at night from a high dark hotel room window, on the right side an elegant adult woman in a black evening gown with pearls seen from behind looking at the city, dark left half
+adult|times-neon|4:3||A crossing in New York at night full of blurred pink and red glowing billboards without any writing, an elegant adult woman in a red coat seen from behind
+adult|taxi-jam|4:3||A crowded New York avenue at night full of yellow taxis from above, red tail lights, rain
+adult|lobby-bell|4:3||A hand in a long crimson satin glove ringing the golden bell on the reception desk of a dark luxury hotel, room keys behind
+adult|gold-watch|4:3||A slim golden ladies watch and a glass of champagne on a marble bar counter at night, rose bokeh
+adult|candle-table|4:3||A candle lit table for two in a dark elegant restaurant by a window with city lights, red roses, two wine glasses, nobody sitting there
+adult|taxi-heel|4:3||A red high heel stepping out of a yellow New York taxi at night onto the wet street, neon reflections
+adult|guest-book|4:3||An open leather guest book with blank pages and a golden pen on the desk of a dark luxury hotel lobby, red roses beside it
+adult|vintage-dash|4:3||The glowing dashboard and chrome details of a perfectly restored vintage luxury car at night, crimson leather
+adult|rooftop-cheers|4:3||Adult friends in evening clothes clinking champagne glasses on a rooftop bar at night, only hands and glasses visible, city lights behind
+adult|pearl-phone|4:3||A cream vintage telephone with a string of pearls lying over it on a dark marble table, rose light
+adult|vegas-strip|16:9||The Las Vegas Strip at night from above, glowing pink, red and gold hotel lights, light trails of cars
+adult|miami-ocean|16:9||Ocean Drive in Miami at night, art deco hotels in pink neon light, palm trees, a red convertible parked in front
+adult|limo-night|16:9||The dark leather back seat of a limousine at night, a glass of champagne and a black clutch bag on the seat, blurred city lights through the window
+adult|sydney-yacht|16:9||A yacht on Sydney harbour at dusk, an adult woman in a flowing red evening gown seen from behind at the bow, the opera house and harbour bridge glowing in the background
+adult|melbourne-lane|16:9||A narrow Melbourne laneway at night with small bars, warm lights and strings of bulbs, wet pavement with pink reflections
+adult|gold-coast|16:9||The Gold Coast skyline in Australia at pink dusk with long waves rolling onto the beach, high towers with lights
+adult|outback-road|16:9||A perfectly straight road through the red Australian outback at dusk, a vintage red convertible driving into the sunset
+adult|harbour-dinner|16:9||A table for two with candles, white wine and roses on a terrace above Sydney harbour at night, the bridge lights behind
+adult|opera-stairs|16:9||An adult woman in a long crimson gown walking up the wide stairs of the Sydney opera house at night, seen from behind
+adult|silk-swatches|16:9||Hands choosing between silk fabric samples in crimson, rose, plum and gold on a dark designer table, fashion sketches beside them
+adult|gown-stairs|16:9||A grand spiral staircase in a dark luxury hotel from above, an adult woman in a crimson gown with a long train walking down
+adult|black-card|16:9||A plain black bank card without writing on a silver tray beside a glass of champagne, crimson satin background
+adult|hotel-suite|16:9||A dark elegant hotel suite at night, an open laptop glowing pink on the desk, a crimson gown hanging at the wardrobe, city lights behind the window, nobody in the room
+adult|phone-couple|16:9||Two adult people sitting close at a dark cocktail bar, only their hands visible, each holding a glowing phone, pink neon light, two cocktails
+adult|first-date|4:3||Two adult hands almost touching across a small candle lit bar table, two cocktails, pink neon light
+adult|vip-door|4:3||A golden ornate key held by a hand in a black satin glove in front of a glowing pink door
+adult|red-app|9:16||A smartphone with an empty glowing pink screen standing upright on a crimson velvet cushion like a jewel, spotlight, dark background
+adult|neon-kiss|9:16||A tall narrow street at night with a big glowing pink neon sign in the shape of lips on a brick wall, wet pavement
+adult|creator-light|9:16||An adult creator in a sparkling evening gown seen from behind in front of a bright ring light, dark studio
+adult|rose-letter|9:16||A black envelope with a red wax seal and a red rose on dark satin, seen from above
+adult|gem-chart|9:16||Red and pink gemstones in rising columns on black velvet, spotlight
+adult|feather-stage|16:9|opening|A cabaret showgirl in a full glamorous costume with huge crimson feather fans, seen from behind on a stage in bright spotlights, smoke, dark theatre in front of her
+adult|cabaret-feathers|4:3||Crimson and rose ostrich feather fans and a sparkling mask on the velvet chair of a dark theatre dressing room
+adult|ribbon-phone|white 4:3||A smartphone with an empty glowing pink screen wrapped with a big crimson satin ribbon bow, standing slightly turned, product photo
+adult|glove-lens|white 4:3||A hand in a long crimson satin glove holding a round golden magnifying glass, coming in from the right side, product photo
+adult|pearl-heel|white 4:3||One crimson patent leather high heeled shoe with a string of pearls falling out of it, product photo
+adult|key-ribbon|white 4:3||A large ornate golden key with a crimson satin ribbon tied to it, lying diagonally, product photo
+casino|poker-phone|4:3||A hand holding a smartphone over a green black poker table with chips and cards, players blurred in the background
+casino|neon-slots|4:3||A long row of glowing slot machines in a dark casino in deep perspective, no readable symbols
+casino|chips-phone|4:3||A smartphone lying on a roulette table with a tall stack of casino chips standing on its glowing screen
+casino|card-pen|4:3||A golden fountain pen writing on a blank playing card on a casino table, chips beside it
+casino|live-dealer|4:3||A professional film camera pointed at a blackjack table where a dealer in a black vest deals cards, the face cropped out, studio lights
+casino|roulette-binoculars|4:3||Antique golden binoculars lying on the numbered cloth of a roulette table, the wheel glowing behind
+casino|globe-chips|4:3||An antique globe surrounded by stacks of casino chips on a dark table, one spotlight
+casino|casino-crowd|4:3||A busy elegant casino hall at night from above, many adult guests in evening wear walking between glowing tables, long exposure motion
+casino|poker-shake|4:3||Two adult men in dark suits shaking hands over a poker table with chips and cards, faces cropped out
+casino|chip-towers|4:3||Tall towers of casino chips like a city skyline, low camera angle looking up, dramatic light

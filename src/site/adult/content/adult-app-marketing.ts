@@ -78,7 +78,7 @@ export default {
         { title: 'More Predictable Revenue', text: 'Improving conversion and retention, not only acquisition, makes revenue easier to forecast.' },
       ],
     },
-    { type: 'banner', look: 'thing', tone: 'lime', image: image('white-phone'), title: 'More Visibility. More Qualified Users. Fewer Policy Surprises.', texts: ['SEOFAT plans every adult app campaign around the rules of each store, ad network and market.'], action: { label: 'Request a Free Quote!', href: '/contact-us/' } },
+    { type: 'banner', look: 'thing', tone: 'lime', image: image('ribbon-phone'), title: 'More Visibility. More Qualified Users. Fewer Policy Surprises.', texts: ['SEOFAT plans every adult app campaign around the rules of each store, ad network and market.'], action: { label: 'Request a Free Quote!', href: '/contact-us/' } },
     {
       type: 'prints',
       title: 'Why Choose SEOFAT for *Adult App Marketing?*',
@@ -86,7 +86,7 @@ export default {
       items: [
         { title: 'Adult Industry Experience', text: 'We work with adult brands across dating, streaming and subscription models and know the policy limits that come with them.', image: image('dj-booth') },
         { title: 'Responsive Expert Support', text: 'You get direct access to specialists who know your account and respond quickly when a campaign or listing needs attention.', image: image('orange-mic') },
-        { title: 'Non-Template Approach', text: 'Every plan is built around your app, audience and markets rather than a fixed package.', image: image('craft-table') },
+        { title: 'Non-Template Approach', text: 'Every plan is built around your app, audience and markets rather than a fixed package.', image: image('dress-rack') },
         { title: 'Localized Global Reach', text: 'We run campaigns in multiple countries and adapt messaging and channels to local laws, platform rules and culture.', image: image('map-compass') },
       ],
     },

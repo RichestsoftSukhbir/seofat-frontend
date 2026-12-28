@@ -18,7 +18,7 @@ export default {
       cards: [
         { name: 'Casinos', image: '/assets/images/casino/red-roulette.avif' },
         { name: 'Sportsbooks', image: '/assets/images/casino/night-stadium.avif' },
-        { name: 'Affiliates', image: '/assets/images/casino/social-hands.avif' },
+        { name: 'Affiliates', image: '/assets/images/casino/poker-phone.avif' },
       ],
     },
     {
@@ -127,11 +127,11 @@ export default {
       type: 'fold',
       title: 'Benefits of *Professional* iGaming SEO',
       items: [
-        { text: 'Search visibility for the queries your future players already use.', image: '/assets/images/casino/old-binoculars.avif' },
-        { text: 'Targeted reach in the markets where you hold a licence.', image: '/assets/images/casino/market-flags.avif' },
-        { text: 'Organic traffic without per-click costs, which matters when [paid gambling ads](/blog/seo-for-gambling-websites/) are restricted.', image: '/assets/images/casino/night-traffic.avif' },
-        { text: 'Stronger brand trust from accurate content and visible compliance information.', image: '/assets/images/casino/desk-handshake.avif' },
-        { text: 'Long-term growth from content and links that keep working after publication.', image: '/assets/images/casino/tall-towers.avif' },
+        { text: 'Search visibility for the queries your future players already use.', image: '/assets/images/casino/roulette-binoculars.avif' },
+        { text: 'Targeted reach in the markets where you hold a licence.', image: '/assets/images/casino/globe-chips.avif' },
+        { text: 'Organic traffic without per-click costs, which matters when [paid gambling ads](/blog/seo-for-gambling-websites/) are restricted.', image: '/assets/images/casino/casino-crowd.avif' },
+        { text: 'Stronger brand trust from accurate content and visible compliance information.', image: '/assets/images/casino/poker-shake.avif' },
+        { text: 'Long-term growth from content and links that keep working after publication.', image: '/assets/images/casino/chip-towers.avif' },
       ],
     },
     {

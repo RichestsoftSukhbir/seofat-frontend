@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
+import { Rich } from '@/site/ui/Rich';
 import { StepText, stateOf } from '@/site/ui/StepText';
 import { useSteps } from '@/site/ui/useSteps';
 import type { Of } from '../types';
@@ -16,7 +17,7 @@ export function Prints({ title, text, items }: Of<'prints'>) {
   const intro = (
     <>
       <RevealHeadline size="heading" accent="text-[#d81b60]" lines={[title]} className="text-balance max-lg:text-[clamp(2.4rem,10.4vw,4.5rem)] lg:text-[min(3.9vw,7.4svh)] short:text-[min(3.5vw,6.6svh)]" />
-      {text && <p className="mt-3 text-lead lg:text-body short:text-base">{text}</p>}
+      {text && <p className="mt-3 text-lead lg:text-body short:text-base"><Rich text={text} /></p>}
     </>
   );
 

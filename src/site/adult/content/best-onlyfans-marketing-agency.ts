@@ -21,7 +21,7 @@ export default {
     {
       type: 'story',
       title: 'Why Do *OnlyFans Creators* Need a Marketing Agency?',
-      image: image('studio-light'),
+      image: image('studio-roses'),
       texts: ['Managing a creator business involves more than publishing content. Creators must also plan promotions, maintain their online presence, understand audience preferences and evaluate performance.', 'A marketing agency can provide strategic support in areas such as:'],
       points: [
         'Brand positioning: Establishing a consistent identity and communication style.',
@@ -45,13 +45,13 @@ export default {
           label: 'Typical activities include:',
           points: ['Keyword research based on audience interests.', 'Optimization of creator landing pages and biographies.', 'Search-friendly blog and supporting website content.', 'Relevant link-building opportunities.', 'Technical and on-page SEO improvements.'],
           end: 'A well-planned SEO strategy can support long-term organic discovery, although rankings and traffic are never guaranteed.',
-          image: image('camera-laptop'),
+          image: image('light-search'),
         },
         {
           title: '2. Brand Strategy and Positioning',
           text: "A recognizable brand helps creators communicate what makes their online presence distinctive. Agencies may review the creator's target audience, positioning, tone of voice and visual identity to develop a consistent brand strategy.",
           end: 'This can include website messaging, profile presentation, promotional themes and content planning.',
-          image: image('gold-lipstick'),
+          image: image('hollywood-mirror'),
         },
         {
           title: '3. Social Media and External Promotion',
@@ -59,13 +59,13 @@ export default {
           label: 'The strategy may include:',
           points: ['Platform-specific content planning.', 'Consistent brand messaging.', 'Community engagement guidelines.', 'Performance monitoring.', 'Promotional content optimization.'],
           end: 'Creators should avoid spam, fake engagement, misleading promotions and tactics designed to bypass platform restrictions.',
-          image: image('phone-concert'),
+          image: image('heart-phone'),
         },
         {
           title: '4. Content Planning and Optimization',
           text: 'Consistent content planning helps creators maintain an organized publishing schedule. Marketing agencies can assist with promotional calendars, content themes, captions and supporting website content.',
           end: 'The objective is to maintain a clear brand identity and communicate consistently with the intended audience.',
-          image: image('sketch-notes'),
+          image: image('polaroid-wall'),
         },
         {
           title: '5. Analytics and Performance Reporting',
@@ -73,7 +73,7 @@ export default {
           label: 'Useful performance indicators may include:',
           points: ['Website visits and referral sources.', 'Organic search impressions and clicks.', 'Audience engagement.', 'Landing page performance.', 'Subscription-related conversion metrics, where reliable data is available.'],
           end: 'Transparent reporting helps creators understand the impact of marketing activities rather than relying on follower counts alone.',
-          image: image('chart-phone'),
+          image: image('pearl-bars'),
         },
       ],
     },
@@ -82,8 +82,8 @@ export default {
       title: 'What Makes the *Best OnlyFans* Marketing Agency?',
       text: 'Choosing an agency requires more than comparing promotional promises. Look for the following qualities before making a decision.',
       items: [
-        { title: '1. Relevant Industry Experience', text: 'Choose an agency that understands creator-focused marketing and the challenges associated with restricted content categories. Ask about relevant projects, responsibilities and measurable work examples.', image: image('old-camera') },
-        { title: '2. Customized Marketing Strategies', text: 'A reliable agency should understand your goals, existing online presence, audience and available resources before recommending a strategy. Avoid providers that offer identical packages without evaluating individual requirements.', image: image('craft-table') },
+        { title: '1. Relevant Industry Experience', text: 'Choose an agency that understands creator-focused marketing and the challenges associated with restricted content categories. Ask about relevant projects, responsibilities and measurable work examples.', image: image('ring-camera') },
+        { title: '2. Customized Marketing Strategies', text: 'A reliable agency should understand your goals, existing online presence, audience and available resources before recommending a strategy. Avoid providers that offer identical packages without evaluating individual requirements.', image: image('dress-rack') },
         { title: '3. Transparent Pricing and Services', text: 'Understand what is included in the proposed package. Ask about deliverables, reporting frequency, additional charges, contract terms and cancellation conditions.', image: image('dollar-bills') },
         { title: '4. Ethical and Platform-Aware Promotion', text: 'The agency should follow applicable platform policies, privacy requirements and advertising rules. Avoid providers promising guaranteed subscribers, fake engagement or instant growth.', image: image('two-hands') },
         { title: '5. Clear Communication and Reporting', text: 'Regular communication makes it easier to review progress and discuss necessary changes. Choose an agency that explains its work, shares meaningful performance reports and responds to questions clearly.', image: image('orange-mic') },
@@ -114,7 +114,7 @@ export default {
     {
       type: 'story',
       title: 'Final Thoughts',
-      image: image('blue-crowd'),
+      image: image('fan-lights'),
       texts: [
         'Finding the best OnlyFans marketing agency means choosing a provider that understands your goals, offers relevant services and communicates its strategy transparently. From OnlyFans SEO marketing and brand positioning to content planning and analytics, the right support can help creators build a more organized online presence.',
         'Avoid agencies that promise guaranteed subscribers, instant results or artificial engagement. Instead, prioritize relevant experience, ethical promotion, clear deliverables and measurable performance.',

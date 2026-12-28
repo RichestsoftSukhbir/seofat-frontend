@@ -43,7 +43,7 @@ export default {
       text: 'Adult websites face several SEO challenges that can limit organic visibility and audience reach:',
       names: ['Restricted or rejected advertising campaigns', 'Sensitive keywords and content restrictions', 'Limited adult-friendly SEO agency options', 'Few relevant and reputable backlinks', 'High competition for niche keywords', 'Slow pages and indexing issues'],
     },
-    { type: 'banner', look: 'thing', tone: 'blush', image: image('ink-cloud'), title: 'Get a Free NSFW SEO Review', texts: ['We will audit your site, find crawl and indexing problems and outline the quickest wins, confidentially.'], action: { label: 'Boost Your Adult Site’s Visibility Now!', href: '/contact-us/' } },
+    { type: 'banner', look: 'thing', tone: 'blush', image: image('glove-lens'), title: 'Get a Free NSFW SEO Review', texts: ['We will audit your site, find crawl and indexing problems and outline the quickest wins, confidentially.'], action: { label: 'Boost Your Adult Site’s Visibility Now!', href: '/contact-us/' } },
     {
       type: 'wall',
       title: 'SEOFAT’s *Adult SEO Services* for NSFW Websites',

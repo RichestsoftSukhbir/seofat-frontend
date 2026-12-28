@@ -27,6 +27,9 @@ const looks = {
   torch: { shade: 'bg-[linear-gradient(90deg,rgb(14_7_17/0.9),rgb(14_7_17/0.6)_45%,transparent_78%)] max-lg:bg-[linear-gradient(transparent_35%,rgb(14_7_17/0.85)_70%)]', words: 'lg:justify-center lg:pt-16', narrow: true },
   focus: { shade: left, words: 'lg:pb-28 short:pb-22' },
   stage: { shade: middle, words: 'items-center text-center lg:mx-auto lg:justify-center lg:pt-16' },
+  sand: { shade: left, words: 'lg:pb-20' },
+  smoke: { shade: left, words: 'lg:justify-center lg:pt-16' },
+  glitter: { shade: 'bg-[linear-gradient(90deg,rgb(14_7_17/0.8),rgb(14_7_17/0.35)_50%,transparent_72%)] max-lg:bg-[linear-gradient(transparent_30%,rgb(14_7_17/0.88)_68%)]', words: '' },
   layers: { shade: '', words: 'lg:justify-center lg:pt-16', narrow: true },
   apps: { shade: middle, words: 'items-center text-center lg:mx-auto lg:justify-center lg:pt-16' },
 };

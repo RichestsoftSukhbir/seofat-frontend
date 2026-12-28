@@ -46,9 +46,9 @@ export function Stack({ title, text, items, end, action }: Of<'stack'>) {
           >
             <div data-picture aria-hidden className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[74%]">
               <img src={item.image} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
-              <span className="absolute inset-0 bg-[linear-gradient(#26122a_3.2rem,rgb(38_18_42/0.35)_42%,#26122a_88%)] lg:bg-[linear-gradient(90deg,#26122a,rgb(38_18_42/0.7)_38%,transparent_75%)]" />
+              <span className="absolute inset-0 bg-[linear-gradient(#26122a_2.6rem,rgb(38_18_42/0.1)_26%,rgb(38_18_42/0.88)_50%,#26122a_74%)] lg:bg-[linear-gradient(90deg,#26122a,rgb(38_18_42/0.88)_46%,transparent_82%)]" />
             </div>
-            <h3 className={`px-5 pt-2.5 font-display leading-[1.15] uppercase max-md:whitespace-nowrap ${item.title.length > 32 ? 'text-[min(5vw,2.6rem)]' : item.title.length > 24 ? 'text-[min(5.9vw,2.6rem)]' : 'text-[min(6.8vw,2.6rem)]'} lg:px-10 lg:pt-3 lg:text-[min(3.1vw,6.2svh)]`}>{item.title}</h3>
+            <h3 className={`px-5 pt-2.5 font-display leading-[1.15] uppercase max-md:whitespace-nowrap ${item.title.length > 39 ? 'text-[min(4.4vw,2.6rem)]' : item.title.length > 32 ? 'text-[min(5vw,2.6rem)]' : item.title.length > 24 ? 'text-[min(5.9vw,2.6rem)]' : 'text-[min(6.8vw,2.6rem)]'} lg:px-10 lg:pt-3 lg:text-[min(3.1vw,6.2svh)]`}>{item.title}</h3>
             {(item.text || item.points) && (
               <div className="mt-auto px-5 pt-24 pb-6 lg:max-w-[68%] lg:px-10 lg:pt-8 lg:pb-9">
                 {item.text && (

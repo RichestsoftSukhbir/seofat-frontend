@@ -37,10 +37,12 @@ export function Reel({ title, text, items }: Of<'reel'>) {
   const holes = 'h-7 shrink-0 bg-[radial-gradient(closest-side,#0e0711_98%,transparent)] [background:repeating-linear-gradient(90deg,transparent_0_1.1rem,#f7dfe4_1.1rem_2.5rem,transparent_2.5rem_3.6rem)] [mask:linear-gradient(transparent_25%,#000_25%_75%,transparent_75%)] lg:h-11';
   return (
     <section ref={root} className="bg-[#0e0711] text-white">
-      <div className="px-5 pt-16 pb-9 md:px-12 lg:pt-24 lg:pb-12">
-        <RevealHeadline size="title" accent="text-rose" lines={[title]} className="text-balance max-md:text-[clamp(2.4rem,11vw,4rem)] lg:text-[clamp(3rem,5.4vw,6.5rem)]" />
-        <p className="mt-4 max-w-[84ch] text-lead text-white/80">{text}</p>
-      </div>
+      {title && (
+        <div className="px-5 pt-16 pb-9 md:px-12 lg:pt-24 lg:pb-12">
+          <RevealHeadline size="title" accent="text-rose" lines={[title]} className="text-balance max-md:text-[clamp(2.4rem,11vw,4rem)] lg:text-[clamp(3rem,5.4vw,6.5rem)]" />
+          {text && <p className="mt-4 max-w-[84ch] text-lead text-white/80">{text}</p>}
+        </div>
+      )}
       <div data-hold className="motion-safe:h-(--track)" style={{ '--track': `${items.length * 75 + 70}svh` } as React.CSSProperties}>
         <div className="overflow-hidden motion-safe:sticky motion-safe:top-0 motion-safe:h-svh motion-safe:pt-20 motion-safe:pb-3 lg:motion-safe:pb-6">
           <ul data-film className="h-full motion-safe:flex motion-safe:will-change-transform">

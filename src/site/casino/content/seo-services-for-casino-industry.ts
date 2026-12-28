@@ -27,7 +27,7 @@ export default {
       ],
       photos: [
         '/assets/images/casino/red-roulette.avif',
-        '/assets/images/casino/social-hands.avif',
+        '/assets/images/casino/poker-phone.avif',
       ],
     },
     {

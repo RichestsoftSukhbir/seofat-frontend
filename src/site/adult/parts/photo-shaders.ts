@@ -53,6 +53,26 @@ float beam(vec2 p,float x,float turn){vec2 d=p-vec2(x,-.12);float a=atan(d.x,d.y
 vec3 look(vec2 p){float r=size.x/size.y;vec2 q=p*vec2(r,1.);float smoke=.45+.9*cloud(q*3.+vec2(time*.09,-time*.05));float s=1.-at*.8;float pull=touch.x<0.?0.:(touch.x-.5)*.35;
 float a=beam(q,r*.18,.35+sin(time*.55)*.4*s+pull),b=beam(q,r*.5,sin(time*.42+2.)*.55*s+pull),c=beam(q,r*.82,-.35+sin(time*.6+4.)*.4*s+pull);vec3 f=see(p,0.);float all=a+b+c;
 return f*(.3+all*1.1+at*.6)+(a*vec3(1.,.2,.5)+b*vec3(1.,.75,.8)+c*vec3(.75,.15,.6))*smoke*.5*(1.-at*.45);}`,
+
+  /** A desert at night: stars, hot air that trembles, and sand in the wind. With the scroll the wind rests and the light comes. */
+  sand: `
+vec3 look(vec2 p){float r=size.x/size.y;float wind=1.-at*.85;vec2 q=p*vec2(r,1.);float hot=smoothstep(.15,.6,p.y);vec2 shake=vec2(noise(vec2(q.x*9.,q.y*26.-time*1.6))-.5,noise(vec2(q.x*13.+4.,q.y*30.-time*1.9))-.5)*.006*hot*wind;
+vec3 c=see(p+shake,0.);float l=dot(c,vec3(.3,.55,.15));vec3 night=mix(vec3(.05,.02,.08),vec3(.72,.24,.4),l);c=mix(night,c,smoothstep(0.,1.,at*1.4));
+float gust=cloud(vec2(q.x*1.3-time*.32,q.y*3.2+sin(q.x*2.+time*.25)*.35));float veil=smoothstep(.42,.86,gust)*smoothstep(.2,.95,p.y)*wind;c=mix(c,vec3(1.,.62,.55),veil*.34);
+vec2 g=vec2(q.x*70.-time*26.,q.y*150.+sin(q.x*5.+time)*3.);float grain=step(.985,hash(floor(g)))*smoothstep(.35,1.,p.y)*wind;c+=grain*vec3(1.,.75,.6)*.42*(.4+veil);
+float star=step(.9978,hash(floor(p*size/2.5)))*smoothstep(.4,.05,p.y)*(1.-at)*step(l,.5)*(.5+.5*sin(time*2.+p.x*90.));return c+star*.6;}`,
+
+  /** Somebody stands behind smoke. The pointer and the scroll drive it away. */
+  smoke: `
+vec3 look(vec2 p){float r=size.x/size.y;vec2 q=p*vec2(r,1.);float near=touch.x<0.?0.:smoothstep(.42,.04,length((p-touch)*vec2(r,1.)));vec2 turn=vec2(cloud(q*1.6+vec2(0.,time*.07)),cloud(q*1.6+vec2(5.2,-time*.06)));
+float thick=cloud(q*1.9+turn*1.7+vec2(time*.05,time*.09));float open=at*1.25+near*.55;float veil=smoothstep(open-.12,open+.42,thick+.12)*(1.-smoothstep(.8,1.15,at*1.25));vec3 c=see(p+(turn-.5)*.02*veil,0.);
+vec3 fog=mix(vec3(.1,.03,.1),vec3(.86,.3,.5),pow(thick,1.7));float light=smoothstep(1.1,.0,length((p-vec2(.72,.35))*vec2(r,1.)));return mix(c,fog*(.45+light*.75),veil*.9);}`,
+
+  /** A mirror ball: its dots of light travel over the picture and grow until everything is bright. */
+  glitter: `
+vec3 look(vec2 p){float r=size.x/size.y;vec2 q=(p-vec2(.62,-.25))*vec2(r,1.);float far=length(q);float pull=touch.x<0.?0.:(touch.x-.5)*.5;vec2 g=vec2((atan(q.x,q.y)+time*.055+pull)*15.,log(far+.12)*8.);vec2 id=floor(g);vec2 f=fract(g)-.5;float h=hash(id);
+float wide=mix(.17,.5,at)+h*.1;float dot=smoothstep(wide+.13,wide-.06,max(abs(f.x),abs(f.y)*1.15));float on=step(.3-at*.3,h)*(.55+.45*sin(time*1.4+h*40.));dot*=mix(on,1.,at);
+vec3 tone=mix(vec3(1.,.3,.55),vec3(1.,.88,.8),hash(id+4.));vec3 c=see(p,0.);float flash=pow(max(0.,sin(time*1.4+h*40.)),24.)*smoothstep(.09,.0,length(f))*(1.-at);return c*(.2+at*.8)+(c*1.25+.05)*tone*dot*(1.-at)*1.1+flash*vec3(1.,.9,.85)*.8;}`,
 };
 
 export type Effect = keyof typeof effects;
