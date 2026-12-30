@@ -16,6 +16,8 @@ type Action = { label: string; href: string };
  * (a list of points can be `felt`, `dealer`, `wheel`, `trail` or `fill`).
  */
 export type Section =
+  /** Opening. Chips fall from the air, stack up as ten search results, and the lime one climbs them. */
+  | { type: 'ten-seats'; title: string[]; texts: string[]; action: Action }
   | Clean
   /** Long printed slips in a row that runs sideways. */
   | { type: 'slips'; title: string; text?: string; items: Listing[]; end?: string }

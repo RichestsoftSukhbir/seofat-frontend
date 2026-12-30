@@ -4,22 +4,17 @@ import type { CasinoContent } from '../types';
 export default {
   sections: [
     {
-      type: 'hero',
-      title: ['Casino', 'SEO Services'],
-      more: ['for Licensed', 'Online Casinos'],
-      image: '/assets/images/scenes/chip-tower.avif',
-      color: '#56010e',
-      fly: '/assets/images/fly/casino-chip.avif',
-      action: { label: 'Get a Free Custom Casino SEO Strategy', href: '/contact-us/' },
-    },
-    {
-      type: 'statement',
-      title: '',
-      color: '#56010e',
+      type: 'ten-seats',
+      title: [
+        'Casino SEO Services',
+        'for Licensed',
+        '*Online Casinos*',
+      ],
       texts: [
         'Casino SEO helps licensed online casinos, sportsbooks and iGaming websites improve their visibility in organic search results across permitted markets.',
         'As a specialized casino SEO agency, SEOFAT provides casino SEO services covering technical optimization, keyword research, geo-targeted content and compliant link building. Our strategies focus on improving search performance, reaching relevant audiences and building sustainable organic visibility in competitive iGaming markets.',
       ],
+      action: { label: 'Get a Free Custom Casino SEO Strategy', href: '/contact-us/' },
     },
     {
       type: 'lead',

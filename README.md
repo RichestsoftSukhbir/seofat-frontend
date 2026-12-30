@@ -32,7 +32,7 @@ src/
     leads/             The lead generation pages, built the same way
     clean/             The clean sections every category can use: hero with things that fly while scrolling, picture calls to action, case studies, industries. types.ts lists them
     ui/cta/            The older call to action, only used by the casino blog and listing pages. objects.ts holds its 3D objects, solid-shader.ts draws them without a 3D library
-    casino/            The casino pages. types.ts lists every section with what it is good for, sections/ has one file per section (start/ has the openings of the blog and listing pages), parts/ the chips, cards, suits and the wheel, content/ one file per page, CasinoPage.tsx puts them together. FAQ and form come from the homepage
+    casino/            The casino pages. types.ts lists every section with what it is good for, sections/ has one file per section (ten-seats/ is the 3D opening of the main casino page; start/ has the openings of the blog and listing pages), parts/ the chips, cards, suits and the wheel, content/ one file per page, CasinoPage.tsx puts them together. FAQ and form come from the homepage
     content/           Text and links, kept apart from design. navigation.ts is the menu, home.ts the homepage
   templates/index.ts   Designs WordPress can pick
   lib/                 WordPress and SEO connection

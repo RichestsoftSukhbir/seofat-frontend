@@ -18,6 +18,7 @@ import { Proof } from './sections/Proof';
 import { Slips } from './sections/Slips';
 import { Start } from './sections/start/Start';
 import { Suits } from './sections/Suits';
+import { TenSeats } from './sections/ten-seats/TenSeats';
 import { Trail } from './sections/Trail';
 import { Wheel } from './sections/Wheel';
 import { Word } from './sections/Word';
@@ -25,6 +26,8 @@ import type { CasinoContent, Section } from './types';
 
 function show(section: Section) {
   switch (section.type) {
+    case 'ten-seats':
+      return <TenSeats {...section} />;
     case 'start':
       return <Start {...section} />;
     case 'chapters':
