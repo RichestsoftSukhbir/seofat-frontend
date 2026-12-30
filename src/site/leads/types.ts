@@ -19,7 +19,7 @@ export type Section =
   /** Three numbers on the peaks of a heartbeat. */
   | { type: 'pulse'; items: { value: string; label: string }[] }
   /**
-   * The lead dashboard with charts. While you scroll, weeks go by and every lead goes through `stages`; then its tabs compare the leads.
+   * The lead dashboard with charts. It runs by itself: weeks go by and every lead goes through `stages`; then its tabs compare the leads.
    * `rows`: six leads, what they are about and where they came from. `views`: the tabs and what each one compares.
    */
   | { type: 'board'; first: Item; second?: Item; rows: [name: string, source: string][]; stages: [string, string, string]; columns: [string, string, string, string]; views: [View, View, View]; action?: Action }
