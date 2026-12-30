@@ -30,12 +30,12 @@ export function Quotes({ title, items, image }: Of<'quotes'>) {
   const hold = useRef<HTMLDivElement>(null);
   const { active, go } = useSteps(hold, items.length);
   return (
-    <section className="bg-[#0e0711] text-white">
+    <section className="bg-[#151923] text-white">
       <div ref={hold} className="motion-safe:h-(--track)" style={{ '--track': `${items.length * 70 + 60}svh` } as React.CSSProperties}>
         <div className="relative isolate flex flex-col overflow-hidden px-5 pt-22 pb-9 motion-safe:sticky motion-safe:top-0 motion-safe:h-svh md:px-12 lg:pt-28 lg:pb-14">
           <div aria-hidden className="absolute inset-0 -z-10">
             <img src={image} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
-            <span className="absolute inset-0 bg-[linear-gradient(rgb(14_7_17/0.75),rgb(14_7_17/0.25)_30%,#0e0711_78%)] lg:bg-[linear-gradient(90deg,#0e0711_18%,rgb(14_7_17/0.75)_55%,rgb(14_7_17/0.15))]" />
+            <span className="absolute inset-0 bg-[linear-gradient(rgb(14_7_17/0.75),rgb(14_7_17/0.25)_30%,#151923_78%)] lg:bg-[linear-gradient(90deg,#151923_18%,rgb(14_7_17/0.75)_55%,rgb(14_7_17/0.15))]" />
           </div>
           <RevealHeadline size="heading" accent="text-rose" lines={[title]} className="text-balance max-lg:text-[clamp(2.1rem,9.4vw,4rem)] lg:max-w-[70%] lg:text-[min(3.6vw,7svh)]" />
           <div className="mt-auto grid items-end lg:max-w-[72%]">

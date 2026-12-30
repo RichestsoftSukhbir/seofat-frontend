@@ -1,26 +1,35 @@
 import type { AdultContent } from '../types';
 
-const image = (name: string) => `/assets/images/adult/${name}.avif`;
-
 /** seofat.com/adult-seo-for-nsfw/. A censored picture gets clear. The words come from the content sheet and the live page and must stay as they are. */
 export default {
   sections: [
     {
-      type: 'opening',
-      scene: 'mosaic',
-      image: image('high-heels'),
-      middle: [0.36, 0.5],
-      title: ['*Adult SEO*', 'for NSFW Websites'],
+      type: 'hero',
+      title: ['Adult SEO'],
+      more: ['for NSFW Websites'],
+      image: '/assets/images/scenes/censor-lady.avif',
+      color: '#540128',
+      fly: '/assets/images/fly/black-square.avif',
+      action: { label: 'Get Your Free Adult SEO Quote', href: '/contact-us/' },
+    },
+    {
+      type: 'statement',
+      title: '',
+      color: '#540128',
       texts: [
         'Adult SEO for NSFW websites helps adult businesses improve how search engines crawl, understand and rank their pages while following search guidelines, platform policies and applicable laws. Since many mainstream ad platforms restrict adult promotions, organic search is an important visibility channel. SEOFAT provides technical SEO, intent-led keyword research, on-page optimization, content strategy and adult-friendly link building, supported by monthly reporting without ranking guarantees.',
       ],
-      points: ['Drive Organic Traffic', 'Strengthen Brand Visibility', 'Improve Competitive Positioning', 'Build Credibility and Trust'],
-      action: { label: 'Get Your Free Adult SEO Quote', href: '/contact-us/' },
+      points: [
+        'Drive Organic Traffic',
+        'Strengthen Brand Visibility',
+        'Improve Competitive Positioning',
+        'Build Credibility and Trust',
+      ],
     },
     {
       type: 'story',
       title: 'What Is *Adult SEO* for NSFW Websites?',
-      image: image('blind-shadow'),
+      image: '/assets/images/adult/blind-shadow.avif',
       texts: [
         'Adult SEO for NSFW websites is the process of improving the visibility of adult-focused pages in organic search results. It uses core SEO practices such as crawlability, keyword relevance, content quality and backlink building, adapted to the requirements of the adult industry.',
         "Google's SafeSearch filters explicit content based on users' settings. Google also recommends clearly identifying explicit pages, such as by grouping them in a dedicated section or subdomain and using the appropriate rating meta tag.",
@@ -38,26 +47,54 @@ export default {
       ],
     },
     {
-      type: 'bands',
+      type: 'split',
+      image: '/assets/images/scenes/rhino-wall.avif',
+      color: '#2e0117',
       title: 'Common Challenges We Help You *Overcome:*',
       text: 'Adult websites face several SEO challenges that can limit organic visibility and audience reach:',
-      names: ['Restricted or rejected advertising campaigns', 'Sensitive keywords and content restrictions', 'Limited adult-friendly SEO agency options', 'Few relevant and reputable backlinks', 'High competition for niche keywords', 'Slow pages and indexing issues'],
+      items: [
+        { title: 'Restricted or rejected advertising campaigns' },
+        { title: 'Sensitive keywords and content restrictions' },
+        { title: 'Limited adult-friendly SEO agency options' },
+        { title: 'Few relevant and reputable backlinks' },
+        { title: 'High competition for niche keywords' },
+        { title: 'Slow pages and indexing issues' },
+      ],
     },
-    { type: 'banner', look: 'thing', tone: 'blush', image: image('glove-lens'), title: 'Get a Free NSFW SEO Review', texts: ['We will audit your site, find crawl and indexing problems and outline the quickest wins, confidentially.'], action: { label: 'Boost Your Adult Site’s Visibility Now!', href: '/contact-us/' } },
+    {
+      type: 'scene',
+      image: '/assets/images/scenes/lens-lady.avif',
+      color: '#d17174',
+      title: 'Get a Free NSFW SEO Review',
+      texts: ['We will audit your site, find crawl and indexing problems and outline the quickest wins, confidentially.'],
+      action: { label: 'Boost Your Adult Site’s Visibility Now!', href: '/contact-us/' },
+    },
     {
       type: 'wall',
       title: 'SEOFAT’s *Adult SEO Services* for NSFW Websites',
       text: 'Our adult SEO for NSFW websites combines six workstreams. SEO results depend on competition, site condition and consistency, so we do not promise specific rankings; we give you a clear plan and transparent reporting from the first month.',
       items: [
-        { title: 'Technical SEO and Site Optimization', text: 'We audit architecture, crawlability and indexing. Typical fixes include compressing and lazy-loading large media, controlling tag and faceted URLs with canonicals or noindex, repairing broken links and redirect chains, improving Core Web Vitals and checking that age-verification gates do not block crawlers from legitimate pages.', image: image('night-rails') },
-        { title: 'Keyword Research Tailored to NSFW Search Intent', text: 'We map keywords to intent (browsing, comparing, subscribing or buying) instead of chasing volume alone. Long-tail category, feature and niche terms are often easier to win and convert better. Each keyword cluster gets one page to avoid cannibalization.', image: image('crystal-ball') },
-        { title: 'On-Page Optimization', text: 'We optimize titles, meta descriptions, headings, image alt text, internal links and structured data where appropriate, and give category pages unique descriptive copy so they are more than thumbnails. Our [SEO guide for adult websites](/seo-guide-for-adult-website/) shows the basics.', image: image('color-sheets') },
-        { title: 'Adult-Friendly Link Building', text: 'We earn links from relevant, reputable adult-industry publications, directories, review sites and partners through outreach and linkable content, never link farms or spam networks that can trigger manual actions.', image: image('gold-rings') },
-        { title: 'Adult SEO Content Strategy', text: 'We plan guides, category descriptions and niche landing pages that answer real questions, written in your brand’s tone and kept non-explicit where platform policies require it.', image: image('night-writing') },
-        { title: 'Regular Tracking and Reporting', text: 'Every month you receive a report on keyword movement, organic traffic, conversions, indexed pages and new backlinks, with plain-English notes on what we did and what comes next.', image: image('chart-paper') },
+        { title: 'Technical SEO and Site Optimization', text: 'We audit architecture, crawlability and indexing. Typical fixes include compressing and lazy-loading large media, controlling tag and faceted URLs with canonicals or noindex, repairing broken links and redirect chains, improving Core Web Vitals and checking that age-verification gates do not block crawlers from legitimate pages.', image: '/assets/images/adult/zip-gown.avif' },
+        { title: 'Keyword Research Tailored to NSFW Search Intent', text: 'We map keywords to intent (browsing, comparing, subscribing or buying) instead of chasing volume alone. Long-tail category, feature and niche terms are often easier to win and convert better. Each keyword cluster gets one page to avoid cannibalization.', image: '/assets/images/adult/keyhole-glow.avif' },
+        {
+          title: 'On-Page Optimization',
+          text: 'We optimize titles, meta descriptions, headings, image alt text, internal links and structured data where appropriate, and give category pages unique descriptive copy so they are more than thumbnails. Our [SEO guide for adult websites](/seo-guide-for-adult-website/) shows the basics.',
+          image: '/assets/images/adult/lipstick-mirror.avif',
+        },
+        { title: 'Adult-Friendly Link Building', text: 'We earn links from relevant, reputable adult-industry publications, directories, review sites and partners through outreach and linkable content, never link farms or spam networks that can trigger manual actions.', image: '/assets/images/adult/gold-rings.avif' },
+        { title: 'Adult SEO Content Strategy', text: 'We plan guides, category descriptions and niche landing pages that answer real questions, written in your brand’s tone and kept non-explicit where platform policies require it.', image: '/assets/images/adult/velvet-diary.avif' },
+        { title: 'Regular Tracking and Reporting', text: 'Every month you receive a report on keyword movement, organic traffic, conversions, indexed pages and new backlinks, with plain-English notes on what we did and what comes next.', image: '/assets/images/adult/chart-paper.avif' },
       ],
     },
-    { type: 'banner', look: 'laces', title: 'We Report Progress You Can Check, Not Vanity Numbers', texts: [], action: { label: 'Talk to an Adult SEO Expert Today!', href: '/contact-us/' } },
+    {
+      type: 'scene',
+      image: '/assets/images/scenes/ruler-rose.avif',
+      color: '#890d18',
+      dark: true,
+      title: 'We Report Progress You Can Check, Not Vanity Numbers',
+      texts: [],
+      action: { label: 'Talk to an Adult SEO Expert Today!', href: '/contact-us/' },
+    },
     {
       type: 'pearls',
       title: 'Our *NSFW SEO* Process',
@@ -78,12 +115,12 @@ export default {
       title: 'Who We Help With *Adult SEO*',
       text: 'We work with lawful adult businesses that serve adults (18+), including:',
       items: [
-        { title: 'Adult video and tube websites', image: image('film-frames') },
-        { title: 'Cam and live-streaming platforms', image: image('studio-camera') },
-        { title: 'Creator businesses and agencies', image: image('camera-kit') },
-        { title: 'Adult toy and lingerie stores', image: image('lace-red') },
-        { title: 'Fetish and kink communities', image: image('red-leather') },
-        { title: 'Adult blogs, directories and review sites', image: image('neon-books') },
+        { title: 'Adult video and tube websites', image: '/assets/images/adult/red-cinema.avif' },
+        { title: 'Cam and live-streaming platforms', image: '/assets/images/adult/stream-room.avif' },
+        { title: 'Creator businesses and agencies', image: '/assets/images/adult/camera-rose.avif' },
+        { title: 'Adult toy and lingerie stores', image: '/assets/images/adult/lace-red.avif' },
+        { title: 'Fetish and kink communities', image: '/assets/images/adult/red-leather.avif' },
+        { title: 'Adult blogs, directories and review sites', image: '/assets/images/adult/neon-books.avif' },
       ],
       end: 'Whether you are launching a new NSFW platform or scaling an established brand, compare our [adult SEO plans](/adult-seo-plan/) to see how scope and investment fit together.',
       action: { label: 'Discuss Your Adult SEO Requirements', href: '/contact-us/' },
@@ -91,7 +128,7 @@ export default {
     {
       type: 'story',
       title: '*Compliance* Comes First',
-      image: image('wet-glass'),
+      image: '/assets/images/adult/wet-glass.avif',
       texts: [
         'SEOFAT works with lawful adult businesses that serve adults and prioritize responsible content practices. Adult website operators should consider applicable age-verification requirements, performer consent and documentation, privacy obligations, and the content policies of their hosting providers, payment processors and platforms.',
         'For covered US producers, [18 U.S.C. § 2257](https://www.justice.gov/criminal-ceos/18-usc-2257-2257a-certifications) establishes specific performer identification and record-keeping requirements. Age-verification obligations also vary by jurisdiction, so businesses should review the laws applicable to their operations and audiences.',
@@ -100,8 +137,10 @@ export default {
       action: { label: 'Partner with SEOFAT for Adult SEO', href: '/contact-us/' },
     },
     {
-      type: 'blinds',
+      type: 'around',
+      image: '/assets/images/scenes/dome-key.avif',
       title: 'Why Choose SEOFAT for *Adult SEO* for NSFW Websites',
+      text: '',
       items: [
         { title: 'Adult Industry Focus', text: 'We understand adult niches, their search behavior and the policies that shape them, so you do not pay an agency to learn on your budget.' },
         { title: 'Ethical, White-Hat SEO', text: 'We follow Google’s Search Essentials and avoid tactics that risk manual actions or penalties.' },
@@ -113,14 +152,21 @@ export default {
     {
       type: 'quotes',
       title: 'What Clients Say About *SEOFAT’s Adult SEO*',
-      image: image('paper-lips'),
+      image: '/assets/images/adult/paper-lips.avif',
       items: [
         { quote: '“SEOFAT transformed our traffic in 3 months — discreet, professional, and results-driven.”', name: 'Alex R., Founder,', role: 'Premium Cam Platform' },
         { quote: '“We saw a 62% increase in organic sales after SEOFAT restructured our site and content.”', name: 'Maya T.', role: 'Head of Growth, Adult Lingerie Store' },
         { quote: '“Fast, confidential, and no-nonsense. Their link strategy actually moved our rankings.”', name: 'Jon P', role: 'CEO, Niche Fetish Marketplace' },
       ],
     },
-    { type: 'banner', look: 'lady', title: 'Ready to Grow Your NSFW Website Organically?', texts: ['Book a free, confidential adult SEO consultation with SEOFAT.'], action: { label: 'Get Free Adult SEO Consultation Today!', href: '/contact-us/' } },
+    {
+      type: 'scene',
+      image: '/assets/images/scenes/ladder-rose.avif',
+      color: '#efb1b4',
+      title: 'Ready to Grow Your NSFW Website Organically?',
+      texts: ['Book a free, confidential adult SEO consultation with SEOFAT.'],
+      action: { label: 'Get Free Adult SEO Consultation Today!', href: '/contact-us/' },
+    },
     {
       type: 'faq',
       title: 'Frequently Asked Questions About Adult SEO for NSFW Websites',
@@ -133,6 +179,11 @@ export default {
         { question: 'How long does adult SEO take to show results?', answer: 'SEO timelines depend on website condition, competition, content quality and optimization efforts. Some improvements may appear earlier, while meaningful organic growth can take several months or longer. No specific ranking or timeline can be guaranteed.' },
       ],
     },
-    { type: 'contact', title: 'Let’s Drive Results Together', texts: ['Fill your requirements to get started!'], button: 'Get In Touch' },
+    {
+      type: 'contact',
+      title: 'Let’s Drive Results Together',
+      texts: ['Fill your requirements to get started!'],
+      button: 'Get In Touch',
+    },
   ],
 } satisfies AdultContent;

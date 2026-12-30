@@ -1,21 +1,25 @@
 import type { AdultContent } from '../types';
 
-const image = (name: string) => `/assets/images/adult/${name}.avif`;
-
 /** seofat.com/escort-seo-agency-in-usa/. A drive through American cities at night. The words come from the content sheet and the live page and must stay as they are. */
 export default {
   sections: [
     {
-      type: 'opening',
-      scene: 'rain',
-      image: image('city-night'),
-      middle: [0.3, 0.5],
-      title: ['Escort *SEO Agency*', 'in the USA for Lawful', 'Companionship', 'Businesses'],
+      type: 'hero',
+      title: ['Escort', 'SEO Agency'],
+      more: ['in the USA for Lawful', 'Companionship Businesses'],
+      image: '/assets/images/scenes/taxi-lady.avif',
+      color: '#0b1a29',
+      fly: '/assets/images/fly/news-page.avif',
+      action: { label: 'Book Consultation', href: '/contact-us/' },
+    },
+    {
+      type: 'statement',
+      title: '',
+      color: '#0b1a29',
       texts: [
         'An escort SEO agency in the USA helps lawful companionship and social escort businesses improve their organic search visibility and reach relevant audiences. [SEOFAT](/) provides specialized SEO services for businesses offering non-sexual companionship, event and dinner companions, and licensed entertainment services.',
         'Our approach includes keyword research, technical and on-page SEO, local optimization, content development, careful link building, and online reputation management, with legal and platform policies considered throughout the process.',
       ],
-      action: { label: 'Book Consultation', href: '/contact-us/' },
     },
     {
       type: 'paper',
@@ -26,14 +30,16 @@ export default {
       ],
     },
     {
-      type: 'prints',
+      type: 'split',
+      image: '/assets/images/scenes/eagle-porter.avif',
+      color: '#020713',
       title: 'Why Do Escort Businesses Need a *Specialized SEO Agency* in the USA?',
       text: 'Organic search is one of the few marketing channels open to lawful companionship businesses, and it is a crowded, policy-sensitive niche. An experienced escort SEO company knows which keywords, content and links are safe to use and which put a website, its hosting or its payment accounts at risk.',
       items: [
-        { title: 'Paid Ads Are Usually Not an Option', text: 'Google Ads policy lists companionship and escort services among the compensated sexual acts it does not allow advertisers to promote, and most social networks and mainstream ad networks have similar rules. That leaves organic search, your own website and reputable directories as the main ways new clients find a lawful business in this space.', image: image('neon-ads') },
-        { title: 'Search Results Are Crowded', text: 'Results in this niche are full of directories and look-alike websites. Original content, a clear description of what you do and do not offer, and a technically sound site help a legitimate business stand apart.', image: image('parked-cars') },
-        { title: 'Visitors Arrive With a Clear Need', text: 'People who find you through search are already looking for companionship or entertainment services in a specific city, so they tend to be more relevant than broad advertising audiences.', image: image('phone-lights') },
-        { title: 'You Keep Your Time for the Business', text: 'An agency handles technical fixes, content updates and reporting, so you can focus on running a compliant, well-managed business.', image: image('wrist-watch') },
+        { title: 'Paid Ads Are Usually Not an Option', text: 'Google Ads policy lists companionship and escort services among the compensated sexual acts it does not allow advertisers to promote, and most social networks and mainstream ad networks have similar rules. That leaves organic search, your own website and reputable directories as the main ways new clients find a lawful business in this space.' },
+        { title: 'Search Results Are Crowded', text: 'Results in this niche are full of directories and look-alike websites. Original content, a clear description of what you do and do not offer, and a technically sound site help a legitimate business stand apart.' },
+        { title: 'Visitors Arrive With a Clear Need', text: 'People who find you through search are already looking for companionship or entertainment services in a specific city, so they tend to be more relevant than broad advertising audiences.' },
+        { title: 'You Keep Your Time for the Business', text: 'An agency handles technical fixes, content updates and reporting, so you can focus on running a compliant, well-managed business.' },
       ],
     },
     {
@@ -109,18 +115,30 @@ export default {
         ],
       },
     },
-    { type: 'banner', look: 'laces', title: 'Talk to SEOFAT about compliant SEO for lawful companionship businesses.', texts: [], action: { label: 'Book Consultation', href: '/contact-us/' } },
+    {
+      type: 'scene',
+      image: '/assets/images/scenes/steel-towers.avif',
+      color: '#0c1b35',
+      dark: true,
+      title: 'Talk to SEOFAT about compliant SEO for lawful companionship businesses.',
+      texts: [],
+      action: { label: 'Book Consultation', href: '/contact-us/' },
+    },
     {
       type: 'stack',
       title: 'Our *Escort SEO Services* for Lawful US Businesses',
       text: 'Companionship agency SEO uses the same fundamentals as our wider [adult SEO agency](/adult-seo-services-agency/) work, adapted to a stricter legal context. Our escort SEO services include:',
       items: [
-        { title: 'Keyword Research and Mapping', text: 'We research lawful, non-explicit search terms such as companionship service, social escort, event companion or dinner date service, combined with city names, and map each one to the right page. Terms associated with sexual services are excluded.', image: image('search-laptop') },
-        { title: 'Local SEO and Location Pages', text: "Location landing pages, consistent business details and relevant local directories help a lawful business appear for city-based searches. Google Business Profile eligibility is limited in this niche, so we check Google's guidelines before recommending a listing.", image: image('map-compass') },
-        { title: 'Clear, Trust-Building Content', text: 'Plain service descriptions, booking and cancellation policies, safety and privacy information, terms of service and FAQs help visitors and search engines understand that the business is professional and lawful.', image: image('pen-notebook') },
-        { title: 'Technical and On-Page SEO', text: 'Escort website SEO starts with the basics. We fix speed, mobile usability, security, site structure, titles, meta descriptions and indexing controls. If your site needs a rebuild, see our [escort website development](/escort-website-development/) service.', image: image('chip-core') },
-        { title: 'Careful Link Building', text: 'We look for relevant, reputable mentions and listings and avoid paid link schemes and spam directories that can hurt rankings or link your brand to illegal activity.', image: image('rope-wall') },
-        { title: 'Online Reputation Management', text: 'We monitor brand mentions, help you respond professionally to reviews and keep client privacy at the center of how you handle feedback.', image: image('head-set') },
+        { title: 'Keyword Research and Mapping', text: 'We research lawful, non-explicit search terms such as companionship service, social escort, event companion or dinner date service, combined with city names, and map each one to the right page. Terms associated with sexual services are excluded.', image: '/assets/images/adult/candle-table.avif' },
+        { title: 'Local SEO and Location Pages', text: "Location landing pages, consistent business details and relevant local directories help a lawful business appear for city-based searches. Google Business Profile eligibility is limited in this niche, so we check Google's guidelines before recommending a listing.", image: '/assets/images/adult/taxi-heel.avif' },
+        { title: 'Clear, Trust-Building Content', text: 'Plain service descriptions, booking and cancellation policies, safety and privacy information, terms of service and FAQs help visitors and search engines understand that the business is professional and lawful.', image: '/assets/images/adult/guest-book.avif' },
+        {
+          title: 'Technical and On-Page SEO',
+          text: 'Escort website SEO starts with the basics. We fix speed, mobile usability, security, site structure, titles, meta descriptions and indexing controls. If your site needs a rebuild, see our [escort website development](/escort-website-development/) service.',
+          image: '/assets/images/adult/vintage-dash.avif',
+        },
+        { title: 'Careful Link Building', text: 'We look for relevant, reputable mentions and listings and avoid paid link schemes and spam directories that can hurt rankings or link your brand to illegal activity.', image: '/assets/images/adult/rooftop-cheers.avif' },
+        { title: 'Online Reputation Management', text: 'We monitor brand mentions, help you respond professionally to reviews and keep client privacy at the center of how you handle feedback.', image: '/assets/images/adult/pearl-phone.avif' },
       ],
     },
     {
@@ -140,18 +158,35 @@ export default {
       look: 'shop',
       title: 'How to Choose an *Escort SEO Company*',
       items: [
-        { title: 'Know What You Want First', text: 'Decide whether your goal is calls, booking enquiries or website visits, and which cities matter most. Clear goals make it easier to judge any proposal.', image: image('steep-street') },
-        { title: 'Check Experience and Evidence', text: 'Ask for verifiable case studies or references from adult or other high-risk industries, and ask how the agency handles compliance.', image: image('corner-lights') },
+        { title: 'Know What You Want First', text: 'Decide whether your goal is calls, booking enquiries or website visits, and which cities matter most. Clear goals make it easier to judge any proposal.', image: '/assets/images/adult/steep-street.avif' },
+        { title: 'Check Experience and Evidence', text: 'Ask for verifiable case studies or references from adult or other high-risk industries, and ask how the agency handles compliance.', image: '/assets/images/adult/vegas-strip.avif' },
         {
           title: 'Ask Clear Questions',
-          points: ['How do you choose keywords, and which terms do you refuse to target?', 'How do you build links, and which sites do you avoid?', 'What will you report, how often, and will I own the accounts and data?', 'How do you handle legal and platform-policy risk?'],
-          image: image('city-freeway'),
+          points: [
+            'How do you choose keywords, and which terms do you refuse to target?',
+            'How do you build links, and which sites do you avoid?',
+            'What will you report, how often, and will I own the accounts and data?',
+            'How do you handle legal and platform-policy risk?',
+          ],
+          image: '/assets/images/adult/miami-ocean.avif',
         },
-        { title: 'Compare Pricing and Deliverables', text: 'Compare what each agency delivers, not only the monthly fee. A low price that depends on spam links can cost far more later.', image: image('bridge-lights') },
-        { title: 'Make Your Final Choice', text: 'Choose a transparent provider that explains its methods, sets realistic expectations and never guarantees rankings. Our guide on how to [hire an adult SEO agency](/hire-adult-seo-agency/) has more questions to ask.', image: image('gate-dusk') },
+        { title: 'Compare Pricing and Deliverables', text: 'Compare what each agency delivers, not only the monthly fee. A low price that depends on spam links can cost far more later.', image: '/assets/images/adult/bridge-lights.avif' },
+        {
+          title: 'Make Your Final Choice',
+          text: 'Choose a transparent provider that explains its methods, sets realistic expectations and never guarantees rankings. Our guide on how to [hire an adult SEO agency](/hire-adult-seo-agency/) has more questions to ask.',
+          image: '/assets/images/adult/gate-dusk.avif',
+        },
       ],
     },
-    { type: 'banner', look: 'silk', title: 'Talk to SEOFAT about compliant SEO for lawful companionship businesses.', texts: [], action: { label: 'Book Consultation', href: '/contact-us/' } },
+    {
+      type: 'scene',
+      image: '/assets/images/scenes/cloche-laptop.avif',
+      color: '#0a2e5d',
+      dark: true,
+      title: 'Talk to SEOFAT about compliant SEO for lawful companionship businesses.',
+      texts: [],
+      action: { label: 'Book Consultation', href: '/contact-us/' },
+    },
     {
       type: 'faq',
       title: 'Frequently Asked Questions About Escort SEO in USA',
@@ -167,13 +202,18 @@ export default {
     {
       type: 'story',
       title: 'Conclusion',
-      image: image('light-tunnel'),
+      image: '/assets/images/adult/limo-night.avif',
       texts: [
         'A lawful companionship business can improve its online visibility through a consistent and well-planned SEO strategy. Choosing the right escort SEO agency in the USA means working with a team that understands keyword targeting, technical optimization, local search, content quality, and the legal and platform requirements affecting this niche.',
         'SEOFAT helps eligible businesses strengthen their organic search presence through transparent and compliance-conscious SEO practices. If your business operates legally and offers non-sexual companionship services, contact our team to discuss an SEO strategy suited to your website and business goals.',
         'For more guidance, explore our [SEO guide for adult websites](/seo-guide-for-adult-website/).',
       ],
     },
-    { type: 'contact', title: 'Get In Touch', texts: ['Fill your requirements to get started!'], button: 'Get In Touch' },
+    {
+      type: 'contact',
+      title: 'Get In Touch',
+      texts: ['Fill your requirements to get started!'],
+      button: 'Get In Touch',
+    },
   ],
 } satisfies AdultContent;

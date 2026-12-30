@@ -1,3 +1,4 @@
+import type { Clean } from '@/site/clean/types';
 import type { Question } from '@/site/content/faq';
 
 /** Words between *stars* in a title are lime. Texts can hold links: [words](/address/). */
@@ -15,10 +16,7 @@ type Action = { label: string; href: string };
  * (a list of points can be `felt`, `dealer`, `wheel`, `trail` or `fill`).
  */
 export type Section =
-  /** Opening. Chips fall from the air, stack up as ten search results, and the lime one climbs them. */
-  | { type: 'ten-seats'; title: string[]; texts: string[]; action: Action }
-  /** Opening. Three photo cards in a fan that are laid out over the whole screen. Three cards. */
-  | { type: 'three-tables'; title: string[]; texts: string[]; action: Action; cards: { name: string; image: string }[] }
+  | Clean
   /** Long printed slips in a row that runs sideways. */
   | { type: 'slips'; title: string; text?: string; items: Listing[]; end?: string }
   /** The whole headline in the middle, with small photos between the words, and one text at a time below. */
@@ -45,8 +43,8 @@ export type Section =
   | { type: 'pile'; title: string; text?: string; items: Listing[] }
   /** Agencies on a big board: name, place, price. For long lists. */
   | { type: 'board'; title: string; text?: string; items: Listing[] }
-  /** Call to action with a person: a dealer who throws the cards S, E, O, or a player who flips the chip. */
-  | { type: 'banner'; title: string; text?: string; action: Action; next?: Action; look: 'cards' | 'chip' }
+  /** Call to action with a 3D object (src/site/ui/cta/objects.ts): two dice on red, or a stack of chips on lime. */
+  | { type: 'banner'; title: string; text?: string; action: Action; next?: Action; object: 'dice' | 'chips' }
   /** Photo cards dealt from a pile into a checkerboard. Best with 3 or 6. Photos: made red with scripts/casino-red.mjs. */
   | { type: 'dealt'; title: string; text: string; listTitle: string; items: (Item & { points: string[]; image: string })[] }
   /** Rows with a chip that rolls in. */

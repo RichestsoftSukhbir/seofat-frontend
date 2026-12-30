@@ -34,9 +34,9 @@ export function Reel({ title, text, items }: Of<'reel'>) {
     { scope: root },
   );
 
-  const holes = 'h-7 shrink-0 bg-[radial-gradient(closest-side,#0e0711_98%,transparent)] [background:repeating-linear-gradient(90deg,transparent_0_1.1rem,#f7dfe4_1.1rem_2.5rem,transparent_2.5rem_3.6rem)] [mask:linear-gradient(transparent_25%,#000_25%_75%,transparent_75%)] lg:h-11';
+  const holes = 'h-7 shrink-0 bg-[radial-gradient(closest-side,#151923_98%,transparent)] [background:repeating-linear-gradient(90deg,transparent_0_1.1rem,#f7dfe4_1.1rem_2.5rem,transparent_2.5rem_3.6rem)] [mask:linear-gradient(transparent_25%,#000_25%_75%,transparent_75%)] lg:h-11';
   return (
-    <section ref={root} className="bg-[#0e0711] text-white">
+    <section ref={root} className="bg-[#151923] text-white">
       {title && (
         <div className="px-5 pt-16 pb-9 md:px-12 lg:pt-24 lg:pb-12">
           <RevealHeadline size="title" accent="text-rose" lines={[title]} className="text-balance max-md:text-[clamp(2.4rem,11vw,4rem)] lg:text-[clamp(3rem,5.4vw,6.5rem)]" />

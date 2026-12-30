@@ -35,7 +35,7 @@ export function Pearls({ satin, title, text, items, end, action }: Of<'pearls'>)
   const { active, go } = useSteps(hold, items.length);
 
   return (
-    <section className={`text-center ${satin ? 'bg-[linear-gradient(115deg,#ff6fa5,#ff4f93_22%,#ff86b3_38%,#ff5a9a_55%,#ff9cc1_72%,#ff5495)] text-ink' : 'bg-[radial-gradient(80%_60%_at_50%_30%,#4a1236,var(--color-plum)_60%,#0e0711)] text-white'}`}>
+    <section className={`text-center ${satin ? 'bg-[linear-gradient(115deg,#ff6fa5,#ff4f93_22%,#ff86b3_38%,#ff5a9a_55%,#ff9cc1_72%,#ff5495)] text-ink' : 'bg-[radial-gradient(80%_60%_at_50%_30%,#4a1236,var(--color-plum)_60%,#151923)] text-white'}`}>
       <div ref={hold} className="motion-safe:h-(--track)" style={{ '--track': `${items.length * 55 + 80}svh` } as React.CSSProperties}>
         <div className="flex flex-col overflow-hidden px-5 pt-22 pb-8 motion-safe:sticky motion-safe:top-0 motion-safe:h-svh md:px-12 lg:pt-25 short:pt-22">
           <RevealHeadline size="heading" accent={satin ? 'text-white' : 'text-rose'} lines={[title]} className="text-balance max-lg:text-[clamp(2.3rem,10.4vw,4.5rem)] lg:text-[min(4.6vw,8.8svh)]" />
@@ -59,7 +59,7 @@ export function Pearls({ satin, title, text, items, end, action }: Of<'pearls'>)
                   className="absolute -mt-[calc(var(--pearl)/2)] -ml-[calc(var(--pearl)/2)] size-(--pearl) cursor-pointer rounded-full transition-[left,top,opacity] duration-900 ease-[cubic-bezier(0.3,0.9,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime"
                   style={on ? { left: `${place * 100}%`, top: `${hang(place)}%` } : { left: `${84 + place * 14}%`, top: `${hang(0.84 + place * 0.14)}%`, opacity: 0.55 }}
                 >
-                  <span className={`block size-full rounded-full transition-[scale,box-shadow] duration-700 ${index === active ? 'scale-125 bg-[radial-gradient(circle_at_34%_28%,#fff_4%,#f6ffdf_20%,var(--color-lime)_48%,#7fb51d_74%,#4d7410_90%,#a4d94a)] shadow-[0_0_3.5rem_rgb(184_251_60/0.55)]' : `scale-[0.82] ${satin ? 'bg-[radial-gradient(circle_at_34%_28%,#fff_2%,#8d7a90_12%,#2c1a30_42%,#0e0711_74%,#5b3f60_96%)] shadow-[0_0.8rem_1.6rem_rgb(90_10_50/0.5)]' : 'bg-[radial-gradient(circle_at_34%_28%,#fff_5%,#fff4f0_22%,#f1cfd2_50%,#b98a9b_74%,#7b5166_90%,#d9a9b6)] shadow-[0_0.8rem_1.6rem_rgb(0_0_0/0.5)]'}`}`} />
+                  <span className={`block size-full rounded-full transition-[scale,box-shadow] duration-700 ${index === active ? 'scale-125 bg-[radial-gradient(circle_at_34%_28%,#fff_4%,#f6ffdf_20%,var(--color-lime)_48%,#7fb51d_74%,#4d7410_90%,#a4d94a)] shadow-[0_0_3.5rem_rgb(184_251_60/0.55)]' : `scale-[0.82] ${satin ? 'bg-[radial-gradient(circle_at_34%_28%,#fff_2%,#8d7a90_12%,#2c1a30_42%,#151923_74%,#5b3f60_96%)] shadow-[0_0.8rem_1.6rem_rgb(90_10_50/0.5)]' : 'bg-[radial-gradient(circle_at_34%_28%,#fff_5%,#fff4f0_22%,#f1cfd2_50%,#b98a9b_74%,#7b5166_90%,#d9a9b6)] shadow-[0_0.8rem_1.6rem_rgb(0_0_0/0.5)]'}`}`} />
                 </button>
               );
             })}

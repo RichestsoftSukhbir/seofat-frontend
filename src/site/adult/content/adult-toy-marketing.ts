@@ -1,20 +1,25 @@
 import type { AdultContent } from '../types';
 
-const image = (name: string) => `/assets/images/adult/${name}.avif`;
-
 /** seofat.com/adult-toy-marketing/. A dark shop where the light goes on. The words come from the content sheet and the live page and must stay as they are. */
 export default {
   sections: [
     {
-      type: 'opening',
-      scene: 'torch',
-      image: image('lipstick-table'),
-      title: ['Adult *Toy Marketing*', 'Services for Sexual', 'Wellness Brands'],
+      type: 'hero',
+      title: ['Adult Toy', 'Marketing'],
+      more: ['Services for Sexual', 'Wellness Brands'],
+      image: '/assets/images/scenes/gift-lady.avif',
+      color: '#960e3c',
+      fly: '/assets/images/fly/gift-box.avif',
+      action: { label: 'Get Your Free Adult Toy Marketing Audit', href: '/contact-us/' },
+    },
+    {
+      type: 'statement',
+      title: '',
+      color: '#960e3c',
       texts: [
         'SEOFAT provides adult toy marketing services for online sex toy stores, sexual wellness brands and adult product retailers. Our strategies combine adult toy SEO, content marketing, email campaigns and permitted digital promotion to improve search visibility and attract relevant audiences.',
         'As an experienced sex toy SEO company, we focus on search-intent research, optimized product and category pages, useful content and policy-aware marketing. Our approach helps adult toy businesses strengthen their online presence while considering platform rules, customer privacy and applicable regulations.',
       ],
-      action: { label: 'Get Your Free Adult Toy Marketing Audit', href: '/contact-us/' },
     },
     {
       type: 'rewrite',
@@ -22,21 +27,38 @@ export default {
       text: 'Marketing sex toys and sexual wellness products comes with challenges that many retail categories do not face. Adult toy stores may encounter advertising restrictions, product listing reviews, payment provider requirements and social media content limitations. A well-planned adult toy marketing strategy considers these requirements while building brand trust, improving online visibility and reaching relevant audiences.',
       problems: {
         title: 'Common Problems Adult Toy Stores Face',
-        items: ['Ads and product listings restricted by platform policies.', 'Broad keywords attracting visitors with low purchase intent.', 'Thin product pages lacking useful descriptions and details.', 'Low-quality traffic generating visits but few conversions.'],
+        items: [
+          'Ads and product listings restricted by platform policies.',
+          'Broad keywords attracting visitors with low purchase intent.',
+          'Thin product pages lacking useful descriptions and details.',
+          'Low-quality traffic generating visits but few conversions.',
+        ],
       },
       answers: {
         title: 'How SEOFAT Addresses These Challenges',
-        items: ['Keyword research focused on relevant purchase intent.', 'Informative content tailored to adult product audiences.', 'Audience insights based on analytics and sales data.', 'Marketing strategies designed for restricted product categories.', 'Budget planning based on eligible advertising channels.'],
+        items: [
+          'Keyword research focused on relevant purchase intent.',
+          'Informative content tailored to adult product audiences.',
+          'Audience insights based on analytics and sales data.',
+          'Marketing strategies designed for restricted product categories.',
+          'Budget planning based on eligible advertising channels.',
+        ],
       },
     },
     {
-      type: 'paper',
-      title: 'An Adult Toy Marketing Agency That Understands *Restricted Categories*',
+      type: 'giant',
+      title: ['An Adult Toy', 'Marketing Agency', 'That Understands', '*Restricted Categories*'],
+      image: '/assets/images/scenes/quiet-courier.avif',
       texts: [
         'We work in adult and other restricted niches, so we know which messaging platforms usually permit, which wording tends to trigger reviews, and which pages convert in adult retail. Our wider approach is explained on our [adult SEO agency](/adult-seo-services-agency/) page.',
         'Our aim is steady, sustainable growth for your store, without shortcuts that put your accounts at risk.',
       ],
-      points: ['Category-safe SEO methods.', 'Conversion-focused, non-explicit content.', 'Experience in restricted and sensitive niches.', 'A discreet, brand-clean marketing style.'],
+      points: [
+        'Category-safe SEO methods.',
+        'Conversion-focused, non-explicit content.',
+        'Experience in restricted and sensitive niches.',
+        'A discreet, brand-clean marketing style.',
+      ],
       action: { label: 'Plan Your Adult Toy Marketing Strategy', href: '/contact-us/' },
     },
     {
@@ -49,56 +71,97 @@ export default {
           title: 'SEO for Adult Toy Stores (Sex Toy SEO)',
           text: 'For most adult retailers, search is the channel with the fewest policy restrictions, which makes sex toy SEO the foundation of the plan. Adult toy store SEO targets the searches real buyers use, such as product types, materials and buying questions, rather than broad terms that bring casual browsers.',
           label: 'What is covered:',
-          points: ['Intent-focused keyword research', 'Competitor and market analysis', 'Optimized product and category pages', 'Policy-safe titles, meta tags and on-page SEO', 'Technical fixes for crawling, speed and structured product data', 'A long-term ranking and content plan'],
+          points: [
+            'Intent-focused keyword research',
+            'Competitor and market analysis',
+            'Optimized product and category pages',
+            'Policy-safe titles, meta tags and on-page SEO',
+            'Technical fixes for crawling, speed and structured product data',
+            'A long-term ranking and content plan',
+          ],
           end: 'The result is a store that is easier to find, easier to browse and built to convert.',
-          image: image('neon-hanger'),
+          image: '/assets/images/adult/neon-hanger.avif',
         },
         {
           title: 'Compliant Content That Educates & Converts',
           text: 'Shoppers in this category want clear, respectful information before they buy. We write content that answers their questions and keeps the language non-explicit, so it suits search engines as well as payment and ad partners.',
           label: 'You get:',
-          points: ['SEO blogs and buying guides', 'Material and body-safety explainers', 'Care and cleaning guides', 'Carefully written category descriptions', 'Non-explicit product copy written to reduce filter and review issues'],
+          points: [
+            'SEO blogs and buying guides',
+            'Material and body-safety explainers',
+            'Care and cleaning guides',
+            'Carefully written category descriptions',
+            'Non-explicit product copy written to reduce filter and review issues',
+          ],
           end: 'See our [adult industry SEO strategies](/best-adult-seo-strategies/) for how content supports rankings.',
-          image: image('open-magazine'),
+          image: '/assets/images/adult/open-magazine.avif',
         },
         {
           title: 'Paid Promotion for Restricted Niches',
           text: 'Paid ads for adult products are possible, but every network has its own rules. Google Ads treats sexual content as restricted, and Merchant Center applies adult-oriented content rules to product listings, so placement, wording and targeting all matter.',
           label: 'We handle:',
-          points: ['Ad network selection (networks that accept adult products)', 'Audience segmentation and adults-only targeting', 'Policy-aware creatives and landing pages', 'Budget control and return-on-ad-spend tracking', 'Performance monitoring and adjustments'],
+          points: [
+            'Ad network selection (networks that accept adult products)',
+            'Audience segmentation and adults-only targeting',
+            'Policy-aware creatives and landing pages',
+            'Budget control and return-on-ad-spend tracking',
+            'Performance monitoring and adjustments',
+          ],
           end: 'No agency can guarantee ad approval, but policy-aware creatives and landing pages reduce the risk of rejection.',
-          image: image('neon-street'),
+          image: '/assets/images/adult/neon-street.avif',
         },
         {
           title: 'Social Media Strategies That Still Work',
           text: 'Social platforms limit sexual content, but a sexual wellness brand can still grow there with a discreet, educational approach.',
           label: 'We help you:',
-          points: ["Publish content that fits each platform's rules", 'Build a clean, recognizable brand identity', 'Work with creators and influencers who follow disclosure rules', 'Grow an engaged community around sexual wellness topics', 'Extend reach without explicit imagery or language'],
+          points: [
+            "Publish content that fits each platform's rules",
+            'Build a clean, recognizable brand identity',
+            'Work with creators and influencers who follow disclosure rules',
+            'Grow an engaged community around sexual wellness topics',
+            'Extend reach without explicit imagery or language',
+          ],
           end: 'Sexual wellness marketing on social media works best as a trust and awareness channel that supports search and email.',
-          image: image('purple-phone'),
+          image: '/assets/images/adult/purple-phone.avif',
         },
         {
           title: 'Email Marketing & Automation',
           text: 'Email is a channel you own, which matters when ad and social platforms can change their rules at any time.',
           label: 'We set up:',
-          points: ['Welcome flows', 'Product recommendation emails', 'Retention and win-back campaigns', 'Abandoned cart reminders', 'Seasonal and promotional sequences', 'Segment-based automation'],
+          points: [
+            'Welcome flows',
+            'Product recommendation emails',
+            'Retention and win-back campaigns',
+            'Abandoned cart reminders',
+            'Seasonal and promotional sequences',
+            'Segment-based automation',
+          ],
           end: 'Every flow uses consent-based sign-up and discreet subject lines and sender names.',
-          image: image('bed-laptop'),
+          image: '/assets/images/adult/bed-laptop.avif',
         },
         {
           title: 'Analytics & Performance Tracking',
           text: 'Decisions should be based on data from your store, not guesses.',
           label: 'We provide:',
-          points: ['Traffic and channel insights', 'Keyword ranking updates', 'Buying behavior data', 'Conversion and revenue tracking', 'Monthly performance reports', 'Clear next-step action plans'],
+          points: [
+            'Traffic and channel insights',
+            'Keyword ranking updates',
+            'Buying behavior data',
+            'Conversion and revenue tracking',
+            'Monthly performance reports',
+            'Clear next-step action plans',
+          ],
           end: 'You always know what is working, what is not, and what we will do next.',
-          image: image('chart-phone'),
+          image: '/assets/images/adult/chart-phone.avif',
         },
       ],
     },
     {
-      type: 'lipsticks',
+      type: 'split',
+      image: '/assets/images/scenes/plan-cat.avif',
+      color: '#23010f',
+      flip: true,
       title: 'How Does SEOFAT Build an *Adult Toy Marketing Plan?*',
-      texts: [],
       items: [
         { title: 'Deep Brand Understanding', text: 'We learn your products, brand voice, target customers and the limits your current channels have placed on you.' },
         { title: 'Website & Market Analysis', text: 'We review your store, competitors, rankings and any past ad or listing rejections.' },
@@ -111,7 +174,7 @@ export default {
     {
       type: 'story',
       title: 'What You Gain Working with *SEOFAT*',
-      image: image('pink-palette'),
+      image: '/assets/images/adult/pink-palette.avif',
       texts: [],
       points: [
         'Improve organic visibility for product and category pages.',
@@ -126,7 +189,9 @@ export default {
     {
       type: 'checks',
       title: '*Compliance Essentials* for Adult Product Marketing',
-      texts: ["Adult toy marketing has to follow the law and each platform's policies. These are the checks we build into every plan. This is general information, not legal advice."],
+      texts: [
+        "Adult toy marketing has to follow the law and each platform's policies. These are the checks we build into every plan. This is general information, not legal advice.",
+      ],
       label: 'Before any campaign goes live:',
       points: [
         'Market to adults (18+) only and use age gates or confirmation where law or platform policy requires them.',
@@ -140,18 +205,24 @@ export default {
     },
     {
       type: 'pearls',
-      satin: true,
       title: 'Why Adult Toy Brands Choose *SEOFAT*',
       text: 'Brands work with us because we:',
-      items: ['Use policy-aware strategies instead of risky shortcuts.', 'Understand marketing restrictions for adult product categories.', 'Focus on qualified traffic and meaningful conversions.', 'Provide clear communication and transparent reporting.', 'Refine strategies based on performance and policy updates.'],
+      items: [
+        'Use policy-aware strategies instead of risky shortcuts.',
+        'Understand marketing restrictions for adult product categories.',
+        'Focus on qualified traffic and meaningful conversions.',
+        'Provide clear communication and transparent reporting.',
+        'Refine strategies based on performance and policy updates.',
+      ],
     },
     {
-      type: 'banner',
-      look: 'thing',
-      tone: 'blush',
-      image: image('lipstick-smear'),
+      type: 'scene',
+      image: '/assets/images/scenes/ribbon-cut.avif',
+      color: '#e48f8d',
       title: 'Launching a new store?',
-      texts: ['Explore our [guide to starting an adult business](/start-adult-business/) for useful insights. Book a free strategy call to discuss your adult toy marketing goals.'],
+      texts: [
+        'Explore our [guide to starting an adult business](/start-adult-business/) for useful insights. Book a free strategy call to discuss your adult toy marketing goals.',
+      ],
       action: { label: 'Book Your Free Adult Toy Marketing Call', href: '/contact-us/' },
     },
     {
@@ -168,6 +239,11 @@ export default {
         { question: 'How do I choose a sex toy SEO company?', answer: 'Choose a sex toy SEO company with relevant eCommerce experience, a transparent optimization process, clear reporting and an understanding of restricted-category marketing policies. Review its service scope and previous work before making a decision.' },
       ],
     },
-    { type: 'contact', title: 'Let’s Drive Results Together', texts: ['Fill your requirements to get started!'], button: 'Get In Touch' },
+    {
+      type: 'contact',
+      title: 'Let’s Drive Results Together',
+      texts: ['Fill your requirements to get started!'],
+      button: 'Get In Touch',
+    },
   ],
 } satisfies AdultContent;

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { earth } from './earth-shader';
-import { runShader } from './shader';
+import { runShader } from '@/site/ui/shader';
 
 const radians = Math.PI / 180;
 

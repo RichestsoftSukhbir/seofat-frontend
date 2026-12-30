@@ -112,3 +112,12 @@ All from burst.shopify.com, free for business use. Left: our file in `public/ass
 - white-sails: white-walled-achitecture
 - wood-headphones: easy-listening
 - wrist-watch: white-faced-watch
+
+## Dark pictures for calls to action (`scenes/`, made with `scripts/night-cta.mjs`)
+
+- glow-keys: laptop-keyboard-illuminated-in-red
+- code-night: programmers-reviewing-code-on-computer
+- mix-desk: mixing-board-black-and-white
+- heart-crowd: night-life-heart-hands
+- steel-towers: urban-building-lookup
+- chip-night: our own `casino/chip-towers.avif`

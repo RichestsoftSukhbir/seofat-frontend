@@ -37,9 +37,10 @@
   --color-suit: #c4102b;
 
   /* Adult pages: night, satin pink and powder */
-  --color-plum: #1b0c1c;
+  --color-plum: #151923;
   --color-rose: #ff4f93;
   --color-blush: #ffe6ec;
+
 
   /* Headlines (Anton). Sizes grow with the screen. */
   --text-giant: clamp(4.25rem, 15vw, 19rem);
@@ -378,5 +379,49 @@ body:has([data-light-start]) header[data-clear] {
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .badge-place:not([data-live]) {
     visibility: hidden;
+  }
+}
+
+/* X-ray films (lead generation): dark until they hang in front of the lamp, which flickers first. */
+.film-lamp {
+  filter: brightness(0.32);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s;
+}
+.film-lamp[data-on] {
+  filter: brightness(1.12);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .film-lamp[data-on] {
+    animation: film-on 0.9s linear 0.25s backwards;
+  }
+}
+@keyframes film-on {
+  0%,
+  18%,
+  38% {
+    filter: brightness(0.32);
+  }
+  10%,
+  28% {
+    filter: brightness(0.9);
+  }
+  50% {
+    filter: brightness(1.35);
+  }
+}
+
+/* Lead generation: a microscope that looks for the right focus and finds it. */
+@keyframes scope-focus {
+  0% {
+    filter: blur(18px) brightness(1.5);
+  }
+  45% {
+    filter: blur(2px) brightness(1.1);
+  }
+  68% {
+    filter: blur(8px) brightness(1.2);
+  }
+  100% {
+    filter: blur(0) brightness(1);
   }
 }

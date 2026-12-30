@@ -52,7 +52,7 @@ export default {
     },
     {
       type: 'banner',
-      look: 'chip',
+      object: 'chips',
       title: 'Partner with Fujairah’s trusted Casino SEO specialists today - SEOFAT',
       action: { label: 'Book Consultation', href: '/contact-us/' },
     },

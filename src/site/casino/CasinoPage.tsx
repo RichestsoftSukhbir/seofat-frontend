@@ -1,7 +1,8 @@
 import { Fragment } from 'react';
+import { CleanShow } from '@/site/clean/CleanShow';
 import { Contact } from '@/site/sections/contact/Contact';
 import { Faq } from '@/site/sections/faq/Faq';
-import { Banner } from './sections/Banner';
+import { Cta } from '@/site/ui/cta/Cta';
 import { Board } from './sections/Board';
 import { Chapters } from './sections/Chapters';
 import { Dealer } from './sections/Dealer';
@@ -17,8 +18,6 @@ import { Proof } from './sections/Proof';
 import { Slips } from './sections/Slips';
 import { Start } from './sections/start/Start';
 import { Suits } from './sections/Suits';
-import { TenSeats } from './sections/ten-seats/TenSeats';
-import { ThreeTables } from './sections/ThreeTables';
 import { Trail } from './sections/Trail';
 import { Wheel } from './sections/Wheel';
 import { Word } from './sections/Word';
@@ -26,10 +25,6 @@ import type { CasinoContent, Section } from './types';
 
 function show(section: Section) {
   switch (section.type) {
-    case 'ten-seats':
-      return <TenSeats {...section} />;
-    case 'three-tables':
-      return <ThreeTables {...section} />;
     case 'start':
       return <Start {...section} />;
     case 'chapters':
@@ -57,7 +52,7 @@ function show(section: Section) {
     case 'fill':
       return <Fill {...section} />;
     case 'banner':
-      return <Banner {...section} />;
+      return <Cta object={section.object} tone={section.object === 'dice' ? 'red' : 'lime'} title={section.title} texts={section.text ? [section.text] : []} action={section.action} next={section.next} />;
     case 'dealt':
       return <Dealt {...section} />;
     case 'trail':
@@ -72,6 +67,8 @@ function show(section: Section) {
       return <Faq faq={{ title: [section.title], questions: section.questions }} />;
     case 'contact':
       return <Contact title={section.title} text={section.texts} button={section.button} long />;
+    default:
+      return <CleanShow section={section} />;
   }
 }
 

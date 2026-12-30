@@ -1,6 +1,7 @@
 import { type ComponentType, createElement } from 'react';
 import type { AdultContent } from '@/site/adult/types';
 import type { CasinoContent } from '@/site/casino/types';
+import type { LeadsContent } from '@/site/leads/types';
 
 export type Template = {
   /** Label shown in the WordPress "Template" dropdown. */
@@ -23,6 +24,15 @@ const adult = (name: string, load: () => Promise<{ default: AdultContent }>): Te
   load: async () => {
     const [{ AdultPage }, { default: content }] = await Promise.all([import('@/site/adult/AdultPage'), load()]);
     return { default: () => createElement(AdultPage, { content }) };
+  },
+});
+
+/** A lead generation page: the lead generation sections filled with one content file. */
+const leads = (name: string, load: () => Promise<{ default: LeadsContent }>): Template => ({
+  name: `Leads: ${name}`,
+  load: async () => {
+    const [{ LeadsPage }, { default: content }] = await Promise.all([import('@/site/leads/LeadsPage'), load()]);
+    return { default: () => createElement(LeadsPage, { content }) };
   },
 });
 
@@ -56,4 +66,9 @@ export const templates: Record<string, Template> = {
   'casino/online-casino-marketing-companies-usa': casino('Online casino marketing companies', () => import('@/site/casino/content/online-casino-marketing-companies-usa')),
   'casino/casino-seo-services-in-fujairah': casino('Casino SEO in Fujairah', () => import('@/site/casino/content/casino-seo-services-in-fujairah')),
   'casino/casino-seo-agency-in-ukraine': casino('Casino SEO in Ukraine', () => import('@/site/casino/content/casino-seo-agency-in-ukraine')),
+  'leads/healthcare-lead-generation': leads('Healthcare lead generation', () => import('@/site/leads/content/healthcare-lead-generation')),
+  'leads/education-lead-generation': leads('Education lead generation', () => import('@/site/leads/content/education-lead-generation')),
+  'leads/lawyer-lead-generation': leads('Lawyer lead generation', () => import('@/site/leads/content/lawyer-lead-generation')),
+  'leads/real-estate-lead-generation': leads('Real estate lead generation', () => import('@/site/leads/content/real-estate-lead-generation')),
+  'leads/lead-generation-packages': leads('Lead generation packages', () => import('@/site/leads/content/lead-generation-packages')),
 };

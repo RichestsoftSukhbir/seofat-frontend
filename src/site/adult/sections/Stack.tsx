@@ -19,7 +19,7 @@ export function Stack({ title, text, items, end, action }: Of<'stack'>) {
     () => {
       gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
         gsap.utils.toArray<HTMLElement>('[data-picture]', root.current).forEach((picture) => {
-          gsap.fromTo(picture, { clipPath: 'inset(0 0 0 70%)' }, { clipPath: 'inset(0 0 0 0%)', ease: 'none', scrollTrigger: { trigger: picture.closest('li'), start: 'top 95%', end: 'top 35%', scrub: 0.4 } });
+          gsap.fromTo(picture, { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: picture.closest('li'), start: 'top 98%', end: 'top 68%', scrub: 0.4 } });
         });
       });
     },

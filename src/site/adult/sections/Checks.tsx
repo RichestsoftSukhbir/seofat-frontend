@@ -7,7 +7,7 @@ import { Button } from '@/site/ui/Button';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
 import { Rich } from '@/site/ui/Rich';
 import { useSectionMotion } from '@/site/ui/useSectionMotion';
-import { Point } from '../parts/Point';
+import { Point } from '@/site/ui/Point';
 import type { Of } from '../types';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -35,7 +35,7 @@ export function Checks({ title, texts, label, points, end, action }: Of<'checks'
   );
 
   return (
-    <section ref={root} className="overflow-clip bg-[linear-gradient(#0e0711,#1a0b33_30%,#1a0b33_75%,#0e0711)] px-5 py-16 text-white md:px-12 lg:py-24">
+    <section ref={root} className="overflow-clip bg-[linear-gradient(#151923,#1a0b33_30%,#1a0b33_75%,#151923)] px-5 py-16 text-white md:px-12 lg:py-24">
       <RevealHeadline size="title" accent="text-rose" lines={[title]} className="text-balance max-md:text-[clamp(2.5rem,11.6vw,4rem)] lg:text-[clamp(3rem,5.4vw,6.5rem)]" />
       {texts?.map((text) => (
         <p key={text} className="mt-5 max-w-[84ch] text-lead text-white/85">

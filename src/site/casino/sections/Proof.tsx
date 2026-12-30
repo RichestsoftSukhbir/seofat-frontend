@@ -39,7 +39,7 @@ export function Proof({ title, name, text, note, numbers, action, image }: Of<'p
   );
 
   return (
-    <section ref={root} className="overflow-x-clip bg-[#06070b] px-3 py-20 text-white md:px-12 lg:pt-24 lg:pb-20 short:pt-19 short:pb-10">
+    <section ref={root} className="overflow-x-clip bg-[#151923] px-3 py-20 text-white md:px-12 lg:pt-24 lg:pb-20 short:pt-19 short:pb-10">
       <RevealHeadline size="title" lines={[title]} className="mx-auto px-2 text-center text-balance max-md:text-[clamp(2.4rem,11vw,4rem)] lg:max-w-[88vw] lg:px-0 lg:text-[min(6vw,12svh)] short:text-[min(5vw,9.6svh)]" />
       <div className="mt-8 grid gap-8 lg:mt-10 short:mt-6 lg:grid-cols-[1fr_1.15fr] lg:items-stretch lg:gap-[4vw]">
         <div data-photo className="relative grid place-items-center overflow-hidden rounded-3xl bg-[radial-gradient(90%_90%_at_30%_10%,#e3203c,#8f0e24_55%,#3d0610)] px-5 py-9 will-change-[clip-path] [perspective:70rem] md:px-10 lg:min-h-[20rem] lg:px-[2.2vw] lg:py-6">

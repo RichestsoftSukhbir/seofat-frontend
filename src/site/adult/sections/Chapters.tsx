@@ -27,7 +27,7 @@ export function Chapters({ title, texts, items, end }: Of<'chapters'>) {
   );
 
   return (
-    <section ref={root} className="bg-blush px-5 pt-16 pb-16 text-ink md:px-12 lg:pt-24 lg:pb-24">
+    <section ref={root} className="bg-[#f8f4f1] px-5 pt-16 pb-16 text-ink md:px-12 lg:pt-24 lg:pb-24">
       <RevealHeadline size="title" accent="text-[#d81b60]" lines={[title]} className="text-balance max-md:text-[clamp(2.5rem,11.6vw,4rem)] lg:text-[clamp(3rem,5.6vw,7rem)]" />
       {texts?.map((text) => (
         <p key={text} className="mt-5 max-w-[84ch] text-lead">

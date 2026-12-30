@@ -6,7 +6,7 @@ import { Rich } from '@/site/ui/Rich';
 import { stateOf } from '@/site/ui/StepText';
 import { SwapText, useSwap } from '@/site/ui/SwapText';
 import { useSteps } from '@/site/ui/useSteps';
-import { Point } from '../parts/Point';
+import { Point } from '@/site/ui/Point';
 import { useWide } from '../parts/useWide';
 import type { Of } from '../types';
 
@@ -79,7 +79,7 @@ export function Rooms({ look, title, text, items }: Of<'rooms'>) {
   const framed = look === 'browser';
 
   return (
-    <section className="bg-[#0e0711] text-white">
+    <section className="bg-[#151923] text-white">
       <div className="px-5 pt-16 pb-9 md:px-12 lg:pt-24 lg:pb-12">
         <RevealHeadline size="title" accent="text-rose" lines={[title]} className="text-balance max-md:text-[clamp(2.5rem,11.6vw,4rem)] lg:text-[clamp(3rem,5.6vw,7rem)]" />
         {text && <p className="mt-4 max-w-[80ch] text-lead text-white/80">{text}</p>}
@@ -96,7 +96,7 @@ export function Rooms({ look, title, text, items }: Of<'rooms'>) {
                   ))}
                 </span>
                 {items.map(({ title: name }, index) => (
-                  <button key={name} type="button" aria-label={name} aria-current={index === active} onClick={() => go(index)} className={`h-9.5 min-w-0 flex-1 cursor-pointer truncate rounded-t-xl px-3 text-left text-[0.8125rem] font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-lime ${index === active ? 'bg-[#0e0711] text-white' : 'text-white/75 hover:bg-white/10'}`}>
+                  <button key={name} type="button" aria-label={name} aria-current={index === active} onClick={() => go(index)} className={`h-9.5 min-w-0 flex-1 cursor-pointer truncate rounded-t-xl px-3 text-left text-[0.8125rem] font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-lime ${index === active ? 'bg-[#151923] text-white' : 'text-white/75 hover:bg-white/10'}`}>
                     {name}
                   </button>
                 ))}

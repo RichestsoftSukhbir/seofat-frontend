@@ -7,7 +7,7 @@ import { Button } from '@/site/ui/Button';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
 import { LitText, lightUp } from '@/site/ui/LitText';
 import { useSectionMotion } from '@/site/ui/useSectionMotion';
-import { Point } from '../parts/Point';
+import { Point } from '@/site/ui/Point';
 import type { Of } from '../types';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -32,10 +32,10 @@ export function Story({ title, texts, image, points, end, action }: Of<'story'>)
 
   const read = 'text-[1.2rem] leading-[1.5] font-medium lg:text-[clamp(1.375rem,1.85vw,2.5rem)] lg:leading-[1.45]';
   return (
-    <section ref={root} className="overflow-clip bg-[#0e0711] pb-16 text-white lg:pb-24">
+    <section ref={root} className="overflow-clip bg-[#151923] pb-16 text-white lg:pb-24">
       <div data-photo className="relative h-[52svh] overflow-hidden md:h-[62svh] lg:h-[74svh]">
         <img src={image} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
-        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(transparent_30%,#0e0711_98%)]" />
+        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(transparent_30%,#151923_98%)]" />
       </div>
       <div className="relative -mt-[13svh] px-5 md:px-12 lg:-mt-[24svh]">
         <RevealHeadline size="title" accent="text-rose" lines={[title]} className="text-balance max-md:text-[clamp(2.5rem,11.6vw,4rem)] lg:text-[clamp(3rem,5.4vw,6.5rem)]" />

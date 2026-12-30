@@ -29,7 +29,10 @@ src/
     contact/           The contact form, its pop-up (every link to /contact-us/ opens it) and send-request.ts, which passes messages on to CONTACT_FORM_URL
     sections/          One folder per page section. hero/ is the homepage opening (scene/man.ts: the living photo and the eye, scene/storm.ts: the paper notes, cut out of the original picture into hero-notes.avif, ServiceCard.tsx: the cards you can throw), services/ is the sideways row of photo cards (photos open while scrolling), look-closer/ the banner after it, stats/ the numbers that float up at different speeds, cases/ projects by industry in a ring of bent cards around a 3D figure (useRing.ts turns the ring; scene/ draws it: cards.ts, figures.ts with the chips, heart and magnet, dust.ts for the change between them; CaseDetails.tsx has the texts and rolling numbers; names, texts, results and own pictures in content/cases.ts), studio/ the look into our room, journey/ the four steps from search to sale as stepped bars, where the open one grows and fills with a photo (StepBar.tsx), industries/ the photo cube that stays in place and can be spun by hand (Cube.tsx; sides.ts: which photo is on which side; roll.ts: the short version for phones) while glass cards and typed search bars scroll past it (IndustryCard.tsx), why/ the giant "Why choose SEOFAT?" with the office photo, page-one/ the blue banner where the first search result is printed out of a laptop, rules/ three cards that grow from thin to fat, team/ the team as ID badges on lanyards that swing, can be thrown and turned around (swing.ts has the physics), reviews/ pile of review cards that opens into a slider, faq/ questions beside a neon question mark, contact/ the form
     adult/             The adult pages, built like the casino pages. parts/Silk.tsx is the moving silk: one small shader, no 3D library
-    casino/            The casino pages. types.ts lists every section with what it is good for, sections/ has one file per section (ten-seats/ is the 3D opening; start/ has the ten other openings, one scene per file, picked with `scene`), parts/ the chips, cards, suits and the wheel, content/ one file per page, CasinoPage.tsx puts them together. FAQ and form come from the homepage
+    leads/             The lead generation pages, built the same way
+    clean/             The clean sections every category can use: hero with things that fly while scrolling, picture calls to action, case studies, industries. types.ts lists them
+    ui/cta/            The older call to action, only used by the casino blog and listing pages. objects.ts holds its 3D objects, solid-shader.ts draws them without a 3D library
+    casino/            The casino pages. types.ts lists every section with what it is good for, sections/ has one file per section (start/ has the openings of the blog and listing pages), parts/ the chips, cards, suits and the wheel, content/ one file per page, CasinoPage.tsx puts them together. FAQ and form come from the homepage
     content/           Text and links, kept apart from design. navigation.ts is the menu, home.ts the homepage
   templates/index.ts   Designs WordPress can pick
   lib/                 WordPress and SEO connection
@@ -40,6 +43,8 @@ scripts/casino-red.mjs Gives photos the red light of the casino pages
 scripts/adult-shadow.mjs  Cuts out the silhouette of the adult pages
 scripts/adult-thing.mjs   Gives a photo of an object a white background, for the banner `thing`
 scripts/made-photo.mjs    Turns generated pictures into AVIF for the adult and casino pages
+scripts/night-cta.mjs  Turns a photo into a dark one-color picture for a call to action
+scripts/cut-out.mjs    Cuts a figure out of a black background
 scripts/made-photos.txt   Name, shape and prompt of every generated picture
 scripts/adult-photos.md   Where the other photos of the adult pages come from
 scripts/icons.mjs      Downloads the icons listed in icon-names.ts (run it after adding one)
@@ -55,7 +60,7 @@ Rules: styling is Tailwind only. Scroll animation uses GSAP; hover, menus and ot
 4. Check it at `/preview/<key>/`.
 5. In WordPress, create the page, choose "Next.js: …" under Template, and fill in Yoast.
 
-Adult pages work the same way in `src/site/adult/`: `types.ts` lists the sections, `content/` has one file per page, keys start with `adult/`. Every page starts with its own `opening` scene, so no two feel the same. `Show.tsx` loads only the code of the sections a page has. Nothing explicit, and nobody who can be recognized. Only landing pages get a design here, not the blog and listing pages of the site. Every further category gets its own folder beside these two, with its own sections.
+Adult pages work the same way in `src/site/adult/`: `types.ts` lists the sections, `content/` has one file per page, keys start with `adult/`. Every page starts with the clean `hero` with its own photo, color and flying thing, so no two feel the same. `Show.tsx` loads only the code of the sections a page has. Nothing explicit, and nobody who can be recognized. Only landing pages get a design here, not the blog and listing pages of the site. Every further category gets its own folder beside these two, with its own sections.
 
 WordPress side: `wp-content/mu-plugins/seofat-headless.php` and the constants listed at its top, in `wp-config.php`.
 

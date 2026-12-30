@@ -1,26 +1,32 @@
 import type { AdultContent } from '../types';
 
-const image = (name: string) => `/assets/images/adult/${name}.avif`;
-
 /** seofat.com/escort-seo-agency-in-dubai/. A night in the desert city. The words come from the content sheet and must stay as they are. */
 export default {
   sections: [
     {
-      type: 'opening',
-      scene: 'sand',
-      image: image('dubai-terrace'),
-      middle: [0.88, 0.5],
-      title: ['Escort *SEO Agency*', 'in Dubai'],
+      type: 'hero',
+      title: ['Escort', 'SEO Agency'],
+      more: ['in Dubai'],
+      image: '/assets/images/scenes/desert-lady.avif',
+      color: '#51200a',
+      fly: '/assets/images/fly/gold-silk.avif',
+      action: { label: 'Book Consultation', href: '/contact-us/' },
+    },
+    {
+      type: 'statement',
+      title: '',
+      color: '#51200a',
       texts: [
         'Standing out in a competitive digital market like Dubai requires more than standard marketing - it demands precision, discretion, and industry expertise. Because the adult and escort industry faces strict advertising restrictions across major platforms, organic search remains one of the most reliable channels for sustainable growth.',
         'As a specialized escort SEO agency in Dubai, SEOFAT delivers tailored, confidential SEO strategies designed to increase your search visibility, attract high-intent visitors, and protect your brand reputation. This SEOFAT guide will help you understand all you need to know about Adult SEO in Dubai.',
       ],
-      action: { label: 'Book Consultation', href: '/contact-us/' },
     },
     {
-      type: 'lipsticks',
+      type: 'split',
+      image: '/assets/images/scenes/falcon-host.avif',
+      color: '#1d0801',
       title: 'Why Is SEO *Important* for Businesses in Dubai?',
-      texts: ['Search Engine Optimization (SEO) strengthens your organic presence on search engine results pages (SERPs) when potential clients actively look for services like yours. A few reasons why Escort services should partner with SEO agencies are:'],
+      text: 'Search Engine Optimization (SEO) strengthens your organic presence on search engine results pages (SERPs) when potential clients actively look for services like yours. A few reasons why Escort services should partner with SEO agencies are:',
       items: [
         { title: 'Better Online Visibility', text: 'Improve the chances of your website appearing for relevant searches.' },
         { title: 'Relevant Website Traffic', text: 'Reach people searching for products, services, and information related to your business.' },
@@ -29,25 +35,34 @@ export default {
         { title: 'Improved User Experience', text: 'Make your website easier to navigate, understand, and use across devices.' },
       ],
     },
-    { type: 'banner', look: 'silk', title: 'Grow Your Escort Business with Expert SEO Agency in Dubai- SEOFAT', texts: [], action: { label: 'Book Consultation', href: '/contact-us/' } },
+    {
+      type: 'scene',
+      image: '/assets/images/scenes/camel-ride.avif',
+      color: '#cf8c4b',
+      title: 'Grow Your Escort Business with Expert SEO Agency in Dubai- SEOFAT',
+      texts: [],
+      action: { label: 'Book Consultation', href: '/contact-us/' },
+    },
     {
       type: 'wall',
       title: 'Our *Escort SEO Services* & Core Strategies',
       text: 'At SEOFAT, we go beyond generic checklists. Our team builds custom campaigns suited to the unique challenges of a Dubai escort agency:',
       items: [
-        { title: 'Keyword Research & Mapping', text: 'We conduct in-depth research to identify high-converting, commercially relevant terms - such as "escort SEO agency in Dubai," "Dubai escort agency," and service-specific long-tail queries. These keywords are mapped naturally across page titles, headings, body copy, meta tags, and URLs to avoid cannibalization and maximize rankings.', image: image('crystal-skyline') },
-        { title: 'High-Quality, Value-Driven Content', text: 'Content remains a core ranking pillar. Our team produces engaging, well-structured service pages, guides, and blog content tailored to your audience - written clearly to build topical authority, satisfy search intent, and convert visitors into inquiries.', image: image('gold-pen') },
-        { title: 'On-Page & Technical SEO', text: 'We run comprehensive site audits to fix crawlability issues, optimize heading hierarchies, strengthen internal linking, refine meta tags, and improve schema markup so search engines can efficiently index and rank your pages.', image: image('gold-atrium') },
-        { title: 'Local SEO for Dubai Markets', text: 'To capture location-based searches, we optimize your local search signals - including Google Business Profile guidance (where eligible), niche/local directory citations, consistent NAP data, and localized landing page copy targeting Dubai audiences.', image: image('marina-arrival') },
-        { title: 'Ethical Authority Link Building', text: 'Quality backlinks remain essential for competitive adult SERPs. We use vetted, result-oriented link-building strategies to earn relevant mentions from reputable sites, strengthening domain authority without putting your site at penalty risk.', image: image('gold-souk') },
-        { title: 'Mobile & Speed Optimization', text: 'Because most searches happen on smartphones, we optimize Core Web Vitals, page load speed, mobile navigation, and responsive layouts to keep visitors engaged and reduce drop-offs.', image: image('phone-dusk') },
-        { title: 'Privacy, Security & Discretion', text: 'Discretion is non-negotiable in this sector. From HTTPS security protocols and strict confidentiality agreements to discreet campaign execution within legal and ethical boundaries, we prioritize your brand and client privacy at every step.', image: image('lattice-light') },
+        { title: 'Keyword Research & Mapping', text: 'We conduct in-depth research to identify high-converting, commercially relevant terms - such as "escort SEO agency in Dubai," "Dubai escort agency," and service-specific long-tail queries. These keywords are mapped naturally across page titles, headings, body copy, meta tags, and URLs to avoid cannibalization and maximize rankings.', image: '/assets/images/adult/crystal-skyline.avif' },
+        { title: 'High-Quality, Value-Driven Content', text: 'Content remains a core ranking pillar. Our team produces engaging, well-structured service pages, guides, and blog content tailored to your audience - written clearly to build topical authority, satisfy search intent, and convert visitors into inquiries.', image: '/assets/images/adult/gold-pen.avif' },
+        { title: 'On-Page & Technical SEO', text: 'We run comprehensive site audits to fix crawlability issues, optimize heading hierarchies, strengthen internal linking, refine meta tags, and improve schema markup so search engines can efficiently index and rank your pages.', image: '/assets/images/adult/gold-atrium.avif' },
+        { title: 'Local SEO for Dubai Markets', text: 'To capture location-based searches, we optimize your local search signals - including Google Business Profile guidance (where eligible), niche/local directory citations, consistent NAP data, and localized landing page copy targeting Dubai audiences.', image: '/assets/images/adult/marina-arrival.avif' },
+        { title: 'Ethical Authority Link Building', text: 'Quality backlinks remain essential for competitive adult SERPs. We use vetted, result-oriented link-building strategies to earn relevant mentions from reputable sites, strengthening domain authority without putting your site at penalty risk.', image: '/assets/images/adult/gold-souk.avif' },
+        { title: 'Mobile & Speed Optimization', text: 'Because most searches happen on smartphones, we optimize Core Web Vitals, page load speed, mobile navigation, and responsive layouts to keep visitors engaged and reduce drop-offs.', image: '/assets/images/adult/phone-dusk.avif' },
+        { title: 'Privacy, Security & Discretion', text: 'Discretion is non-negotiable in this sector. From HTTPS security protocols and strict confidentiality agreements to discreet campaign execution within legal and ethical boundaries, we prioritize your brand and client privacy at every step.', image: '/assets/images/adult/lattice-light.avif' },
       ],
     },
     {
       type: 'checks',
       title: 'SEO Performance *Metrics and Reporting*',
-      texts: ['SEO performance should be measured using relevant data rather than ranking positions alone. SEOFAT can track key metrics such as:'],
+      texts: [
+        'SEO performance should be measured using relevant data rather than ranking positions alone. SEOFAT can track key metrics such as:',
+      ],
       points: [
         'Organic Clicks: How many users visit your website from organic search results.',
         'Organic Impressions: How often your website appears in search results.',
@@ -59,8 +74,8 @@ export default {
       end: 'Google Search Console and analytics tools can help evaluate progress and identify areas that need further optimization.',
     },
     {
-      type: 'pearls',
-      satin: true,
+      type: 'around',
+      image: '/assets/images/scenes/lime-lamp.avif',
       title: 'How to Choose the Right *Escort SEO Agency* in Dubai',
       text: 'Choosing an SEO agency requires more than comparing prices. Consider these factors before making a decision:',
       items: [
@@ -74,7 +89,7 @@ export default {
     {
       type: 'story',
       title: 'The *Future* of Escort SEO in Dubai',
-      image: image('dubai-highway'),
+      image: '/assets/images/adult/dubai-highway.avif',
       texts: [
         'Search behavior and search engine systems continue to evolve. Businesses should focus on building useful, accessible, and trustworthy websites rather than relying on short-term ranking tactics.',
         "Important areas to consider include AI-driven search experiences, helpful and original content, mobile usability, technical website health, and clear answers to users' questions. Businesses that regularly review their SEO performance can adapt their strategies as search behavior changes.",
@@ -100,6 +115,11 @@ export default {
         { question: 'Can you guarantee #1 rankings for escort keywords in Dubai?', answer: 'No ethical SEO agency can guarantee specific rankings due to constantly evolving search algorithms and high SERP competition. Instead, SEOFAT focuses on sustainable, white-hat practices, transparent reporting, and steady growth in qualified organic visibility.' },
       ],
     },
-    { type: 'contact', title: 'Get In Touch', texts: ['Fill your requirements to get started!'], button: 'Get In Touch' },
+    {
+      type: 'contact',
+      title: 'Get In Touch',
+      texts: ['Fill your requirements to get started!'],
+      button: 'Get In Touch',
+    },
   ],
 } satisfies AdultContent;

@@ -139,7 +139,7 @@ export default {
         },
       ],
     },
-    { type: 'banner', look: 'cards', title: 'Trusted Casino SEO agency in Ukraine - SEOFAT', action: { label: 'Book Consultation', href: '/contact-us/' } },
+    { type: 'banner', object: 'dice', title: 'Trusted Casino SEO agency in Ukraine - SEOFAT', action: { label: 'Book Consultation', href: '/contact-us/' } },
     {
       type: 'faq',
       title: 'Frequently Asked Questions About *Casino SEO Agencies in Ukraine*',

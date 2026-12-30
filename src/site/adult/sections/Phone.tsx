@@ -39,14 +39,14 @@ export function Phone({ title, text, items }: Of<'phone'>) {
               className="relative mx-auto h-full rounded-[3.2rem] bg-[linear-gradient(120deg,#5b4a5e,#17101a_30%,#0a060c_70%,#6b5a6e)] p-2.5 shadow-[0_3rem_6rem_rgb(0_0_0/0.6)] transition-transform duration-900 ease-out motion-safe:w-[min(100%,25rem)] lg:motion-safe:w-[min(30vw,46svh)] lg:motion-safe:min-w-[21.5rem] motion-reduce:transform-none! motion-reduce:rounded-3xl"
               style={{ transform: `rotateY(${active % 2 ? -9 : 9}deg) rotateX(${active % 2 ? 3 : -2}deg)` }}
             >
-              <div className="relative h-full overflow-hidden rounded-[2.65rem] bg-[#0e0711] motion-reduce:rounded-2xl">
+              <div className="relative h-full overflow-hidden rounded-[2.65rem] bg-[#151923] motion-reduce:rounded-2xl">
                 <span aria-hidden className="absolute top-3 left-1/2 z-10 h-6 w-24 -translate-x-1/2 rounded-full bg-black motion-reduce:hidden" />
                 <div className="h-full transition-transform duration-900 ease-[cubic-bezier(0.65,0,0.2,1)] motion-safe:flex motion-reduce:transform-none!" style={{ transform: `translateX(${-active * 100}%)` }}>
                   {items.map((item, index) => (
                     <article key={item.title} className="relative flex h-full w-full shrink-0 flex-col overflow-hidden motion-reduce:mb-6 motion-reduce:h-auto">
                       <div className="relative min-h-0 flex-1 motion-reduce:h-48 motion-reduce:flex-none">
                         <img src={item.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
-                        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(transparent_45%,#0e0711)]" />
+                        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(transparent_45%,#151923)]" />
                       </div>
                       <div className={`relative px-6 pb-9 transition-[translate] delay-200 duration-900 ease-out ${index === active ? '' : 'motion-safe:translate-y-16'}`}>
                         <h3 className="font-display text-[1.75rem] leading-[1.08] text-balance uppercase">{item.title}</h3>

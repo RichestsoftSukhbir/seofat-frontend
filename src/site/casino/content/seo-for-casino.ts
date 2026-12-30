@@ -4,17 +4,22 @@ import type { CasinoContent } from '../types';
 export default {
   sections: [
     {
-      type: 'ten-seats',
-      title: [
-        'Casino SEO Services',
-        'for Licensed',
-        '*Online Casinos*',
-      ],
+      type: 'hero',
+      title: ['Casino', 'SEO Services'],
+      more: ['for Licensed', 'Online Casinos'],
+      image: '/assets/images/scenes/chip-tower.avif',
+      color: '#56010e',
+      fly: '/assets/images/fly/casino-chip.avif',
+      action: { label: 'Get a Free Custom Casino SEO Strategy', href: '/contact-us/' },
+    },
+    {
+      type: 'statement',
+      title: '',
+      color: '#56010e',
       texts: [
         'Casino SEO helps licensed online casinos, sportsbooks and iGaming websites improve their visibility in organic search results across permitted markets.',
         'As a specialized casino SEO agency, SEOFAT provides casino SEO services covering technical optimization, keyword research, geo-targeted content and compliant link building. Our strategies focus on improving search performance, reaching relevant audiences and building sustainable organic visibility in competitive iGaming markets.',
       ],
-      action: { label: 'Get a Free Custom Casino SEO Strategy', href: '/contact-us/' },
     },
     {
       type: 'lead',
@@ -23,10 +28,7 @@ export default {
         'Casino SEO involves optimizing an online casino website to reach users searching for relevant gaming platforms, games, reviews and offers. It requires industry-specific knowledge of licensing requirements, regional search intent, player expectations and competition. Before registering, players often research casino licences, game selections, payment methods, withdrawal times and bonus terms. A well-planned SEO strategy helps operators provide useful information and build search visibility around these decision-making queries.',
         "Organic search can also reduce an online casino's reliance on paid advertising. Since gambling advertisements are subject to platform restrictions and country-specific regulations, investing in organic visibility gives operators another channel to reach relevant audiences over time.",
       ],
-      photos: [
-        '/assets/images/industries/poker-table.avif',
-        '/assets/images/cases/roulette-wheel.avif',
-      ],
+      photos: ['/assets/images/industries/poker-table.avif', '/assets/images/cases/roulette-wheel.avif'],
     },
     {
       type: 'felt',
@@ -41,27 +43,19 @@ export default {
       ],
     },
     {
-      type: 'dealer',
+      type: 'split',
+      image: '/assets/images/scenes/card-storm.avif',
+      color: '#160004',
+      flip: true,
+      high: 45,
       title: 'Common Casino SEO Challenges',
       text: 'Casino SEO comes with unique challenges due to strict industry regulations, intense competition and changing search engine guidelines. Online casinos need a focused SEO strategy to improve search visibility, attract relevant audiences and build long-term organic growth.',
       items: [
-        {
-          title: 'High Keyword Competition',
-          text: 'Competing for popular casino and iGaming keywords is difficult because established operators and affiliate websites target the same search terms.',
-        },
-        {
-          title: 'Regulatory Restrictions',
-          text: 'Casino websites must follow local gambling laws, licensing requirements and advertising guidelines when targeting different markets.',
-        },
-        {
-          title: 'Building Website Trust',
-          text: 'Clear licensing information, responsible gambling policies and transparent terms help establish credibility with users and search engines.',
-        },
+        { title: 'High Keyword Competition', text: 'Competing for popular casino and iGaming keywords is difficult because established operators and affiliate websites target the same search terms.' },
+        { title: 'Regulatory Restrictions', text: 'Casino websites must follow local gambling laws, licensing requirements and advertising guidelines when targeting different markets.' },
+        { title: 'Building Website Trust', text: 'Clear licensing information, responsible gambling policies and transparent terms help establish credibility with users and search engines.' },
         { title: 'Quality Link Building', text: 'Finding relevant publishers willing to feature casino-related content makes earning authoritative backlinks more challenging.' },
-        {
-          title: 'Ranking Fluctuations',
-          text: 'Search engine algorithm updates and competitive changes can affect rankings, making consistent monitoring and SEO improvements essential.',
-        },
+        { title: 'Ranking Fluctuations', text: 'Search engine algorithm updates and competitive changes can affect rankings, making consistent monitoring and SEO improvements essential.' },
       ],
     },
     {
@@ -69,30 +63,12 @@ export default {
       title: 'Casino SEO Services to Attract *Relevant Players*',
       text: 'Our casino SEO services focus on improving organic visibility, reaching relevant audiences and supporting player acquisition across licensed markets. We use a targeted approach covering six key areas of casino and iGaming SEO.',
       items: [
-        {
-          title: 'Targeted Casino Keyword Research',
-          text: 'We identify and map casino, game, brand, payment and bonus-related keywords to relevant pages based on search intent, competition and business value.',
-        },
-        {
-          title: 'Geo-Targeted SEO Strategies',
-          text: 'We optimize landing pages for licensed markets using relevant local language, currency, payment options and licensing information.',
-        },
-        {
-          title: 'On-Page and Technical SEO',
-          text: 'We improve website speed, mobile usability, navigation, page structure and content to create a smooth experience for visitors and search engines.',
-        },
-        {
-          title: 'Casino Link Building and Off-Page SEO',
-          text: 'We build website authority through relevant editorial outreach and quality backlinks from gaming, sports and industry-related publishers, avoiding manipulative link schemes.',
-        },
-        {
-          title: 'Casino Content Marketing',
-          text: 'We create informative game guides, comparison pages and supporting content for experienced audiences, with transparent terms and responsible-gambling information.',
-        },
-        {
-          title: 'SEO Performance Tracking and Reporting',
-          text: 'We monitor keyword rankings, organic traffic, registrations and first-time deposits to measure campaign performance against agreed business goals.',
-        },
+        { title: 'Targeted Casino Keyword Research', text: 'We identify and map casino, game, brand, payment and bonus-related keywords to relevant pages based on search intent, competition and business value.' },
+        { title: 'Geo-Targeted SEO Strategies', text: 'We optimize landing pages for licensed markets using relevant local language, currency, payment options and licensing information.' },
+        { title: 'On-Page and Technical SEO', text: 'We improve website speed, mobile usability, navigation, page structure and content to create a smooth experience for visitors and search engines.' },
+        { title: 'Casino Link Building and Off-Page SEO', text: 'We build website authority through relevant editorial outreach and quality backlinks from gaming, sports and industry-related publishers, avoiding manipulative link schemes.' },
+        { title: 'Casino Content Marketing', text: 'We create informative game guides, comparison pages and supporting content for experienced audiences, with transparent terms and responsible-gambling information.' },
+        { title: 'SEO Performance Tracking and Reporting', text: 'We monitor keyword rankings, organic traffic, registrations and first-time deposits to measure campaign performance against agreed business goals.' },
       ],
       action: {
         text: 'Get started with our casino SEO services. Request a custom SEO strategy from the SEOFAT team.',
@@ -106,10 +82,7 @@ export default {
       name: 'Vodds – Bitcoin Casino SEO Case Study',
       text: 'SEOFAT helped Vodds, a crypto casino brand, strengthen its organic search presence through white-hat casino SEO strategies. The campaign focused on keyword clustering, topical authority and relevant editorial link acquisition, generating over 300K in reported organic traffic and more than 4,000 quality backlinks within three months.',
       note: 'Campaign results vary depending on the target market, competition, website history and budget. Past performance does not guarantee future results.',
-      numbers: [
-        { value: '300K+', label: 'Organic Traffic' },
-        { value: '4,000+', label: 'Quality Backlinks' },
-      ],
+      numbers: [{ value: '300K+', label: 'Organic Traffic' }, { value: '4,000+', label: 'Quality Backlinks' }],
       action: { label: 'Explore the Vodds Case Study', href: '/vodds/' },
       image: { src: '/assets/images/casino/vodds-site.avif', alt: 'Website of Vodds', width: 1200, height: 788 },
     },
@@ -148,10 +121,14 @@ export default {
       },
     },
     {
-      type: 'banner',
-      look: 'cards',
+      type: 'scene',
+      image: '/assets/images/scenes/chip-builder.avif',
+      color: '#710611',
+      dark: true,
       title: "Let's Build Your Casino SEO Growth Strategy",
-      text: "Ready to improve your casino's search rankings and attract relevant players? Get a tailored SEO proposal based on your target markets and business goals.",
+      texts: [
+        "Ready to improve your casino's search rankings and attract relevant players? Get a tailored SEO proposal based on your target markets and business goals.",
+      ],
       action: { label: 'Get My Casino SEO Strategy', href: '/contact-us/' },
     },
     {
@@ -239,37 +216,23 @@ export default {
       title: 'Our Core Casino SEO *Deliverables*',
       text: 'Every casino SEO campaign includes six essential deliverables designed to improve search visibility, attract relevant visitors and support organic growth.',
       items: [
-        {
-          title: 'Full Casino SEO Audit',
-          text: 'We review crawlability, indexation, Core Web Vitals, on-page elements, competitors and backlinks to identify barriers to organic growth.',
-        },
-        {
-          title: 'Tailored Keyword Strategy',
-          text: 'We research and group casino, game, brand and payment keywords by search intent, competition and licensed-market opportunities.',
-        },
-        {
-          title: 'On-Page Optimization',
-          text: 'We optimize titles, meta descriptions, headings, internal links and structured data while improving page speed and mobile usability.',
-        },
-        {
-          title: 'Content Planning & Creation',
-          text: 'We create game guides, payment explainers, bonus information and FAQs that answer player questions and strengthen topical relevance.',
-        },
-        {
-          title: 'Authority Link Building',
-          text: 'We pursue editorial links through transparent outreach to trusted casino, iGaming and sports publishers to strengthen website authority.',
-        },
-        {
-          title: 'Performance Reporting & Insights',
-          text: 'We monitor keyword visibility, organic traffic, engagement, registrations and agreed conversions, then share clear insights and next-step recommendations.',
-        },
+        { title: 'Full Casino SEO Audit', text: 'We review crawlability, indexation, Core Web Vitals, on-page elements, competitors and backlinks to identify barriers to organic growth.' },
+        { title: 'Tailored Keyword Strategy', text: 'We research and group casino, game, brand and payment keywords by search intent, competition and licensed-market opportunities.' },
+        { title: 'On-Page Optimization', text: 'We optimize titles, meta descriptions, headings, internal links and structured data while improving page speed and mobile usability.' },
+        { title: 'Content Planning & Creation', text: 'We create game guides, payment explainers, bonus information and FAQs that answer player questions and strengthen topical relevance.' },
+        { title: 'Authority Link Building', text: 'We pursue editorial links through transparent outreach to trusted casino, iGaming and sports publishers to strengthen website authority.' },
+        { title: 'Performance Reporting & Insights', text: 'We monitor keyword visibility, organic traffic, engagement, registrations and agreed conversions, then share clear insights and next-step recommendations.' },
       ],
     },
     {
-      type: 'banner',
-      look: 'chip',
+      type: 'scene',
+      image: '/assets/images/scenes/chip-night.avif',
+      color: '#290508',
+      dark: true,
       title: "Let's Grow Your Casino with SEO",
-      text: 'Ready to improve your search rankings and attract qualified organic traffic? Get a custom casino SEO strategy built around your business goals.',
+      texts: [
+        'Ready to improve your search rankings and attract qualified organic traffic? Get a custom casino SEO strategy built around your business goals.',
+      ],
       action: { label: 'Get My Free SEO Proposal', href: '/contact-us/' },
     },
     {
@@ -342,7 +305,8 @@ export default {
       ],
     },
     {
-      type: 'die',
+      type: 'around',
+      image: '/assets/images/scenes/magic-chip.avif',
       title: 'Why Choose *SEOFAT* for SEO Casino Services?',
       text: 'Choose SEOFAT for tailored casino SEO strategies that improve organic visibility, attract qualified traffic and support sustainable growth in licensed markets. Our approach combines industry-focused expertise, white-hat SEO practices and transparent reporting to keep your campaign aligned with business goals.',
       items: [
@@ -357,38 +321,14 @@ export default {
       type: 'faq',
       title: 'Casino SEO *FAQs*',
       questions: [
-        {
-          question: 'What Is Casino SEO and How Does It Work?',
-          answer: 'Casino SEO is the process of optimizing online casino websites to improve their visibility in organic search results. It includes keyword research, technical SEO, content optimization and link building to attract relevant visitors and support player acquisition.',
-        },
-        {
-          question: 'Why Is SEO Important for Online Casinos?',
-          answer: 'SEO helps online casinos attract organic traffic from people searching for casino games, brands and related services. A targeted strategy can improve search visibility, build brand trust and generate relevant player registrations over time.',
-        },
-        {
-          question: 'How Long Does Casino SEO Take to Show Results?',
-          answer: 'Casino SEO typically takes several months to deliver measurable improvements. Long-tail keywords may gain visibility sooner, while competitive casino terms take longer depending on website history, market competition, technical health and ongoing SEO efforts.',
-        },
-        {
-          question: 'Which Keywords Should an Online Casino Target?',
-          answer: 'Online casinos should target keywords related to their games, brand, payment methods, bonuses and licensed markets. Keyword selection should consider search intent, competition and business value to attract relevant organic traffic.',
-        },
-        {
-          question: 'How Does Geo-Targeted SEO Help Licensed Casino Operators?',
-          answer: 'Geo-targeted SEO helps casino operators reach audiences in specific countries or regions where they are licensed to operate. It involves localized content, relevant keywords, currency, payment information and market-specific landing pages.',
-        },
-        {
-          question: 'How Much Do Casino SEO Services Cost?',
-          answer: 'Casino SEO costs depend on website size, target markets, competition and campaign requirements. Content production, technical improvements and link-building needs also affect the budget. SEOFAT provides tailored proposals based on your website and business goals.',
-        },
-        {
-          question: 'Is Link Building Safe for Casino Websites?',
-          answer: 'Yes, when it focuses on relevant, editorially earned backlinks from genuine websites. Casino brands should avoid link farms, private blog networks and manipulative link schemes that can put organic search visibility at risk.',
-        },
-        {
-          question: 'How Do You Keep Casino SEO Compliant with Local Regulations?',
-          answer: 'Casino SEO compliance starts with targeting only permitted markets and accurately presenting licensing information. Content should follow local gambling advertising rules, include responsible-gambling information and receive appropriate compliance review before publication.',
-        },
+        { question: 'What Is Casino SEO and How Does It Work?', answer: 'Casino SEO is the process of optimizing online casino websites to improve their visibility in organic search results. It includes keyword research, technical SEO, content optimization and link building to attract relevant visitors and support player acquisition.' },
+        { question: 'Why Is SEO Important for Online Casinos?', answer: 'SEO helps online casinos attract organic traffic from people searching for casino games, brands and related services. A targeted strategy can improve search visibility, build brand trust and generate relevant player registrations over time.' },
+        { question: 'How Long Does Casino SEO Take to Show Results?', answer: 'Casino SEO typically takes several months to deliver measurable improvements. Long-tail keywords may gain visibility sooner, while competitive casino terms take longer depending on website history, market competition, technical health and ongoing SEO efforts.' },
+        { question: 'Which Keywords Should an Online Casino Target?', answer: 'Online casinos should target keywords related to their games, brand, payment methods, bonuses and licensed markets. Keyword selection should consider search intent, competition and business value to attract relevant organic traffic.' },
+        { question: 'How Does Geo-Targeted SEO Help Licensed Casino Operators?', answer: 'Geo-targeted SEO helps casino operators reach audiences in specific countries or regions where they are licensed to operate. It involves localized content, relevant keywords, currency, payment information and market-specific landing pages.' },
+        { question: 'How Much Do Casino SEO Services Cost?', answer: 'Casino SEO costs depend on website size, target markets, competition and campaign requirements. Content production, technical improvements and link-building needs also affect the budget. SEOFAT provides tailored proposals based on your website and business goals.' },
+        { question: 'Is Link Building Safe for Casino Websites?', answer: 'Yes, when it focuses on relevant, editorially earned backlinks from genuine websites. Casino brands should avoid link farms, private blog networks and manipulative link schemes that can put organic search visibility at risk.' },
+        { question: 'How Do You Keep Casino SEO Compliant with Local Regulations?', answer: 'Casino SEO compliance starts with targeting only permitted markets and accurately presenting licensing information. Content should follow local gambling advertising rules, include responsible-gambling information and receive appropriate compliance review before publication.' },
       ],
     },
     {
@@ -402,4 +342,4 @@ export default {
       button: 'Get My Casino SEO Proposal',
     },
   ],
-} satisfies CasinoContent as CasinoContent;
+} satisfies CasinoContent;

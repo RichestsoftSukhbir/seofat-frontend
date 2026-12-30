@@ -225,7 +225,7 @@ export default {
     },
     {
       type: 'banner',
-      look: 'cards',
+      object: 'dice',
       title: 'Ready to discuss your casino backlink requirements?',
       text: "Share your website URL, target market and SEO objectives with our team. We'll help you explore the next steps for building a relevant backlink strategy.",
       action: { label: 'Get Your Casino SEO Proposal', href: '/contact-us/' },
