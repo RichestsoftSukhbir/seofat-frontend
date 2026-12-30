@@ -9,7 +9,7 @@ export default {
       more: ['in Australia'],
       image: '/assets/images/scenes/sail-lady.avif',
       color: '#032e31',
-      fly: '/assets/images/fly/white-bird.avif',
+      motion: 'sea',
       action: { label: 'Book Consultation', href: '/contact-us/' },
     },
     {

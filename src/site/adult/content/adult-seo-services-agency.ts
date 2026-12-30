@@ -10,7 +10,7 @@ export default {
       more: ['for Dating, Creator', '& eCommerce Brands'],
       image: '/assets/images/scenes/secret-desk.avif',
       color: '#78021f',
-      fly: '/assets/images/fly/wax-letter.avif',
+      motion: 'secret',
       action: { label: 'Request a 30-Minute Free Adult SEO Consultation', href: '/contact-us/' },
     },
     {

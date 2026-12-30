@@ -9,7 +9,7 @@ export default {
       more: ['for Casinos, Sportsbooks', 'and Affiliates'],
       image: '/assets/images/scenes/card-lady.avif',
       color: '#012415',
-      fly: '/assets/images/fly/red-card.avif',
+      motion: 'flip',
       action: { label: 'Get Proposal', href: '/contact-us/' },
     },
     {

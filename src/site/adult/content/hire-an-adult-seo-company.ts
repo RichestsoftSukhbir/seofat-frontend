@@ -10,7 +10,7 @@ export default {
       more: ['in 2027'],
       image: '/assets/images/scenes/hire-lady.avif',
       color: '#a63311',
-      fly: '/assets/images/fly/white-sheet.avif',
+      motion: 'pick',
       action: { label: 'Get Proposal', href: '/contact-us/' },
     },
     {

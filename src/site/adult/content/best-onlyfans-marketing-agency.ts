@@ -9,7 +9,7 @@ export default {
       more: ['Marketing Agency'],
       image: '/assets/images/scenes/polaroid-lady.avif',
       color: '#092a67',
-      fly: '/assets/images/fly/instant-photo.avif',
+      motion: 'shutter',
       action: { label: 'Book Consultation', href: '/contact-us/' },
     },
     {

@@ -9,7 +9,7 @@ export default {
       more: ['Services for Law Firms'],
       image: '/assets/images/scenes/law-lady.avif',
       color: '#411110',
-      fly: '/assets/images/fly/white-sheet.avif',
+      motion: 'noir',
       action: { label: 'Buy Exclusive Leads For Law Firm Now', href: '/contact-us/' },
     },
     {

@@ -9,7 +9,7 @@ export default {
       more: ['in the USA for Lawful', 'Companionship Businesses'],
       image: '/assets/images/scenes/taxi-lady.avif',
       color: '#0b1a29',
-      fly: '/assets/images/fly/news-page.avif',
+      motion: 'traffic',
       action: { label: 'Book Consultation', href: '/contact-us/' },
     },
     {

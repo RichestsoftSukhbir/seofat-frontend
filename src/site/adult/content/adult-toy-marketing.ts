@@ -9,7 +9,7 @@ export default {
       more: ['Services for Sexual', 'Wellness Brands'],
       image: '/assets/images/scenes/gift-lady.avif',
       color: '#960e3c',
-      fly: '/assets/images/fly/gift-box.avif',
+      motion: 'ribbon',
       action: { label: 'Get Your Free Adult Toy Marketing Audit', href: '/contact-us/' },
     },
     {

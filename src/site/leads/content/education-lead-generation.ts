@@ -9,7 +9,7 @@ export default {
       more: ['for Colleges, Schools', 'and EdTech'],
       image: '/assets/images/scenes/cap-lady.avif',
       color: '#2b3017',
-      fly: '/assets/images/fly/grad-cap.avif',
+      motion: 'chalk',
       action: { label: 'Get Trusted Leads Today!', href: '/contact-us/' },
     },
     {

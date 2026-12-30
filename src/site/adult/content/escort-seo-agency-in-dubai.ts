@@ -9,7 +9,7 @@ export default {
       more: ['in Dubai'],
       image: '/assets/images/scenes/desert-lady.avif',
       color: '#51200a',
-      fly: '/assets/images/fly/gold-silk.avif',
+      motion: 'sand',
       action: { label: 'Book Consultation', href: '/contact-us/' },
     },
     {

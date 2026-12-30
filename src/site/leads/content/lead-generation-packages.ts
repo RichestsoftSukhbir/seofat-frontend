@@ -9,7 +9,7 @@ export default {
       more: ['for B2B and B2C', 'Businesses'],
       image: '/assets/images/scenes/box-man.avif',
       color: '#333236',
-      fly: '/assets/images/fly/lime-box.avif',
+      motion: 'boxes',
       action: { label: 'Talk To Our Experts', href: '/contact-us/' },
     },
     {

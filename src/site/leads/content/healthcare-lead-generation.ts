@@ -9,7 +9,7 @@ export default {
       more: ['Services for Clinics,', 'Hospitals and Health Brands'],
       image: '/assets/images/scenes/card-doctor.avif',
       color: '#013c4a',
-      fly: '/assets/images/fly/blank-card.avif',
+      motion: 'calendar',
       action: { label: 'Buy Qualified Medical Leads Now', href: '/contact-us/' },
     },
     {

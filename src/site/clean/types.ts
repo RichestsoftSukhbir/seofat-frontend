@@ -1,14 +1,16 @@
 export type Action = { label: string; href: string };
 type Item = { title: string; text: string };
 
+export type HeroMotionName = 'secret' | 'flip' | 'calendar' | 'traffic' | 'sea' | 'sand' | 'resize' | 'ribbon' | 'shutter' | 'censor' | 'install' | 'beams' | 'posters' | 'pick' | 'chalk' | 'noir' | 'dusk' | 'boxes';
+
 /**
  * The clean sections. Every category can use them. The rule: one clever picture per section that tells the message without words, on one color, and calm text beside it.
  * Pictures: "Scenes" in scripts/made-photos.txt. `color`: the color at the edge of the picture, so that both flow into each other.
  * Words between *stars* in a title are lime. Texts can hold links: [words](/address/).
  */
 export type Clean =
-  /** First screen: a big headline (`title`, lime), the words before and after it (`before`, `more`, white) and one photo over the whole screen. `fly`: a cut-out thing (images/fly) that rises in front of the photo while scrolling. */
-  | { type: 'hero'; before?: string[]; title: string[]; more: string[]; image: string; color: string; fly?: string; action: Action; middle?: number }
+  /** First screen: a big headline (`title`, lime), the words before and after it (`before`, `more`, white) and one photo over the whole screen. `motion`: what happens while scrolling (heroes/, one file each). It tells the story of the photo; no two pages share one. */
+  | { type: 'hero'; before?: string[]; title: string[]; more: string[]; image: string; color: string; motion: HeroMotionName; action: Action; middle?: number }
   /** What the page is about: a title and texts that light up while they are read. */
   | { type: 'statement'; title: string; texts: string[]; points?: string[]; color: string; action?: Action }
   /** One half is a picture that stays, the other half calm white cards. `parts`: a card with several short texts under a label. */

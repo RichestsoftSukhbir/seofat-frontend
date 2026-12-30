@@ -9,7 +9,7 @@ export default {
       more: ['for Legal', 'Companionship Businesses'],
       image: '/assets/images/scenes/web-atelier.avif',
       color: '#411238',
-      fly: '/assets/images/fly/glass-pane.avif',
+      motion: 'resize',
       action: { label: 'Book a Free Consultation', href: '/contact-us/' },
     },
     {

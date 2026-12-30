@@ -10,7 +10,7 @@ export default {
       more: [],
       image: '/assets/images/scenes/mask-lady.avif',
       color: '#203043',
-      fly: '/assets/images/fly/paper-label.avif',
+      motion: 'posters',
       action: { label: 'Get Proposal', href: '/contact-us/' },
     },
     {
