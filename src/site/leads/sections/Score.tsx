@@ -8,7 +8,7 @@ import { useAutoSteps } from '@/site/ui/useAutoSteps';
 import type { Of } from '../types';
 
 /** Before the first signal, then one step for each of the five signals. */
-const stay = [1300, 1500, 1500, 1500, 1500, 4200];
+const stay = [500, 600, 600, 600, 600, 3200];
 /** From which score a lead is warm and hot, and the colors of the card. */
 const grades = [
   { from: 0, card: 'bg-[#2a3142] text-white', bar: 'bg-white', soft: 'border-white/15' },
@@ -43,13 +43,14 @@ export function Score({ title, text, items, card, signals, names }: Of<'score'>)
           </ul>
         </div>
 
-        <div ref={root} {...hold} className={`mt-8 rounded-3xl p-6 transition-colors duration-700 md:p-9 lg:mt-0 lg:p-[2.4vw] ${tone}`}>
+        <div ref={root} {...hold} className={`mt-8 rounded-3xl p-6 transition-colors duration-300 md:p-9 lg:mt-0 lg:p-[2.4vw] ${tone}`}>
           <div className="flex items-start justify-between gap-4">
             <p className="text-lead font-semibold">{card}</p>
             <p className="font-semibold opacity-75">Example</p>
           </div>
           <div className="mt-2 flex items-end justify-between gap-4">
-            <p className="text-[clamp(5.5rem,26vw,8rem)] leading-[1.1] font-semibold lg:text-[min(9vw,18svh)]">
+            {/* Quicker digits than elsewhere; the 1 of 100 stands closer to the zeros. */}
+            <p className="[&_.roll>span]:!delay-0 [&_.roll>span]:!duration-400 [&_.roll:first-child:nth-last-child(3)]:-mr-[0.17em] text-[clamp(5.5rem,26vw,8rem)] leading-[1.1] font-semibold lg:text-[min(9vw,18svh)]">
               <RollingNumber value={String(score).padStart(2, '0')} />
             </p>
             <p aria-live="off" className="pb-4 font-display text-[clamp(1.6rem,7vw,2.4rem)] uppercase lg:pb-7 lg:text-[min(2.9vw,5.6svh)]">
@@ -57,13 +58,13 @@ export function Score({ title, text, items, card, signals, names }: Of<'score'>)
             </p>
           </div>
           <div aria-hidden className="h-2 overflow-hidden rounded-full bg-black/15">
-            <span className={`block h-full origin-left rounded-full transition-[scale,background-color] duration-1000 ${bar}`} style={{ scale: `${Math.max(0.02, score / 100)} 1` }} />
+            <span className={`block h-full origin-left rounded-full transition-[scale,background-color] duration-500 ${bar}`} style={{ scale: `${Math.max(0.02, score / 100)} 1` }} />
           </div>
           <ol className="mt-5">
             {signals.map(([name, points], index) => (
-              <li key={name} className={`flex items-baseline justify-between gap-4 border-t py-2.5 text-lead leading-snug transition-opacity duration-500 ${soft} ${index < count ? '' : 'opacity-70'}`}>
+              <li key={name} className={`flex items-baseline justify-between gap-4 border-t py-2.5 text-lead leading-snug transition-opacity duration-300 ${soft} ${index < count ? '' : 'opacity-70'}`}>
                 <span>{name}</span>
-                <strong className={`tabular-nums transition-[translate,opacity] duration-500 ${index < count ? '' : 'translate-x-3 opacity-0'}`}>+{points}</strong>
+                <strong className={`tabular-nums transition-[translate,opacity] duration-300 ${index < count ? '' : 'translate-x-3 opacity-0'}`}>+{points}</strong>
               </li>
             ))}
           </ol>
