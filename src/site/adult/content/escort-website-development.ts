@@ -9,7 +9,7 @@ export default {
       more: ['for Legal', 'Companionship Businesses'],
       image: '/assets/images/scenes/web-atelier.avif',
       color: '#411238',
-      motion: 'resize',
+      motion: 'cut',
       action: { label: 'Book a Free Consultation', href: '/contact-us/' },
     },
     {
@@ -145,7 +145,12 @@ export default {
       action: { label: 'Book a Free Consultation', href: '/contact-us/' },
     },
     {
-      type: 'pearls',
+      type: 'opening',
+      shape: 'tape',
+      image: '/assets/images/scenes/laptop-tailor.avif',
+      color: '#a61f2f',
+      base: '#24060b',
+      accent: '#ffc9a8',
       title: 'Our Development Approach: *Strategy First, Design Next*',
       text: 'Every escort website development project follows six steps, starting with a scope review so the site stays lawful.',
       items: [

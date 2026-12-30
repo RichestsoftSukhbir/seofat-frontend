@@ -12,8 +12,8 @@ export function Films({ title, text, items }: Of<'films'>) {
 
   return (
     <section ref={root} className="bg-[#151923] text-white motion-safe:h-(--track)" style={{ '--track': `${100 + items.length * 65}svh` } as React.CSSProperties}>
-      <div className="flex flex-col gap-6 overflow-hidden py-20 motion-safe:sticky motion-safe:top-0 motion-safe:h-svh motion-safe:pt-20 motion-safe:pb-20 lg:block lg:motion-safe:p-0">
-        <div className="relative z-10 px-5 md:px-12 lg:flex lg:h-full lg:w-[44vw] lg:flex-col lg:justify-center lg:pt-14 lg:pr-0">
+      <div className="flex flex-col gap-6 overflow-hidden py-20 motion-safe:sticky motion-safe:top-0 motion-safe:h-svh motion-safe:pt-20 motion-safe:pb-20 lg:grid lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-0 lg:motion-safe:p-0 lg:motion-safe:pt-14">
+        <div className="relative z-10 px-5 md:px-12 lg:row-start-2 lg:w-[44vw] lg:pr-0">
           <RevealHeadline size="heading" lines={[title]} className="text-balance max-lg:text-[clamp(2rem,8.8vw,3.75rem)] lg:text-[min(4.4vw,9.6svh)]" />
           <p className="mt-3 text-white/80 max-lg:text-[0.9375rem] max-lg:leading-snug lg:mt-4 lg:max-w-[36vw] lg:text-body">{text}</p>
           <ol className="mt-8 hidden gap-2 motion-safe:lg:flex">
@@ -25,7 +25,6 @@ export function Films({ title, text, items }: Of<'films'>) {
               </li>
             ))}
           </ol>
-          <Texts items={items} active={active} className="mt-5 max-lg:hidden lg:max-w-[36vw]" />
         </div>
         <div aria-hidden className="relative min-h-0 flex-1 [perspective:70rem] motion-reduce:hidden lg:absolute lg:inset-y-0 lg:right-0 lg:left-[40vw]">
           {/* The light box behind the films */}
@@ -46,7 +45,7 @@ export function Films({ title, text, items }: Of<'films'>) {
             );
           })}
         </div>
-        <Texts items={items} active={active} className="px-5 md:px-12 lg:hidden" />
+        <Texts items={items} active={active} className="px-5 md:px-12 lg:relative lg:z-10 lg:row-start-3 lg:mt-5 lg:w-[calc(36vw+3rem)] lg:pr-0" />
       </div>
     </section>
   );

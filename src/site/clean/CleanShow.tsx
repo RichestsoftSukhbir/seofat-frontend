@@ -11,10 +11,12 @@ const Counters = dynamic(() => import('./sections/Counters').then((file) => file
 const Giant = dynamic(() => import('./sections/Giant').then((file) => file.Giant));
 const Hero = dynamic(() => import('./sections/Hero').then((file) => file.Hero));
 const Names = dynamic(() => import('./sections/Names').then((file) => file.Names));
+const Opening = dynamic(() => import('./sections/Opening').then((file) => file.Opening));
 const Scene = dynamic(() => import('./sections/Scene').then((file) => file.Scene));
 const Split = dynamic(() => import('./sections/Split').then((file) => file.Split));
 const Steps = dynamic(() => import('./sections/Steps').then((file) => file.Steps));
 const Statement = dynamic(() => import('./sections/Statement').then((file) => file.Statement));
+const Voices = dynamic(() => import('./sections/Voices').then((file) => file.Voices));
 
 /** One clean section. A page only loads the code of the sections it has. */
 export function CleanShow({ section }: { section: Clean }) {
@@ -41,6 +43,10 @@ export function CleanShow({ section }: { section: Clean }) {
       return <Steps {...section} />;
     case 'cost':
       return <Cost {...section} />;
+    case 'opening':
+      return <Opening {...section} />;
+    case 'voices':
+      return <Voices {...section} />;
     case 'scene':
       return <Scene {...section} />;
   }

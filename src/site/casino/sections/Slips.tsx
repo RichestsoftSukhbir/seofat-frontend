@@ -33,7 +33,7 @@ export function Slips({ title, text, items, end }: Of<'slips'>) {
         });
       });
       media.add('(max-width: 63.99rem) and (prefers-reduced-motion: no-preference)', () => {
-        gsap.from('[data-slip] > div', { yPercent: -101, duration: 1.2, stagger: 0.15, ease: 'steps(16)', scrollTrigger: { trigger: '[data-row]', start: 'top 80%' } });
+        gsap.from('[data-slip] > div', { yPercent: -101, duration: 1.2, stagger: 0.15, ease: 'steps(16)', scrollTrigger: { trigger: '[data-slips]', start: 'top 80%' } });
       });
     },
     { scope: root },
@@ -42,15 +42,12 @@ export function Slips({ title, text, items, end }: Of<'slips'>) {
   return (
     <section ref={root} style={{ '--slips': items.length } as CSSProperties} className="bg-suit text-white motion-safe:lg:h-[calc(100svh+var(--slips)*32svh)]">
       <div className="overflow-clip bg-[radial-gradient(80%_80%_at_40%_30%,#d81a38,var(--color-suit)_50%,#8d0a1e)] py-16 motion-safe:lg:sticky motion-safe:lg:top-0 motion-safe:lg:flex motion-safe:lg:h-svh motion-safe:lg:items-center motion-safe:lg:pt-24 motion-safe:lg:pb-8">
-        <div className="px-5 md:px-12 motion-safe:lg:sr-only">
-          <RevealHeadline size="title" accent="text-white" lines={[title]} />
-          {text && <p className="mt-4 max-w-[60ch]">{text}</p>}
+        <div data-row className="motion-safe:lg:flex motion-safe:lg:w-max motion-safe:lg:gap-6 motion-safe:lg:will-change-transform">
+        <div className="px-5 md:px-12 motion-safe:lg:flex motion-safe:lg:w-[calc(38vw+3rem)] motion-safe:lg:shrink-0 motion-safe:lg:flex-col motion-safe:lg:justify-center motion-safe:lg:pr-[3vw]">
+          <RevealHeadline size="title" accent="text-white" lines={[title]} className={title.length > 34 ? 'motion-safe:lg:text-[min(4.6vw,9svh)]' : 'motion-safe:lg:text-[min(6.6vw,14svh)]'} />
+          {text && <p className="mt-4 max-w-[60ch] motion-safe:lg:mt-5 motion-safe:lg:max-w-[46ch] short:text-base">{text}</p>}
         </div>
-        <ul data-row className="flex snap-x snap-mandatory scroll-px-3 [scrollbar-width:none] gap-3 px-3 max-lg:mt-8 max-lg:overflow-x-auto md:max-lg:scroll-px-12 md:px-12 motion-reduce:lg:mt-10 motion-reduce:lg:flex-wrap lg:gap-6 motion-safe:lg:w-max motion-safe:lg:will-change-transform">
-          <li aria-hidden className="hidden w-[38vw] shrink-0 flex-col justify-center pr-[3vw] motion-safe:lg:flex">
-            <p className={`font-display leading-[1.08] uppercase ${title.length > 34 ? 'text-[min(4.6vw,9svh)]' : 'text-[min(6.6vw,14svh)]'}`}>{title}</p>
-            {text && <p className="mt-5 max-w-[46ch] short:mt-3 short:text-base">{text}</p>}
-          </li>
+        <ul data-slips className="flex snap-x snap-mandatory scroll-px-3 [scrollbar-width:none] gap-3 px-3 max-lg:mt-8 max-lg:overflow-x-auto md:max-lg:scroll-px-12 md:px-12 motion-reduce:lg:mt-10 motion-reduce:lg:flex-wrap lg:gap-6 motion-safe:lg:pl-0">
           {items.map((item, index) => (
             <li key={item.title} data-slip className="w-[82vw] max-w-[24rem] shrink-0 snap-start overflow-hidden drop-shadow-[0_1rem_1.4rem_rgb(60_0_10/0.4)] lg:w-[min(25rem,31vw)] lg:max-w-none">
               <div style={torn} className="flex h-full min-h-[27rem] flex-col bg-cream px-6 pt-6 pb-10 text-ink lg:min-h-[min(36rem,72svh)] lg:px-8 lg:pt-7">
@@ -71,6 +68,7 @@ export function Slips({ title, text, items, end }: Of<'slips'>) {
           ))}
           {end && <li className="flex w-[82vw] max-w-[24rem] shrink-0 snap-start items-center px-4 text-lead font-semibold lg:w-[30vw]">{end}</li>}
         </ul>
+        </div>
       </div>
     </section>
   );

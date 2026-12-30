@@ -10,30 +10,25 @@ import type { Of } from '../types';
 export function Phone({ title, text, items }: Of<'phone'>) {
   const hold = useRef<HTMLDivElement>(null);
   const { active, go } = useSteps(hold, items.length);
-  const intro = (
-    <>
-      <RevealHeadline size="heading" accent="text-rose" lines={[title]} className="text-balance max-lg:text-[clamp(2.5rem,11.4vw,4.5rem)] lg:text-[min(4.6vw,8.6svh)] short:text-[min(4vw,7.4svh)]" />
-      <p className="mt-3 text-white/80 max-lg:text-lead short:text-base">{text}</p>
-    </>
-  );
 
   return (
     <section className="bg-[radial-gradient(60%_50%_at_72%_50%,#6d1645,var(--color-plum)_70%)] text-white">
-      <div className="px-5 pt-16 md:px-12 lg:hidden">{intro}</div>
+      {/* On computers this column stands beside the held phone. */}
+      <div className="px-5 pt-16 md:px-12 lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:z-10 lg:motion-safe:-mb-[100svh] lg:motion-safe:flex lg:motion-safe:h-svh lg:motion-safe:w-[52vw] lg:motion-safe:flex-col lg:motion-safe:justify-center lg:motion-safe:pt-24 lg:motion-safe:pr-0 lg:motion-safe:pb-7">
+        <RevealHeadline size="heading" accent="text-rose" lines={[title]} className="text-balance max-lg:text-[clamp(2.5rem,11.4vw,4.5rem)] lg:text-[min(4.6vw,8.6svh)] short:text-[min(4vw,7.4svh)]" />
+        <p className="mt-3 text-white/80 max-lg:text-lead short:text-base">{text}</p>
+        <ul className="mt-7 max-lg:hidden motion-reduce:hidden short:mt-4">
+          {items.map(({ title: name }, index) => (
+            <li key={name}>
+              <button type="button" aria-current={index === active} onClick={() => go(index)} className={`cursor-pointer text-left font-display text-[min(2.3vw,4.7svh)] leading-[1.3] short:text-[min(2.2vw,4svh)] uppercase transition-[color,translate] duration-500 focus-visible:outline-2 focus-visible:outline-lime ${index === active ? 'translate-x-5 text-lime' : 'text-white/60 hover:text-white'}`}>
+                {name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
       <div ref={hold} className="motion-safe:h-(--track)" style={{ '--track': `${items.length * 48 + 80}svh` } as React.CSSProperties}>
-        <div className="flex flex-col items-center overflow-hidden px-5 pt-22 pb-6 motion-safe:sticky motion-safe:top-0 motion-safe:h-svh md:px-12 lg:flex-row lg:gap-[7vw] lg:pt-24 lg:pb-7">
-          <div className="max-lg:hidden lg:w-[52%] motion-reduce:lg:self-start">
-            {intro}
-            <ul className="mt-7 motion-reduce:hidden short:mt-4">
-              {items.map(({ title: name }, index) => (
-                <li key={name}>
-                  <button type="button" aria-current={index === active} onClick={() => go(index)} className={`cursor-pointer text-left font-display text-[min(2.3vw,4.7svh)] leading-[1.3] short:text-[min(2.2vw,4svh)] uppercase transition-[color,translate] duration-500 focus-visible:outline-2 focus-visible:outline-lime ${index === active ? 'translate-x-5 text-lime' : 'text-white/60 hover:text-white'}`}>
-                    {name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="flex flex-col items-center overflow-hidden px-5 pt-22 pb-6 motion-safe:sticky motion-safe:top-0 motion-safe:h-svh md:px-12 lg:pt-24 lg:pb-7 lg:motion-safe:pl-[59vw]">
           <div className="min-h-0 w-full flex-1 [perspective:80rem] motion-safe:h-full lg:w-auto">
             <div
               className="relative mx-auto h-full rounded-[3.2rem] bg-[linear-gradient(120deg,#5b4a5e,#17101a_30%,#0a060c_70%,#6b5a6e)] p-2.5 shadow-[0_3rem_6rem_rgb(0_0_0/0.6)] transition-transform duration-900 ease-out motion-safe:w-[min(100%,25rem)] lg:motion-safe:w-[min(30vw,46svh)] lg:motion-safe:min-w-[21.5rem] motion-reduce:transform-none! motion-reduce:rounded-3xl"

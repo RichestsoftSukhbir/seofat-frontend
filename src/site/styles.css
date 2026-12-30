@@ -260,22 +260,6 @@ body:has([data-light-start]) header[data-clear] {
   }
 }
 
-/* Heroes: the sea runs, the stage lights never hang still. */
-@keyframes sea {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes swing-light {
-  from {
-    transform: translateX(-50%) rotate(-3.5deg);
-  }
-  to {
-    transform: translateX(-50%) rotate(3.5deg);
-  }
-}
-
 @keyframes rise {
   from {
     translate: 0 60%;

@@ -9,7 +9,7 @@ export default {
       more: ['Marketing Agency'],
       image: '/assets/images/scenes/polaroid-lady.avif',
       color: '#092a67',
-      motion: 'shutter',
+      motion: 'print',
       action: { label: 'Book Consultation', href: '/contact-us/' },
     },
     {
@@ -144,7 +144,13 @@ export default {
       end: 'Rather than relying on one promotional channel, creators can evaluate which methods are appropriate for their audience and permitted by the relevant platforms.',
     },
     {
-      type: 'pearls',
+      type: 'opening',
+      shape: 'fan',
+      image: '/assets/images/scenes/paper-fan.avif',
+      color: '#f2e4da',
+      base: '#fbf6f1',
+      accent: '#1b34b8',
+      light: true,
       title: 'When Should You Consider *Hiring* an OnlyFans Marketing Agency?',
       text: 'Professional marketing support may be worth considering when:',
       items: [

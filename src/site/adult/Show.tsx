@@ -10,9 +10,7 @@ const Chapters = dynamic(() => import('./sections/Chapters').then((file) => file
 const Checks = dynamic(() => import('./sections/Checks').then((file) => file.Checks));
 const Globe = dynamic(() => import('./sections/Globe').then((file) => file.Globe));
 const Paper = dynamic(() => import('./sections/Paper').then((file) => file.Paper));
-const Pearls = dynamic(() => import('./sections/Pearls').then((file) => file.Pearls));
 const Phone = dynamic(() => import('./sections/Phone').then((file) => file.Phone));
-const Quotes = dynamic(() => import('./sections/Quotes').then((file) => file.Quotes));
 const Reel = dynamic(() => import('./sections/Reel').then((file) => file.Reel));
 const Rewrite = dynamic(() => import('./sections/Rewrite').then((file) => file.Rewrite));
 const Rooms = dynamic(() => import('./sections/Rooms').then((file) => file.Rooms));
@@ -33,12 +31,8 @@ export function Show({ section }: { section: Section }) {
       return <Chapters {...section} />;
     case 'checks':
       return <Checks {...section} />;
-    case 'pearls':
-      return <Pearls {...section} />;
     case 'phone':
       return <Phone {...section} />;
-    case 'quotes':
-      return <Quotes {...section} />;
     case 'reel':
       return <Reel {...section} />;
     case 'rewrite':

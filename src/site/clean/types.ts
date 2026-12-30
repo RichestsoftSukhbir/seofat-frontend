@@ -1,7 +1,12 @@
+import type { Review } from '@/site/ui/ReviewFan';
+
 export type Action = { label: string; href: string };
 type Item = { title: string; text: string };
 
-export type HeroMotionName = 'secret' | 'flip' | 'calendar' | 'traffic' | 'sea' | 'sand' | 'resize' | 'ribbon' | 'shutter' | 'censor' | 'install' | 'beams' | 'posters' | 'pick' | 'chalk' | 'noir' | 'dusk' | 'boxes';
+export type HeroMotionName = 'secret' | 'flip' | 'tiles' | 'bands' | 'rise' | 'wind' | 'cut' | 'lid' | 'print' | 'censor' | 'handset' | 'spots' | 'posters' | 'focus' | 'page' | 'blinds' | 'doors' | 'columns';
+
+/** The shape from which the picture of an `opening` opens. Every page has its own; it belongs to the picture. */
+export type OpeningShape = 'circle' | 'door' | 'phone' | 'tape' | 'binoculars' | 'fan';
 
 /**
  * The clean sections. Every category can use them. The rule: one clever picture per section that tells the message without words, on one color, and calm text beside it.
@@ -9,7 +14,7 @@ export type HeroMotionName = 'secret' | 'flip' | 'calendar' | 'traffic' | 'sea' 
  * Words between *stars* in a title are lime. Texts can hold links: [words](/address/).
  */
 export type Clean =
-  /** First screen: a big headline (`title`, lime), the words before and after it (`before`, `more`, white) and one photo over the whole screen. `motion`: what happens while scrolling (heroes/, one file each). It tells the story of the photo; no two pages share one. */
+  /** First screen: a big headline (`title`, lime), the words before and after it (`before`, `more`, white) and one photo over the whole screen. `motion`: what happens while scrolling (heroes/, one file each). The hero is never held and the words stay; only the photo itself moves, nothing is drawn. No two pages share a motion. */
   | { type: 'hero'; before?: string[]; title: string[]; more: string[]; image: string; color: string; motion: HeroMotionName; action: Action; middle?: number }
   /** What the page is about: a title and texts that light up while they are read. */
   | { type: 'statement'; title: string; texts: string[]; points?: string[]; color: string; action?: Action }
@@ -25,6 +30,10 @@ export type Clean =
   | { type: 'around'; title: string; text: string; image: string; items: Item[]; end?: string; action?: Action }
   /** Photo cards that tumble up into a grid. Best with 4 or 8. */
   | { type: 'cards'; title: string; text: string; items: (Item & { image: string })[] }
+  /** 5 or 6 reasons or steps on the empty wall of one picture, which opens from a small `shape` over the whole screen. `color`: the wall in the picture. `base`: the section before it opens. `light`: dark words. An item can be one sentence. */
+  | { type: 'opening'; shape: OpeningShape; image: string; color: string; base: string; accent: string; light?: boolean; title: string; text?: string; items: (string | Item)[]; end?: string; action?: Action }
+  /** What clients say, as a fan of cards. 5 or more look best. Only their own words. */
+  | { type: 'voices'; title?: string; text?: string; items: Review[] }
   /** The steps of a process beside one picture. 4 to 7. */
   | { type: 'steps'; title: string; text?: string; image: string; items: Item[]; end?: string }
   /** A row of big rolling numbers. Up to 5. */

@@ -9,7 +9,7 @@ export default {
       more: ['in the USA for Lawful', 'Companionship Businesses'],
       image: '/assets/images/scenes/taxi-lady.avif',
       color: '#0b1a29',
-      motion: 'traffic',
+      motion: 'bands',
       action: { label: 'Book Consultation', href: '/contact-us/' },
     },
     {
@@ -142,7 +142,12 @@ export default {
       ],
     },
     {
-      type: 'pearls',
+      type: 'opening',
+      shape: 'door',
+      image: '/assets/images/scenes/door-host.avif',
+      color: '#0c4021',
+      base: '#04150b',
+      accent: 'var(--color-lime)',
       title: 'Our *Escort SEO* Process',
       items: [
         { title: 'Eligibility and Compliance Review', text: 'Review the business model, website content, and applicable state and local requirements to ensure the business meets our eligibility criteria.' },

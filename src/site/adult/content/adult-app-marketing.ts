@@ -9,7 +9,7 @@ export default {
       more: ['Services That Respect', 'Platform Rules'],
       image: '/assets/images/scenes/giant-phone.avif',
       color: '#1e185a',
-      motion: 'install',
+      motion: 'handset',
       action: { label: 'Get a Free App Marketing Consultation', href: '/contact-us/' },
     },
     {
@@ -123,7 +123,13 @@ export default {
       ],
     },
     {
-      type: 'pearls',
+      type: 'opening',
+      shape: 'phone',
+      image: '/assets/images/scenes/silk-surfer.avif',
+      color: '#54b3b3',
+      base: '#dcf3f2',
+      accent: '#064b52',
+      light: true,
       title: 'How Our *Adult App Marketing* Process Works',
       text: 'Our process is simple and transparent: we check what your app is allowed to do in each channel first, then build, measure and improve.',
       items: [

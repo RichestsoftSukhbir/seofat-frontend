@@ -9,7 +9,7 @@ export default {
       more: ['Services for Sexual', 'Wellness Brands'],
       image: '/assets/images/scenes/gift-lady.avif',
       color: '#960e3c',
-      motion: 'ribbon',
+      motion: 'lid',
       action: { label: 'Get Your Free Adult Toy Marketing Audit', href: '/contact-us/' },
     },
     {
@@ -204,7 +204,13 @@ export default {
       action: { label: 'Talk to Our Adult Marketing Experts', href: '/contact-us/' },
     },
     {
-      type: 'pearls',
+      type: 'opening',
+      shape: 'circle',
+      image: '/assets/images/scenes/chess-lady.avif',
+      color: '#90b2ce',
+      base: '#e6eff8',
+      accent: '#173f86',
+      light: true,
       title: 'Why Adult Toy Brands Choose *SEOFAT*',
       text: 'Brands work with us because we:',
       items: [

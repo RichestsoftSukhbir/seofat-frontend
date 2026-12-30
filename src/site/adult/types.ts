@@ -17,12 +17,8 @@ export type Section =
   | { type: 'rooms'; look: 'shop' | 'trip' | 'camera' | 'browser'; title: string; text?: string; items: { title: string; text?: string; label?: string; points?: string[]; end?: string; image: string }[] }
   /** Problems that are crossed out with lipstick, then the answers. Short lines. */
   | { type: 'rewrite'; title: string; text: string; problems: { title: string; items: string[] }; answers: { title: string; items: string[] } }
-  /** The steps of a process as pearls of a necklace. 5 or 6. A step can be one sentence. */
-  | { type: 'pearls'; satin?: boolean; title: string; text?: string; items: (string | Item)[]; end?: string; action?: Action }
   /** Wide photo cards that stop on top of each other until their names form a list. 4 to 6. */
   | { type: 'stack'; title: string; text?: string; items: { title: string; text?: string; points?: string[]; image: string }[]; end?: string; action?: Action }
-  /** What clients say, one voice at a time. */
-  | { type: 'quotes'; title: string; image: string; items: { quote: string; name: string; role: string }[] }
   /** A list under black light; every line that the lamp has passed gets a tick. Points can be "Name: what it means". */
   | { type: 'checks'; title: string; texts?: string[]; label?: string; points: string[]; end?: string; action?: Action }
   /** A big phone with one screen for each service. For many short texts. */

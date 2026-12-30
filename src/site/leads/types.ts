@@ -31,8 +31,6 @@ export type Section =
   | { type: 'plans'; title: string; text?: string; plans: Plan[]; capsules?: boolean; object?: string }
   /** Reasons, seen through a microscope: the round picture changes with the reason. 3 to 6. */
   | { type: 'scope'; title: string; text: string; items: (Item & { image: string })[]; action?: Action }
-  /** What clients say, on appointment cards to swipe through. */
-  | { type: 'voices'; title?: string; text?: string; items: { quote: string; name: string; role: string }[] }
   | { type: 'faq'; title: string; questions: Question[] }
   /** The contact form. */
   | { type: 'contact'; title: string; texts: string[]; button?: string };

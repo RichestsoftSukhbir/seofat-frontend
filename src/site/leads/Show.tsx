@@ -14,7 +14,6 @@ const Plans = dynamic(() => import('./sections/Plans').then((file) => file.Plans
 const Pulse = dynamic(() => import('./sections/Pulse').then((file) => file.Pulse));
 const Scope = dynamic(() => import('./sections/Scope').then((file) => file.Scope));
 const Sides = dynamic(() => import('./sections/Sides').then((file) => file.Sides));
-const Voices = dynamic(() => import('./sections/Voices').then((file) => file.Voices));
 
 /** One section. A page only loads the code of the sections it has; that needs a client component (Next.js does not split imports of the server). */
 export function Show({ section }: { section: Section }) {
@@ -35,8 +34,6 @@ export function Show({ section }: { section: Section }) {
       return <Plans {...section} />;
     case 'scope':
       return <Scope {...section} />;
-    case 'voices':
-      return <Voices {...section} />;
     case 'faq':
       return <Faq faq={{ title: [section.title], questions: section.questions }} />;
     case 'contact':

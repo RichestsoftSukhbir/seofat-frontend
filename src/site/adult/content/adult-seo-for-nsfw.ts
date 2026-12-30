@@ -96,7 +96,13 @@ export default {
       action: { label: 'Talk to an Adult SEO Expert Today!', href: '/contact-us/' },
     },
     {
-      type: 'pearls',
+      type: 'opening',
+      shape: 'binoculars',
+      image: '/assets/images/scenes/wall-spy.avif',
+      color: '#f6758e',
+      base: '#ffe3e9',
+      accent: '#7a0837',
+      light: true,
       title: 'Our *NSFW SEO* Process',
       text: 'Every engagement follows the same six steps, delivered in monthly sprints:',
       items: [
@@ -150,9 +156,8 @@ export default {
       ],
     },
     {
-      type: 'quotes',
+      type: 'voices',
       title: 'What Clients Say About *SEOFAT’s Adult SEO*',
-      image: '/assets/images/adult/paper-lips.avif',
       items: [
         { quote: '“SEOFAT transformed our traffic in 3 months — discreet, professional, and results-driven.”', name: 'Alex R., Founder,', role: 'Premium Cam Platform' },
         { quote: '“We saw a 62% increase in organic sales after SEOFAT restructured our site and content.”', name: 'Maya T.', role: 'Head of Growth, Adult Lingerie Store' },

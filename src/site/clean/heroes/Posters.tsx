@@ -6,8 +6,10 @@ const colors = ['#b8fb3c', '#ff5a36', '#ffd23f', '#ff6fae'];
 export function Posters({ image, middle }: HeroMotion) {
   const root = useHeroMotion((motion, find) => {
     const posters = find('poster');
+    // Only the side with her, so the words always stand on the wall.
+    const [from, to] = innerWidth > 1023 ? ['polygon(114% 0, 130% 0, 130% 100%, 100% 100%)', 'polygon(64% 0, 130% 0, 130% 100%, 50% 100%)'] : ['polygon(130% 40%, 130% 40%, 130% 100%, 100% 100%)', 'polygon(0% 46%, 130% 38%, 130% 100%, 0% 100%)'];
     posters.forEach((poster, index) => {
-      motion.fromTo(poster, { clipPath: 'polygon(0 0, 0 0, -30% 100%, -30% 100%)' }, { clipPath: 'polygon(0 0, 130% 0, 100% 100%, -30% 100%)', duration: 0.2, ease: 'power2.inOut' }, 0.16 + index * 0.16);
+      motion.fromTo(poster, { clipPath: from }, { clipPath: to, duration: 0.2, ease: 'power1.inOut' }, 0.02 + index * 0.16);
     });
   });
   return (

@@ -10,9 +10,12 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 /** Every motion gets the photo of the hero: its address, the color at its edge and the part that must stay visible on phones (0 left, 1 right). */
 export type HeroMotion = { image: string; color: string; middle: number };
 
-const scrub = (root: Element) => ({ trigger: root.closest('section'), start: 'top top', end: 'bottom bottom', scrub: 0.6 });
+const scrub = (root: Element) => ({ trigger: root.closest('section'), start: 'top top', end: 'bottom top', scrub: 0.4 });
 
-/** The motion of a hero as a timeline from 0 (top) to 1 (end of the hero). The words of the hero are gone at about 0.38. Not with reduced motion. */
+/**
+ * The motion of a hero as a timeline from 0 (top) to 1 (the hero has left the screen). Nothing is held: the page scrolls as always and the words stay,
+ * so a motion has to be seen in the first 0.7. Not with reduced motion.
+ */
 export function useHeroMotion(build: (motion: gsap.core.Timeline, find: (name: string) => HTMLElement[]) => void) {
   const root = useRef<HTMLDivElement>(null);
   useGSAP(
@@ -46,15 +49,12 @@ export function useHeroCanvas(canvas: RefObject<HTMLCanvasElement | null>, make:
       resize();
       let scroll = 0;
       const frame = (time: number) => {
-        // The trigger also covers the way out; the motion is over when the hero starts to leave.
-        const whole = trigger.end - trigger.start;
-        scroll += (Math.min(1, (trigger.progress * whole) / (whole - innerHeight)) - scroll) * 0.14;
+        scroll += (trigger.progress - scroll) * 0.14;
         draw(scroll, time);
       };
       const trigger = ScrollTrigger.create({
         ...scrub(view),
         scrub: undefined,
-        end: 'bottom top',
         onToggle: ({ isActive }) => (isActive ? gsap.ticker.add(frame) : gsap.ticker.remove(frame)),
       });
       gsap.ticker.add(frame);
@@ -95,5 +95,27 @@ export function Photo({ image, middle, className = '' }: { image: string; middle
   );
 }
 
-/** Draws lines (svg paths with pathLength 1) one after the other. */
-export const drawn = { strokeDasharray: '1 1', strokeDashoffset: 1 };
+/**
+ * Cuts the photo of the hero into columns and rows that can move on their own ([data-piece]). Behind them is the color of its wall.
+ * The pieces are a hair larger than their place, so no gaps show. Call `take` first: it puts them in the place of the photo.
+ */
+export function Pieces({ columns, rows = 1, image, color, middle, className = '' }: HeroMotion & { columns: number; rows?: number; className?: string }) {
+  return (
+    <div data-pieces className={`invisible absolute inset-0 overflow-hidden ${className}`} style={{ background: color }}>
+      {Array.from({ length: columns * rows }, (_, index) => {
+        const [column, row] = [index % columns, Math.floor(index / columns)];
+        return (
+          <div key={index} data-piece className="absolute overflow-hidden" style={{ left: `${(column * 100) / columns}%`, top: `${(row * 100) / rows}%`, width: `calc(${100 / columns}% + 0.5px)`, height: `calc(${100 / rows}% + 0.5px)` }}>
+            <div className="absolute" style={{ width: `${columns * 100}%`, height: `${rows * 100}%`, left: `${column * -100}%`, top: `${row * -100}%`, background: color }}>
+              <Photo image={image} middle={middle} />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export const take = (motion: gsap.core.Timeline, find: (name: string) => HTMLElement[]) => motion.set(find('pieces'), { autoAlpha: 1 }, 0.004);
+
+export const layer = 'absolute inset-0 overflow-hidden motion-reduce:hidden';
