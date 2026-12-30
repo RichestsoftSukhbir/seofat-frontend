@@ -3,8 +3,6 @@ import type { Review } from '@/site/ui/ReviewFan';
 export type Action = { label: string; href: string };
 type Item = { title: string; text: string };
 
-export type HeroMotionName = 'secret' | 'flip' | 'tiles' | 'bands' | 'rise' | 'wind' | 'cut' | 'lid' | 'print' | 'censor' | 'handset' | 'spots' | 'posters' | 'focus' | 'page' | 'blinds' | 'doors' | 'columns';
-
 /** The shape from which the picture of an `opening` opens. Every page has its own; it belongs to the picture. */
 export type OpeningShape = 'circle' | 'door' | 'phone' | 'tape' | 'binoculars' | 'fan';
 
@@ -14,8 +12,8 @@ export type OpeningShape = 'circle' | 'door' | 'phone' | 'tape' | 'binoculars' |
  * Words between *stars* in a title are lime. Texts can hold links: [words](/address/).
  */
 export type Clean =
-  /** First screen: a big headline (`title`, lime), the words before and after it (`before`, `more`, white) and one photo over the whole screen. `motion`: what happens while scrolling (heroes/, one file each). The hero is never held and the words stay; only the photo itself moves, nothing is drawn. No two pages share a motion. */
-  | { type: 'hero'; before?: string[]; title: string[]; more: string[]; image: string; color: string; motion: HeroMotionName; action: Action; middle?: number }
+  /** First screen: a big headline (`title`, lime), the words before and after it (`before`, `more`, white) and one photo over the whole screen. The hero is never held, and its photo always stays whole and straight. */
+  | { type: 'hero'; before?: string[]; title: string[]; more: string[]; image: string; color: string; action: Action; middle?: number }
   /** What the page is about: a title and texts that light up while they are read. */
   | { type: 'statement'; title: string; texts: string[]; points?: string[]; color: string; action?: Action }
   /** One half is a picture that stays, the other half calm white cards. `parts`: a card with several short texts under a label. */

@@ -9,7 +9,6 @@ export default {
       more: ['Services That Respect', 'Platform Rules'],
       image: '/assets/images/scenes/giant-phone.avif',
       color: '#1e185a',
-      motion: 'handset',
       action: { label: 'Get a Free App Marketing Consultation', href: '/contact-us/' },
     },
     {

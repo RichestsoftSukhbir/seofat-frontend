@@ -9,7 +9,6 @@ export default {
       more: ['for B2B and B2C', 'Businesses'],
       image: '/assets/images/scenes/box-man.avif',
       color: '#333236',
-      motion: 'columns',
       action: { label: 'Talk To Our Experts', href: '/contact-us/' },
     },
     {

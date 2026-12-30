@@ -9,7 +9,6 @@ export default {
       more: ['Marketing SEO That', 'Drives Real Growth'],
       image: '/assets/images/scenes/show-host.avif',
       color: '#300a3a',
-      motion: 'spots',
       action: { label: 'Contact To SEO Experts Now', href: '/contact-us/' },
     },
     {

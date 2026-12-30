@@ -9,7 +9,6 @@ export default {
       more: ['for NSFW Websites'],
       image: '/assets/images/scenes/censor-lady.avif',
       color: '#540128',
-      motion: 'censor',
       action: { label: 'Get Your Free Adult SEO Quote', href: '/contact-us/' },
     },
     {

@@ -9,7 +9,6 @@ export default {
       more: ['for Agents, Brokers', 'and Agencies'],
       image: '/assets/images/scenes/house-lady.avif',
       color: '#7b2215',
-      motion: 'doors',
       action: { label: 'Buy Real Estate Leads Now', href: '/contact-us/' },
     },
     {

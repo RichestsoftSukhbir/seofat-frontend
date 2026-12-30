@@ -9,7 +9,6 @@ export default {
       more: ['for Colleges, Schools', 'and EdTech'],
       image: '/assets/images/scenes/cap-lady.avif',
       color: '#2b3017',
-      motion: 'page',
       action: { label: 'Get Trusted Leads Today!', href: '/contact-us/' },
     },
     {
