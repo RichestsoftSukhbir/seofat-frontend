@@ -12,13 +12,14 @@ const Films = dynamic(() => import('./sections/Films').then((file) => file.Films
 const Glass = dynamic(() => import('./sections/Glass').then((file) => file.Glass));
 const Logos = dynamic(() => import('./sections/Logos').then((file) => file.Logos));
 const Plans = dynamic(() => import('./sections/Plans').then((file) => file.Plans));
+const Pull = dynamic(() => import('./sections/Pull').then((file) => file.Pull));
 const Pulse = dynamic(() => import('./sections/Pulse').then((file) => file.Pulse));
 const Scope = dynamic(() => import('./sections/Scope').then((file) => file.Scope));
 const Score = dynamic(() => import('./sections/Score').then((file) => file.Score));
-const Sides = dynamic(() => import('./sections/Sides').then((file) => file.Sides));
+const Sides = dynamic(() => import('./sections/Sides').then((file) => file.Sides));const Turns = dynamic(() => import('./sections/Turns').then((file) => file.Turns));
+
 const Industries = dynamic(() => import('@/site/sections/industries/Industries').then((file) => file.Industries));
 const Journey = dynamic(() => import('@/site/sections/journey/Journey').then((file) => file.Journey));
-const Rules = dynamic(() => import('@/site/sections/rules/Rules').then((file) => file.Rules));
 const Services = dynamic(() => import('@/site/sections/services/Services').then((file) => file.Services));
 
 /** One section. A page only loads the code of the sections it has; that needs a client component (Next.js does not split imports of the server). */
@@ -50,8 +51,10 @@ export function Show({ section }: { section: Section }) {
       return <Journey journey={section} />;
     case 'industries':
       return <Industries industries={section} />;
-    case 'rules':
-      return <Rules rules={section} />;
+    case 'pull':
+      return <Pull {...section} />;
+    case 'turns':
+      return <Turns {...section} />;
     case 'faq':
       return <Faq faq={{ title: [section.title], questions: section.questions }} />;
     case 'contact':

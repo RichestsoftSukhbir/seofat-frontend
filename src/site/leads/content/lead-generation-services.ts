@@ -242,14 +242,10 @@ export default {
       action: { label: 'Compare the packages', href: '/lead-generation-packages/' },
     },
     {
-      type: 'opening',
-      shape: 'circle',
+      type: 'pull',
       image: scenes('heart-magnet'),
       color: '#98c3e6',
-      base: '#001e28',
-      accent: '#151923',
-      light: true,
-      title: 'What changes when leads come in steadily',
+      title: 'What changes when leads *come in steadily*',
       text: 'Referrals are lovely, but you cannot plan with them. This is what a steady flow of the right people does for a business.',
       items: [
         { title: 'You can plan', text: 'You know roughly what comes in, so you know when to hire and what to order.' },
@@ -274,12 +270,12 @@ export default {
       ],
     },
     {
-      type: 'rules',
-      title: ['Three things', 'you *won’t get*'],
-      list: [
-        { not: 'Bought lists', title: 'People who asked', text: 'A list of addresses is not a list of customers. Our leads come from people who searched, clicked, answered or called, and who know why you are getting in touch.', image: '/assets/images/rules/green-tower.avif' },
-        { not: 'Shared leads', title: 'Yours alone', text: 'When three companies call the same person, the cheapest one wins. A lead from your campaign goes to you and to nobody else, so you can talk about the work and not only the price.', image: '/assets/images/rules/shop-door.avif' },
-        { not: 'Big numbers', title: 'Good conversations', text: 'Five hundred names look great in a report and terrible in a calendar. We count the leads that fit what we agreed on, and we tell you when a campaign does not bring them.', image: '/assets/images/rules/paper-stack.avif' },
+      type: 'turns',
+      title: 'Three things you *won’t get*',
+      items: [
+        { not: 'Bought lists', title: 'People who asked', text: 'A list of addresses is not a list of customers. Our leads come from people who searched, clicked, answered or called, and who know why you are getting in touch.', image: scenes('bear-student'), color: '#292b13' },
+        { not: 'Shared leads', title: 'Yours alone', text: 'When three companies call the same person, the cheapest one wins. A lead from your campaign goes to you and to nobody else, so you can talk about the work and not only the price.', image: scenes('bouncer-dog'), color: '#50010f' },
+        { not: 'Big numbers', title: 'Good conversations', text: 'Five hundred names look great in a report and terrible in a calendar. We count the leads that fit what we agreed on, and we tell you when a campaign does not bring them.', image: scenes('parrot-mic'), color: '#010b2c' },
       ],
     },
     {

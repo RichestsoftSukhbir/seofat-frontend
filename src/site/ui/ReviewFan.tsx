@@ -2,7 +2,7 @@
 
 import { type PointerEvent, useEffect, useRef, useState } from 'react';
 
-export type Review = { quote: string; name: string; role: string; /** Shows the client's field, never a person. */ image?: string };
+export type Review = { quote: string; name: string; role: string };
 
 /** Place of a card in the fan by its distance from the middle. The rest wait behind the middle card. */
 const places = [
@@ -55,7 +55,7 @@ export function ReviewFan({ items }: { items: Review[] }) {
   return (
     <div ref={root} onPointerEnter={(event) => event.pointerType === 'mouse' && setStill(true)} onPointerLeave={() => setStill(false)} onFocus={() => setStill(true)} onBlur={() => setStill(false)}>
       <ul onPointerDown={down} onPointerUp={up} onPointerCancel={() => (swipe.current = null)} className="relative mx-auto grid w-[min(76vw,26rem)] touch-pan-y select-none lg:w-[min(31rem,31vw)]">
-        {items.map(({ quote, name, role, image }, index) => {
+        {items.map(({ quote, name, role }, index) => {
           // Shortest way around: -2, -1, 0, 1, 2 are visible.
           const off = ((index - active + count + Math.floor(count / 2)) % count) - Math.floor(count / 2);
           const far = Math.abs(off);
@@ -66,7 +66,6 @@ export function ReviewFan({ items }: { items: Review[] }) {
               style={{ transform: open ? `translate(calc(var(--x,0%) * ${Math.sign(off)}), var(--y,0%)) rotate(calc(var(--turn,0deg) * ${Math.sign(off)}))` : 'none' }}
               className={`col-start-1 row-start-1 flex min-h-[21rem] flex-col justify-between rounded-[1.5rem] p-6 transition-[transform,background-color,color,opacity] duration-800 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:min-h-[min(29rem,52svh)] lg:p-8 short:p-7 ${places[far] ?? waiting} ${far === 1 ? 'cursor-pointer' : ''}`}
             >
-              {image && <img src={image} alt="" width={720} height={300} loading="lazy" decoding="async" draggable={false} className={`mb-5 aspect-[12/5] short:mb-4 short:aspect-[3/1] w-full rounded-xl object-cover transition-opacity duration-500 ${far > 1 ? 'opacity-30' : ''}`} />}
               <blockquote className="text-[1.25rem] leading-snug font-semibold lg:text-[min(1.65rem,1.6vw)] short:text-[min(1.4rem,1.55vw)]">{quote}</blockquote>
               <p className="mt-6">
                 <strong className="block text-lead">{name}</strong>

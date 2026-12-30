@@ -2,7 +2,6 @@ import type { Clean } from '@/site/clean/types';
 import type { Question } from '@/site/content/faq';
 import type { IndustriesContent } from '@/site/content/industries';
 import type { JourneyContent } from '@/site/content/journey';
-import type { RulesContent } from '@/site/content/rules';
 import type { ServicesContent } from '@/site/content/services';
 import type { Compare } from './parts/sample-leads';
 
@@ -43,11 +42,14 @@ export type Section =
   | { type: 'score'; title: string; text: string; items: Item[]; card: string; signals: [name: string, points: number][]; names: [string, string, string] }
   /** A table: us and two other ways. Every row: the topic, then one answer for each way. */
   | { type: 'compare'; title: string; text: string; ways: [string, string, string]; rows: [topic: string, us: string, second: string, third: string][] }
+  /** Benefits: a photo with a magnet, which pulls the cards into place. Dark words on `color`, the wall of the photo. 5 cards. */
+  | { type: 'pull'; title: string; text: string; image: string; color: string; items: Item[]; action?: Action }
+  /** Cards that show what you do not get (`not`, two short words), then turn around. Upright photos, the subject at the top; `color`: their wall. 3. */
+  | { type: 'turns'; title: string; items: (Item & { not: string; image: string; color: string })[] }
   /** Sections of the homepage with other content. */
   | ({ type: 'services' } & ServicesContent)
   | ({ type: 'journey' } & JourneyContent)
   | ({ type: 'industries' } & IndustriesContent)
-  | ({ type: 'rules' } & RulesContent)
   | { type: 'faq'; title: string; questions: Question[] }
   /** The contact form. */
   | { type: 'contact'; title: string; texts: string[]; button?: string };

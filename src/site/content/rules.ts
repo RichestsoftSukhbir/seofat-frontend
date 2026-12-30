@@ -1,6 +1,3 @@
-/** Always three. */
-export type RulesContent = { title: string[]; list: Rule[] };
-
 export type Rule = {
   /** What we leave out. It is crossed out on screen. */
   not: string;

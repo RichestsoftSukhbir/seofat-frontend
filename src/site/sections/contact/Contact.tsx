@@ -12,7 +12,7 @@ export function Contact({ title = contact.title.join(' '), text = [contact.lead]
       <Sign />
       <div className="mx-auto max-w-184 xl:flex xl:max-w-none xl:justify-between xl:gap-10">
         <div className="mb-8 px-2 md:px-0 xl:mb-0 xl:pt-2">
-          <RevealHeadline size={long ? 'heading' : 'title'} lines={[title]} className={long ? 'xl:max-w-[44vw]' : 'xl:whitespace-nowrap'} />
+          <RevealHeadline size={long ? 'heading' : 'title'} lines={[title]} className={long ? 'xl:max-w-[44vw]' : `xl:whitespace-nowrap ${title.length > 14 ? 'xl:text-[min(5.6vw,7rem)]' : ''}`} />
           {text.map((part) => (
             <p key={part} className="mt-4 text-body text-white/85 xl:max-w-[52ch]">
               <Rich text={part} />
