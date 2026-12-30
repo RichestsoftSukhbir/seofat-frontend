@@ -16,6 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const tones = ['bg-white/12', 'bg-sky/25', 'bg-lime text-ink'];
 const panel = 'rounded-[1em] bg-white/[0.055] p-[1em]';
+const table = 'grid grid-cols-[minmax(0,1.6fr)_minmax(0,1.08fr)_minmax(0,1.15fr)_minmax(0,0.68fr)] gap-x-[0.5em] lg:grid-cols-[1.5fr_1.1fr_1.1fr_0.75fr] lg:gap-x-[1em]';
 /** Last week on the chart and number of leads in the list, step by step. */
 const lastWeek = [2, 4, 6, 7];
 const arrived = [4, 5, 6, 6];
@@ -129,7 +130,7 @@ export function Board({ first, second, rows, stages, columns, views, action }: O
 
               {/* The newest lead is on top; older ones are further on their way. */}
               <div className={`${panel} max-lg:[@media(max-height:50rem)]:hidden lg:col-span-2`}>
-                <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1.08fr)_minmax(0,1.15fr)_minmax(0,0.68fr)] gap-x-[0.5em] lg:grid-cols-[1.5fr_1.1fr_1.1fr_0.75fr] lg:gap-x-[1em] pb-[0.5em] text-white/65">
+                <div className={`${table} pb-[0.5em] text-white/65`}>
                   {columns.map((column) => (
                     <span key={column}>{column}</span>
                   ))}
@@ -140,7 +141,7 @@ export function Board({ first, second, rows, stages, columns, views, action }: O
                       .map(([name, source], index) => {
                         const stage = Math.max(0, Math.min(2, Math.floor((count - 1 - index + step) / 2)));
                         return (
-                          <div key={name} className="grid h-[2.6em] grid-cols-[1.5fr_1.1fr_1.1fr_0.75fr] items-center gap-x-[0.7em] lg:grid-cols-[1.5fr_1.1fr_1.1fr_0.75fr] lg:gap-x-[1em] border-t border-white/8">
+                          <div key={name} className={`${table} h-[2.6em] items-center border-t border-white/8`}>
                             <strong className="truncate text-[0.94em] font-semibold lg:text-[1em]">{name}</strong>
                             <span className="truncate text-white/80">{source}</span>
                             <span className={`w-fit rounded-full px-[0.6em] py-[0.2em] text-[0.88em] lg:px-[0.8em] lg:text-[0.92em] font-semibold whitespace-nowrap transition-colors duration-500 ${tones[stage]}`}>{stages[stage]}</span>
