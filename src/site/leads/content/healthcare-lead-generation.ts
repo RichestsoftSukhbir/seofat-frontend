@@ -55,7 +55,11 @@ export default {
         ['Medical equipment', 'LinkedIn'],
         ['Telehealth', 'Paid search'],
       ],
-      views: ['Specialties', 'Locations', 'Channels'],
+      views: [
+        { name: 'Specialties', by: 'kinds' },
+        { name: 'Locations', by: 'places' },
+        { name: 'Channels', by: 'sources' },
+      ],
     },
     {
       type: 'sides',

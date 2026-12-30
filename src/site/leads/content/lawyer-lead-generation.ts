@@ -64,7 +64,11 @@ export default {
         ['Criminal defense', 'Search'],
         ['Corporate law', 'Social media'],
       ],
-      views: ['Practice area', 'Campaign', 'Locations'],
+      views: [
+        { name: 'Practice area', by: 'kinds' },
+        { name: 'Campaign', by: 'sources' },
+        { name: 'Locations', by: 'places' },
+      ],
       action: { label: 'Access Your Live Dashboard Now', href: '/contact-us/' },
     },
     {

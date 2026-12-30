@@ -44,7 +44,11 @@ export default {
         ['Free trial', 'LinkedIn'],
         ['Demo request', 'Google'],
       ],
-      views: ['Cost', 'Volume', 'Quality'],
+      views: [
+        { name: 'Cost', by: 'source-cost' },
+        { name: 'Volume', by: 'sources' },
+        { name: 'Quality', by: 'source-quality' },
+      ],
     },
     {
       type: 'statement',

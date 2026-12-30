@@ -49,7 +49,11 @@ export default {
         ['Commercial lead', 'Campaign'],
         ['Relocation', 'Local search'],
       ],
-      views: ['Source', 'Quality', 'CRM'],
+      views: [
+        { name: 'Source', by: 'sources' },
+        { name: 'Quality', by: 'kind-quality' },
+        { name: 'CRM', by: 'done' },
+      ],
     },
     {
       type: 'statement',

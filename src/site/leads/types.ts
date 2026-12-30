@@ -1,24 +1,28 @@
 import type { Clean } from '@/site/clean/types';
 import type { Question } from '@/site/content/faq';
+import type { Compare } from './parts/sample-leads';
 
 /** Words between *stars* in a title are lime. Texts can hold links: [words](/address/). */
 export type Item = { title: string; text: string };
 export type Action = { label: string; href: string };
 export type Plan = { name: string; for?: string; label?: string; image?: string; points: string[]; action: Action };
 
+/** A tab of the dashboard. */
+type View = { name: string; by: Compare };
+
 /**
  * The sections a lead generation page can use, in any order. The story of these pages: out of a crowd of strangers, one person comes to your door.
- * Every page has its own world. Use only words of the page itself: no invented numbers, also not in the dashboard.
+ * Every page has its own world. Use only words of the page itself: no invented numbers. Only the dashboard has some, marked as sample data (parts/sample-leads.ts).
  */
 export type Section =
   | Clean
   /** Three numbers on the peaks of a heartbeat. */
   | { type: 'pulse'; items: { value: string; label: string }[] }
   /**
-   * The lead dashboard. It turns towards you while leads come in; every lead goes through `stages`. Then it shows its second page.
-   * `rows`: what the lead is about and where it came from. `views`: what can be compared.
+   * The lead dashboard with charts. While you scroll, weeks go by and every lead goes through `stages`; then its tabs compare the leads.
+   * `rows`: six leads, what they are about and where they came from. `views`: the tabs and what each one compares.
    */
-  | { type: 'board'; first: Item; second?: Item; rows: [name: string, source: string][]; stages: [string, string, string]; columns: [string, string, string, string]; views: [string, string, string]; action?: Action }
+  | { type: 'board'; first: Item; second?: Item; rows: [name: string, source: string][]; stages: [string, string, string]; columns: [string, string, string, string]; views: [View, View, View]; action?: Action }
   /** Logos. `dark` for white logos, `light` for colored ones. */
   | { type: 'logos'; tone: 'dark' | 'light'; title: string; text?: string; logos: { name: string; image: string }[] }
   /** Two kinds of customers as two photos. The one that is told about gets wide, the other one thin. */
