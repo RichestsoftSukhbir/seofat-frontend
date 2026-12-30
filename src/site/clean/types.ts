@@ -13,7 +13,7 @@ export type OpeningShape = 'circle' | 'door' | 'phone' | 'tape' | 'binoculars' |
  */
 export type Clean =
   /** First screen: a big headline (`title`, lime), the words before and after it (`before`, `more`, white) and one photo over the whole screen. The hero is never held, and its photo always stays whole and straight. */
-  | { type: 'hero'; before?: string[]; title: string[]; more: string[]; image: string; color: string; action: Action; middle?: number }
+  | { type: 'hero'; before?: string[]; title: string[]; more: string[]; image: string; color: string; action: Action; middle?: number; /** The subject stands on the lower edge of the photo: only a thin fade there. */ low?: boolean }
   /** What the page is about: a title and texts that light up while they are read. */
   | { type: 'statement'; title: string; texts: string[]; points?: string[]; color: string; action?: Action }
   /** One half is a picture that stays, the other half calm white cards. `parts`: a card with several short texts under a label. */

@@ -5,6 +5,7 @@ import { Hero } from '@/site/sections/hero/Hero';
 import { Industries } from '@/site/sections/industries/Industries';
 import { Journey } from '@/site/sections/journey/Journey';
 import { LookCloser } from '@/site/sections/look-closer/LookCloser';
+import { Markets } from '@/site/sections/markets/Markets';
 import { PageOne } from '@/site/sections/page-one/PageOne';
 import { Reviews } from '@/site/sections/reviews/Reviews';
 import { Rules } from '@/site/sections/rules/Rules';
@@ -20,6 +21,7 @@ export default function Home() {
     <main>
       <Hero />
       <Services />
+      <Markets />
       <LookCloser />
       <Stats />
       <Cases />

@@ -16,3 +16,6 @@ export const reviews = {
     { quote: '“SEOFAT transformed our traffic in 3 months — discreet, professional, and results-driven.”', name: 'Alex R., Founder', role: 'Premium Cam Platform', image: '/assets/images/reviews/cam-lens.avif', confirmed: false },
   ] satisfies (Review & { confirmed: boolean })[],
 };
+
+/** Reviews that are not confirmed yet can only be seen where the previews are switched on, never on the live website. Only for the server. */
+export const shownReviews = (): Review[] => reviews.items.filter(({ confirmed }) => confirmed || process.env.ENABLE_PREVIEW === 'true');

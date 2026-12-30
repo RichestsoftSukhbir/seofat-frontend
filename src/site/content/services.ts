@@ -1,3 +1,5 @@
+export type ServicesContent = { title: string[]; lead: string; list: Service[] };
+
 export type Service = {
   name: string;
   line: string;
@@ -27,7 +29,7 @@ export const services = {
   list: [
     { name: 'AI SEO', line: 'People now ask ChatGPT, Gemini and Google’s AI Overviews who to choose. We structure your content, your facts and your mentions so AI search engines can understand your brand and have good reasons to name it.', href: '/ai-seo-agency/', image: photo('ai-seo') },
     { name: 'Marketing automation', line: 'An inquiry that waits too long goes cold. We set up email flows, lead scoring and reminders that answer on time, so your team talks to people while they are still interested.', href: '/marketing-automation-agency/', image: photo('marketing-automation') },
-    { name: 'Lead generation', line: 'Visitors are nice, inquiries pay the bills. We bring people who are ready to talk to clear landing pages with short forms and visible phone numbers, and track which searches turn into real conversations.', href: '/lead-generation-packages/', image: photo('lead-generation') },
+    { name: 'Lead generation', line: 'Visitors are nice, inquiries pay the bills. We bring people who are ready to talk to clear landing pages with short forms and visible phone numbers, and track which searches turn into real conversations.', href: '/lead-generation-services/', image: photo('lead-generation') },
     { name: 'Casino SEO', line: 'Most ad platforms limit gambling, so search has to carry the weight. We help licensed operators with game and review pages, clear license details and a fast site, for the markets they are allowed to serve.', href: '/seo-for-casino/', image: photo('casino-seo') },
     { name: 'Adult SEO', line: 'Adult brands are shut out of most ads and many link sources. We work on what is left, and it is plenty: structure, categories, discreet content and mentions on sites that welcome your industry.', href: '/adult-seo-services-agency/', image: photo('adult-seo') },
     { name: 'Local SEO', line: 'When someone nearby is ready to call, the map comes first. We look after your Google Business Profile, local pages, reviews and listings, so you can be found in the places you actually serve.', href: '/local-seo-services/', image: photo('local-seo') },

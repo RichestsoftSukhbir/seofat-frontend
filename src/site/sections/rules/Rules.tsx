@@ -4,7 +4,7 @@ import { useSectionMotion } from '@/site/ui/useSectionMotion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useRef } from 'react';
-import { rules } from '@/site/content/rules';
+import { type RulesContent, rules as homeRules } from '@/site/content/rules';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 const heights = ['lg:h-[11vw]', 'lg:h-[17vw]', 'lg:h-[34vw]'];
 
 /** Three cards from thin to fat. The photos grow up from their lower edge, and what we leave out is crossed out. */
-export function Rules() {
+export function Rules({ rules = homeRules }: { rules?: RulesContent }) {
   const root = useRef<HTMLElement>(null);
 
   useSectionMotion(

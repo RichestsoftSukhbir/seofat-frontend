@@ -1,5 +1,9 @@
 import type { Clean } from '@/site/clean/types';
 import type { Question } from '@/site/content/faq';
+import type { IndustriesContent } from '@/site/content/industries';
+import type { JourneyContent } from '@/site/content/journey';
+import type { RulesContent } from '@/site/content/rules';
+import type { ServicesContent } from '@/site/content/services';
 import type { Compare } from './parts/sample-leads';
 
 /** Words between *stars* in a title are lime. Texts can hold links: [words](/address/). */
@@ -35,6 +39,15 @@ export type Section =
   | { type: 'plans'; title: string; text?: string; plans: Plan[]; capsules?: boolean; object?: string }
   /** Reasons, seen through a microscope: the round picture changes with the reason. 3 to 6. */
   | { type: 'scope'; title: string; text: string; items: (Item & { image: string })[]; action?: Action }
+  /** Lead scoring: an example lead collects the points of its signals (5, 100 together), the card gets warmer. `names`: cold, warm and hot. */
+  | { type: 'score'; title: string; text: string; items: Item[]; card: string; signals: [name: string, points: number][]; names: [string, string, string] }
+  /** A table: us and two other ways. Every row: the topic, then one answer for each way. */
+  | { type: 'compare'; title: string; text: string; ways: [string, string, string]; rows: [topic: string, us: string, second: string, third: string][] }
+  /** Sections of the homepage with other content. */
+  | ({ type: 'services' } & ServicesContent)
+  | ({ type: 'journey' } & JourneyContent)
+  | ({ type: 'industries' } & IndustriesContent)
+  | ({ type: 'rules' } & RulesContent)
   | { type: 'faq'; title: string; questions: Question[] }
   /** The contact form. */
   | { type: 'contact'; title: string; texts: string[]; button?: string };

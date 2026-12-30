@@ -4,7 +4,7 @@ import { useSectionMotion } from '@/site/ui/useSectionMotion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useRef, useState } from 'react';
-import { industries } from '@/site/content/industries';
+import { type IndustriesContent, industries as homeIndustries } from '@/site/content/industries';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
 import { Cube } from './Cube';
 import { IndustryCard } from './IndustryCard';
@@ -21,7 +21,7 @@ const STEP = 90;
  * new side between two cards. Phones and tablets: one compact block, the cards pass from left to right by themselves and the cube
  * rolls with them (roll.ts). With reduced motion there is no cube, the photos are in the cards, and phones swipe through them.
  */
-export function Industries() {
+export function Industries({ industries = homeIndustries }: { industries?: IndustriesContent }) {
   const root = useRef<HTMLElement>(null);
   const roll = useRef<Roll>(undefined);
   /** Which industry the cube shows. 2.5: halfway from the third to the fourth. */

@@ -1,15 +1,15 @@
-import { reviews } from '@/site/content/reviews';
+import { reviews, shownReviews } from '@/site/content/reviews';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
-import { ReviewFan } from '@/site/ui/ReviewFan';
+import { ReviewStack } from './ReviewStack';
 
-/** Client reviews. Reviews that are not confirmed yet can only be seen where the previews are switched on, never on the live website. */
+/** Client reviews on the homepage: a pile of cards that opens into a slider by itself when you arrive. */
 export function Reviews() {
-  const items = reviews.items.filter(({ confirmed }) => confirmed || process.env.ENABLE_PREVIEW === 'true');
+  const items = shownReviews();
   if (items.length < 5) return null;
   return (
-    <section className="overflow-hidden bg-ink px-5 py-20 text-white md:px-12 lg:py-28 short:pt-22 short:pb-12">
-      <RevealHeadline size="title" lines={reviews.title} className="mb-12 text-center lg:mb-14 short:mb-8 short:text-[min(5vw,9svh)]" />
-      <ReviewFan items={items} />
+    <section className="overflow-hidden bg-ink py-24 text-white lg:py-32">
+      <RevealHeadline size="title" lines={reviews.title} className="px-5 text-center md:px-12" />
+      <ReviewStack items={items} />
     </section>
   );
 }

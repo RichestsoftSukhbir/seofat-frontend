@@ -4,21 +4,20 @@ import { useSectionMotion } from '@/site/ui/useSectionMotion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { type CSSProperties, useRef, useState } from 'react';
-import { services } from '@/site/content/services';
+import { type ServicesContent, services as homeServices } from '@/site/content/services';
 import { scrollToY } from '@/site/layout/SmoothScroll';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
 import { ServiceCard } from './ServiceCard';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const { list } = services;
-
 /**
  * Computers and tablets: held on screen while the row moves sideways, one pixel per pixel scrolled, so the section is exactly as tall
  * as the row is long. Phones: the services stand in two rows that pass each other, which takes less than half the scrolling.
  * With reduced motion it is a normal grid.
  */
-export function Services() {
+export function Services({ services = homeServices }: { services?: ServicesContent }) {
+  const { list } = services;
   const root = useRef<HTMLElement>(null);
   /** Which photos are open. */
   const [open, setOpen] = useState<boolean[]>([]);

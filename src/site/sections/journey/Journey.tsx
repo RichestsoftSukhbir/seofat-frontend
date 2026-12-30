@@ -4,14 +4,14 @@ import { useSectionMotion } from '@/site/ui/useSectionMotion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useRef, useState } from 'react';
-import { journey } from '@/site/content/journey';
+import { type JourneyContent, journey as homeJourney } from '@/site/content/journey';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
 import { StepBar } from './StepBar';
 
 gsap.registerPlugin(ScrollTrigger);
 
 /** The way from search to sale in one block. One bar is always open, so the section keeps its height and the page never jumps. */
-export function Journey() {
+export function Journey({ journey = homeJourney }: { journey?: JourneyContent }) {
   const root = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(0);
 
@@ -40,7 +40,7 @@ export function Journey() {
       </div>
       <ol data-steps className="mt-12 grid gap-5 lg:mt-16 xl:gap-3">
         {journey.steps.map((step, index) => (
-          <StepBar key={step.title} step={step} index={index} open={open === index} onOpen={() => setOpen(index)} />
+          <StepBar key={step.title} step={step} index={index} indent={(index * 21) / (journey.steps.length - 1)} open={open === index} onOpen={() => setOpen(index)} />
         ))}
       </ol>
     </section>

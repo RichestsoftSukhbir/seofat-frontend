@@ -1,3 +1,5 @@
+export type JourneyContent = { title: string[]; lead: string; steps: Step[] };
+
 export type Step = {
   title: string;
   /** What the customer is doing at this moment. Stands beside the bar. */

@@ -33,7 +33,7 @@ export const footer = {
       title: 'SEOFAT',
       links: [
         ['AI SEO', '/ai-seo-agency/'],
-        ['Lead generation', '/lead-generation-packages/'],
+        ['Lead generation', '/lead-generation-services/'],
         ['About us', '/about-us/'],
         ['Contact', '/contact-us/'],
       ],

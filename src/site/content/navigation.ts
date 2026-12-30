@@ -81,6 +81,7 @@ export const navigation: NavGroup[] = [
     label: 'Lead Generation',
     card: { color: 'white', icon: 'magnet-01', line: 'Traffic is nice. Inquiries pay the bills.', button: 'Plan my leads' },
     links: [
+      ['Lead Generation Services', '/lead-generation-services/', 'Tell us your field. We find the people.', 'magnet-01'],
       ['Healthcare Lead Generation', '/healthcare-lead-generation/', 'Reach patients who are ready to book.', 'hospital-01'],
       ['Education Lead Generation', '/education-lead-generation/', 'Inquiries from students who mean it.', 'school'],
       ['Lawyer Lead Generation', '/lawyer-lead-generation/', 'Cases you want, not just calls.', 'legal-hammer'],

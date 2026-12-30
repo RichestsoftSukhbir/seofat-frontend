@@ -2,10 +2,11 @@
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useRef } from 'react';
 import { Button } from '@/site/ui/Button';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
 import { RollingNumber } from '@/site/ui/RollingNumber';
+import { useAutoSteps } from '@/site/ui/useAutoSteps';
 import { useSectionMotion } from '@/site/ui/useSectionMotion';
 import { compare, scores, weeks } from '../parts/sample-leads';
 import { stageColors, WeekChart } from '../parts/WeekChart';
@@ -22,36 +23,13 @@ const arrived = [4, 5, 6, 6];
 /** How long every step stays, in milliseconds: four times weeks of leads, then the three tabs. */
 const stay = [1700, 1700, 1700, 3200, 3200, 3200, 3600];
 
-const calm = '(prefers-reduced-motion: reduce)';
-const listen = (change: () => void) => {
-  const query = matchMedia(calm);
-  query.addEventListener('change', change);
-  return () => query.removeEventListener('change', change);
-};
-
 /**
  * The dashboard. It stands up when it comes on screen and then runs by itself: the numbers roll, the lines grow, leads come in and go through their stages, the tabs compare them. Then it starts again.
  * It waits while it is off screen or under the mouse; a click on a tab stops it. Phones show the lines first and the comparison after them.
  */
 export function Board({ first, second, rows, stages, columns, views, action }: Of<'board'>) {
   const root = useRef<HTMLDivElement>(null);
-  const still = useSyncExternalStore(listen, () => matchMedia(calm).matches, () => false);
-  const [active, setActive] = useState(0);
-  const [seen, setSeen] = useState(false);
-  const [held, setHeld] = useState(false);
-  const [stopped, setStopped] = useState(false);
-
-  useEffect(() => {
-    const watch = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting), { threshold: 0.35 });
-    watch.observe(root.current!);
-    return () => watch.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!seen || held || stopped || still) return;
-    const timer = setTimeout(() => setActive((active + 1) % stay.length), stay[active]);
-    return () => clearTimeout(timer);
-  }, [active, seen, held, stopped, still]);
+  const { active, still, choose, hold } = useAutoSteps(root, stay);
 
   const step = still ? 3 : Math.min(3, active);
   const comparing = active > 3;
@@ -83,10 +61,9 @@ export function Board({ first, second, rows, stages, columns, views, action }: O
       <div className="grid gap-8 px-5 py-16 md:px-12 lg:min-h-svh lg:grid-cols-[29vw_1fr] lg:content-center lg:gap-x-[3vw] lg:gap-y-[4.5svh] lg:pt-20 lg:pb-8">
           {words(first, second ? 'lg:self-end' : 'lg:self-center')}
 
-          <div ref={root} data-screen onPointerEnter={(event) => event.pointerType === 'mouse' && setHeld(true)} onPointerLeave={() => setHeld(false)} role="group" aria-label="Dashboard with sample data" className={`rounded-2xl bg-[#0b0f18] text-[clamp(0.6875rem,2.85vw,1.05rem)] shadow-[0_3rem_6rem_rgb(0_0_0/0.55)] ring-1 ring-white/18 will-change-transform lg:rounded-3xl lg:text-[min(1.08vw,1.92svh)] ${second ? 'lg:col-start-2 lg:row-span-2 lg:row-start-1' : ''}`}>
+          <div ref={root} data-screen {...hold} role="group" className={`rounded-2xl bg-[#0b0f18] text-[clamp(0.6875rem,2.85vw,1.05rem)] shadow-[0_3rem_6rem_rgb(0_0_0/0.55)] ring-1 ring-white/18 will-change-transform lg:rounded-3xl lg:text-[min(1.08vw,1.92svh)] ${second ? 'lg:col-start-2 lg:row-span-2 lg:row-start-1' : ''}`}>
             <div className="flex items-center gap-[0.6em] border-b border-white/10 px-[1.3em] py-[0.8em]">
               <img src="/assets/images/seo-fat.svg" alt="" className="h-[1.25em]" />
-              <span className="ml-auto text-[0.9em] text-white/65">Sample data</span>
             </div>
 
             <div className="grid gap-[0.7em] p-[0.9em] lg:grid-cols-[1.3fr_1fr]">
@@ -118,10 +95,7 @@ export function Board({ first, second, rows, stages, columns, views, action }: O
                 <div className={`${panel} flex h-[15em] flex-col transition-[opacity,visibility] duration-500 motion-safe:max-lg:col-start-1 motion-safe:max-lg:row-start-1 ${comparing ? '' : 'motion-safe:max-lg:invisible motion-safe:max-lg:opacity-0'}`}>
                   <div className="grid grid-cols-3 rounded-full bg-black/35 p-[0.2em]">
                     {views.map(({ name }, index) => (
-                      <button key={name} type="button" aria-pressed={view === index} onClick={() => {
-                          setStopped(true);
-                          setActive(4 + index);
-                        }} className={`min-h-6 cursor-pointer rounded-full px-[0.3em] py-[0.35em] text-[0.92em] font-semibold whitespace-nowrap transition-colors duration-300 ${view === index ? 'bg-lime text-ink' : 'text-white/75 hover:text-white'}`}>
+                      <button key={name} type="button" aria-pressed={view === index} onClick={() => choose(4 + index)} className={`min-h-6 cursor-pointer rounded-full px-[0.3em] py-[0.35em] text-[0.92em] font-semibold whitespace-nowrap transition-colors duration-300 ${view === index ? 'bg-lime text-ink' : 'text-white/75 hover:text-white'}`}>
                         {name}
                       </button>
                     ))}

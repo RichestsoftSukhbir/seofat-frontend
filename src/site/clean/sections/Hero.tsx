@@ -10,7 +10,7 @@ import type { CleanOf } from '../types';
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /** The first screen: one photo, one headline, one button. Nothing is held: the page scrolls on at once. The photo stays whole, follows a little slower than the words and flows into the color of the next section. */
-export function Hero({ before, title, more, image, color, action, middle = 0.8 }: CleanOf<'hero'>) {
+export function Hero({ before, title, more, image, color, action, middle = 0.8, low }: CleanOf<'hero'>) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -36,7 +36,7 @@ export function Hero({ before, title, more, image, color, action, middle = 0.8 }
             </picture>
           </div>
         </div>
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-px -z-10 h-[16%] lg:h-[26%]" style={{ background: `linear-gradient(transparent, ${color})` }} />
+        <div aria-hidden className={`pointer-events-none absolute inset-x-0 -bottom-px -z-10 ${low ? 'h-[7%]' : 'h-[16%] lg:h-[26%]'}`} style={{ background: `linear-gradient(transparent, ${color})` }} />
         <div className="flex h-full flex-col items-start px-5 pt-24 md:px-12 lg:justify-center lg:pt-20">
           <h1 className="rise font-display uppercase">
             {before?.map((line) => (

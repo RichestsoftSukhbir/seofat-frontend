@@ -3,10 +3,10 @@ import type { Step } from '@/site/content/journey';
 
 const ease = 'duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none';
 
-type Props = { step: Step; index: number; open: boolean; onOpen: () => void };
+type Props = { step: Step; index: number; /** How far the bar stands in, in % of the screen width. */ indent: number; open: boolean; onOpen: () => void };
 
 /** One step: a thin bar that grows when it is opened. On large screens the text has the left side and the photo the right. The photo keeps its full size, so nothing is stretched while the bar grows. */
-export function StepBar({ step, index, open, onOpen }: Props) {
+export function StepBar({ step, index, indent, open, onOpen }: Props) {
   const { title, customer, text, work, image, focus } = step;
   const id = `journey-step-${index}`;
   return (
@@ -14,7 +14,7 @@ export function StepBar({ step, index, open, onOpen }: Props) {
       <p className="mb-2 text-body text-white/70 xl:mb-0 xl:flex xl:h-(--thin) xl:w-[10vw] xl:shrink-0 xl:items-center xl:text-lead">{customer}</p>
 
       {/* Runs from the customer to the bar and gets longer with every step. */}
-      <span aria-hidden className="hidden h-(--thin) shrink-0 items-center xl:flex" style={{ width: `${index * 7}vw` }}>
+      <span aria-hidden className="hidden h-(--thin) shrink-0 items-center xl:flex" style={{ width: `${indent}vw` }}>
         <span data-line className={`block h-px w-full origin-left transition-colors ${open ? 'bg-lime' : 'bg-white/20'} ${ease}`} />
       </span>
 
