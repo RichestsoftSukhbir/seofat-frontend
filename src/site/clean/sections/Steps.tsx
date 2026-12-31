@@ -49,7 +49,7 @@ export function Steps({ title, text, image, items, end }: CleanOf<'steps'>) {
         <ol className="mt-9 grid gap-(--gap) [--gap:2.25rem] [--point:3.25rem] lg:mt-14 lg:[--gap:3.5rem] lg:[--point:min(5vw,10svh)]">
           {items.map((item, index) => (
             <li key={item.title} data-step className="relative isolate grid grid-cols-[auto_1fr] gap-x-5 lg:gap-x-9">
-              <DropPoint number={index + 1} on={reached > index} next={reached > index + 1} last={index === items.length - 1} />
+              <DropPoint number={index + 1} reached={reached} last={index === items.length - 1} />
               <div data-words className="pt-2 lg:pt-3">
                 <h3 className="text-[1.375rem] leading-tight font-bold lg:text-[clamp(1.5rem,1.9vw,2.4rem)]">{item.title}</h3>
                 <p className="mt-2 leading-normal text-white/85 lg:text-body">{item.text}</p>
