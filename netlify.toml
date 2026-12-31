@@ -6,6 +6,6 @@
 [build.environment]
   NODE_VERSION = "24"
   WORDPRESS_URL = "https://seofat.com"
-  SITE_URL = "https://seofat.com"
+  SITE_URL = "https://www.seofat.com"
   ENABLE_ANALYTICS = "false"
   ENABLE_PREVIEW = "true"
