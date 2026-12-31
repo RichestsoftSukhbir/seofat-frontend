@@ -122,7 +122,7 @@ export function Plans({ title, text, plans, capsules: fly, object }: Of<'plans'>
                   </li>
                 ))}
               </ul>
-              <Button href={plan.action.href} tone="lime" className="mt-auto self-start">
+              <Button href={plan.action.href} tone="lime" className="mt-auto max-w-full self-start text-center whitespace-normal! py-3">
                 {plan.action.label}
               </Button>
             </div>

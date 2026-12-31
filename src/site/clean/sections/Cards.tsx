@@ -30,7 +30,7 @@ export function Cards({ title, text, items }: CleanOf<'cards'>) {
     <section ref={root} className="overflow-clip bg-ink px-3 py-16 text-white md:px-12 lg:py-24">
       <div className="px-2 md:px-0 lg:grid lg:grid-cols-[1.7fr_1fr] lg:items-end lg:gap-[5vw]">
         <RevealHeadline size="title" lines={[title]} className="text-balance max-md:text-[clamp(2.4rem,10.6vw,4rem)] lg:text-[clamp(3rem,5.2vw,6.5rem)]" />
-        <p className="mt-4 text-white/80 lg:text-body">{text}</p>
+        {text && <p className="mt-4 text-white/80 lg:text-body">{text}</p>}
       </div>
       <ul className="mt-9 grid gap-3 max-sm:-mx-3 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-3 max-sm:[scrollbar-width:none] max-sm:*:w-[82%] max-sm:*:shrink-0 max-sm:*:snap-center sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-5">
         {items.map((item) => (

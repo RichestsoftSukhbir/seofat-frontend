@@ -47,9 +47,9 @@ export function Around({ title, text, image, items, end, action }: CleanOf<'arou
     <section ref={root} className="overflow-clip bg-ink px-5 py-16 text-white md:px-12 lg:py-20">
       <div className="mx-auto text-center">
         <RevealHeadline size="title" lines={[title]} className="text-balance max-md:text-[clamp(2.4rem,10.6vw,4rem)] lg:text-[clamp(2.75rem,4.6vw,6rem)]" />
-        <p className="mx-auto mt-3 max-w-[78ch] text-white/80 lg:text-body">
+        {text && (<p className="mx-auto mt-3 max-w-[78ch] text-white/80 lg:text-body">
           <Rich text={text} />
-        </p>
+        </p>)}
       </div>
       <div data-stage className="mt-6 grid gap-y-5 lg:mt-8 lg:grid-cols-[1fr_minmax(0,30vw)_1fr] lg:items-center lg:gap-[3vw]">
         {side(0, half)}

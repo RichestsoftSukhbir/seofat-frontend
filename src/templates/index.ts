@@ -66,6 +66,7 @@ export const templates: Record<string, Template> = {
   'casino/online-casino-marketing-companies-usa': casino('Online casino marketing companies', () => import('@/site/casino/content/online-casino-marketing-companies-usa')),
   'casino/casino-seo-services-in-fujairah': casino('Casino SEO in Fujairah', () => import('@/site/casino/content/casino-seo-services-in-fujairah')),
   'casino/casino-seo-agency-in-ukraine': casino('Casino SEO in Ukraine', () => import('@/site/casino/content/casino-seo-agency-in-ukraine')),
+  'adult/seo-guide-for-adult-website': adult('Adult SEO guide', () => import('@/site/adult/content/seo-guide-for-adult-website')),
   'leads/lead-generation-services': leads('Lead generation services', () => import('@/site/leads/content/lead-generation-services')),
   'leads/healthcare-lead-generation': leads('Healthcare lead generation', () => import('@/site/leads/content/healthcare-lead-generation')),
   'leads/education-lead-generation': leads('Education lead generation', () => import('@/site/leads/content/education-lead-generation')),

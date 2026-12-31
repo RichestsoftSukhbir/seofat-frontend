@@ -34,7 +34,7 @@ export const guides: [label: string, href: string, place?: [number, number]][] =
   ['Adult SEO Company in Chicago, IL', '/adult-seo-company-chicago-il/', [41.9, -87.6]],
   ['Start Your Adult Business in Texas', '/start-adult-business-in-texas/', [31, -99]],
   ['How to Start Adult Business in Germany?', '/start-adult-business-germany/', [51, 10]],
-  ['Top 13+ Adult Marketing Agencies in 2026', '/adult-seo-marketing-agencies/'],
+  ['Top 10 Adult SEO Marketing Companies to Hire in 2027', '/adult-seo-marketing-companies/'],
   ['Maximizing Adult Website Traffic with Smart AI SEO', '/ai-seo-for-adult-sites/'],
   ['Adult SEO Agency in San Antonio: Grow Your Adult Business with Confidence', '/adult-seo-agency-san-antonio/', [29.4, -98.5]],
   ['9 Best Adult SEO Strategies to Drive Traffic And Revenue', '/best-adult-seo-strategies/'],

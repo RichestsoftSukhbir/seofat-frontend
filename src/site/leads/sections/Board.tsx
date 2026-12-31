@@ -49,10 +49,19 @@ export function Board({ first, second, rows, stages, columns, views, action }: O
     { scope: root },
   );
 
-  const words = ({ title, text }: { title: string; text: string }, place: string) => (
+  const words = ({ title, text, points }: { title: string; text: string; points?: string[] }, place: string) => (
     <div className={place}>
       <RevealHeadline size="heading" lines={[title]} className={`text-balance max-lg:text-[clamp(1.9rem,8vw,3.5rem)] ${second ? 'lg:text-[min(2.7vw,5.8svh)]' : 'lg:text-[min(3.5vw,7.6svh)]'}`} />
       <p className="mt-3 leading-normal text-white/85 max-md:text-[0.95rem] max-md:leading-snug lg:text-[min(1.15vw,2.35svh)]">{text}</p>
+      {points && (
+        <ul className="mt-3 grid gap-1.5 leading-snug text-white/85 max-md:text-[0.95rem] lg:text-[min(1.1vw,2.2svh)]">
+          {points.map((point) => (
+            <li key={point} className="relative pl-5 before:absolute before:top-[0.45em] before:left-0 before:size-2 before:rounded-full before:bg-lime">
+              {point}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
   return (

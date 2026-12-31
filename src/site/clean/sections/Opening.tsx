@@ -64,7 +64,8 @@ export function Opening({ shape, image, color, base, accent, light, title, text,
   return (
     <section ref={root} data-opening style={{ '--wall': color, '--base': base, '--accent': accent } as CSSProperties} className={`bg-(--wall) lg:bg-(--base) lg:motion-safe:h-[260svh] ${light ? 'text-ink' : 'text-white'}`}>
       <div className="relative isolate overflow-clip px-5 pt-16 pb-14 md:px-12 lg:flex lg:h-svh lg:min-h-[40rem] lg:flex-col lg:justify-center lg:pt-22 lg:pb-6 lg:motion-safe:sticky lg:motion-safe:top-0">
-        <div data-title className={title.length > 50 ? 'lg:max-w-[59vw]' : 'lg:max-w-[50vw]'}>
+        {/* Six points with a closing line need the height: the title stays on one line there. */}
+        <div data-title className={long && end ? '' : title.length > 50 ? 'lg:max-w-[59vw]' : 'lg:max-w-[50vw]'}>
           <RevealHeadline size="heading" accent="text-(--accent)" lines={[title]} className="text-balance max-lg:text-[clamp(2.4rem,10.6vw,5rem)] lg:text-[min(4.1vw,8svh)]" />
           {text && <p className="mt-3 max-w-[62ch] text-base font-medium lg:text-lead short:text-base">{text}</p>}
         </div>
@@ -92,16 +93,16 @@ export function Opening({ shape, image, color, base, accent, light, title, text,
               </li>
             );
           })}
-          {long && action && (
+          {long && action && !end && (
             <li data-point className="self-center">
               <Button href={action.href} tone={light ? 'ink' : 'lime'}>{action.label}</Button>
             </li>
           )}
         </ol>
         {(end || (!long && action)) && (
-          <div data-point className="mt-5 lg:mt-[min(1.4rem,2svh)] lg:max-w-[47vw]">
-            {end && <p className="text-lead font-semibold short:text-base">{end}</p>}
-            {action && <Button href={action.href} tone={light ? 'ink' : 'lime'} className="mt-4">{action.label}</Button>}
+          <div data-point className={`mt-5 lg:mt-[min(1.4rem,2svh)] lg:flex lg:flex-row-reverse lg:items-center lg:justify-end lg:gap-6 ${action ? 'lg:max-w-[60vw]' : 'lg:max-w-[47vw]'}`}>
+            {end && <p className="text-lead font-semibold short:text-[0.9375rem] short:leading-snug">{end}</p>}
+            {action && <Button href={action.href} tone={light ? 'ink' : 'lime'} className="mt-4 lg:mt-0 lg:shrink-0">{action.label}</Button>}
           </div>
         )}
       </div>

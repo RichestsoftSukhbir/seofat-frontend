@@ -30,7 +30,7 @@ export function Names({ title, text, items, end, action }: CleanOf<'names'>) {
                 {item.name}
               </button>
               {item.text && (
-                <p className={`grid overflow-hidden text-white/90 transition-[max-height,opacity] duration-500 lg:text-lead ${index === active ? 'max-h-24 opacity-100' : 'motion-safe:max-h-0 motion-safe:opacity-0'}`}>
+                <p className={`grid overflow-hidden text-white/90 transition-[max-height,opacity] duration-500 lg:max-w-[42vw] lg:text-[min(1.3vw,2.6svh)] lg:leading-snug max-lg:text-[0.95rem] max-lg:leading-snug ${index === active ? 'max-h-44 opacity-100' : 'motion-safe:max-h-0 motion-safe:opacity-0'}`}>
                   <span className="pb-2 lg:pl-[1.5vw]">{item.text}</span>
                 </p>
               )}

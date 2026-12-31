@@ -8,7 +8,7 @@ import { useSteps } from '@/site/ui/useSteps';
 import type { Of } from '../types';
 
 /** Two photos side by side (on phones below each other). The one that is told about grows from thin to fat and shows its text. */
-export function Sides({ title, items, end, action }: Of<'sides'>) {
+export function Sides({ title, text, items, end, action }: Of<'sides'>) {
   const root = useRef<HTMLDivElement>(null);
   const { active, go } = useSteps(root, items.length);
 
@@ -17,6 +17,7 @@ export function Sides({ title, items, end, action }: Of<'sides'>) {
       <div ref={root} className="motion-safe:h-[250svh]">
         <div className="flex flex-col px-3 pt-20 pb-12 motion-safe:sticky motion-safe:top-0 motion-safe:h-svh md:px-12 lg:pt-22 lg:pb-8">
           <RevealHeadline size="heading" lines={[title]} className="shrink-0 px-2 text-balance max-lg:text-[clamp(2rem,8.8vw,3.75rem)] md:px-0 lg:text-[min(4.6vw,10svh)]" />
+          {text && <p className="mt-3 max-w-[88ch] shrink-0 px-2 leading-snug text-white/85 md:px-0 lg:text-[min(1.25vw,2.6svh)]">{text}</p>}
           <div className="mt-5 flex min-h-0 flex-1 flex-col gap-3 lg:mt-7 lg:flex-row lg:gap-4">
             {items.map((item, index) => {
               const open = index === active;
@@ -38,7 +39,7 @@ export function Sides({ title, items, end, action }: Of<'sides'>) {
                   </div>
                   <button type="button" onClick={() => go(index)} tabIndex={open ? -1 : 0} className={`absolute inset-0 flex items-center px-5 text-left font-display text-2xl uppercase transition-opacity duration-300 motion-reduce:hidden lg:items-end lg:justify-center lg:px-0 lg:pb-8 ${open ? 'pointer-events-none opacity-0' : 'delay-300'}`}>
                     <span className="whitespace-nowrap lg:rotate-180 lg:text-4xl lg:[writing-mode:vertical-rl]">
-                      {item.title}
+                      {item.short ?? item.title}
                     </span>
                   </button>
                 </article>

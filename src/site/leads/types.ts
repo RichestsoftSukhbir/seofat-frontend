@@ -25,11 +25,11 @@ export type Section =
    * The lead dashboard with charts. It runs by itself: weeks go by and every lead goes through `stages`; then its tabs compare the leads.
    * `rows`: six leads, what they are about and where they came from. `views`: the tabs and what each one compares.
    */
-  | { type: 'board'; first: Item; second?: Item; rows: [name: string, source: string][]; stages: [string, string, string]; columns: [string, string, string, string]; views: [View, View, View]; action?: Action }
+  | { type: 'board'; first: Item; second?: Item & { points?: string[] }; rows: [name: string, source: string][]; stages: [string, string, string]; columns: [string, string, string, string]; views: [View, View, View]; action?: Action }
   /** Logos. `dark` for white logos, `light` for colored ones. */
   | { type: 'logos'; tone: 'dark' | 'light'; title: string; text?: string; logos: { name: string; image: string }[] }
   /** Two kinds of customers as two photos. The one that is told about gets wide, the other one thin. */
-  | { type: 'sides'; title: string; items: (Item & { image: string })[]; end?: string; action?: Action }
+  | { type: 'sides'; title: string; text?: string; /** `short`: name on the narrow panel. */ items: (Item & { image: string; short?: string })[]; end?: string; action?: Action }
   /** The steps of a process as x-ray films that are pushed onto a light box. 4 to 6. */
   | { type: 'films'; title: string; text: string; items: (Item & { image: string })[] }
   /** Rules and privacy: panes of frosted glass in front of a photo. 4. */

@@ -25,9 +25,9 @@ export type Clean =
   /** A list of big names; the photo behind it changes with the name. Up to 8. */
   | { type: 'names'; title: string; text: string; items: { name: string; text?: string; image: string }[]; end?: string; action?: Action }
   /** One picture in the middle and the points on both sides. The picture has the background color of the page (#151923). Best with 6 or 8. */
-  | { type: 'around'; title: string; text: string; image: string; items: Item[]; end?: string; action?: Action }
+  | { type: 'around'; title: string; text?: string; image: string; items: Item[]; end?: string; action?: Action }
   /** Photo cards that tumble up into a grid. Best with 4 or 8. */
-  | { type: 'cards'; title: string; text: string; items: (Item & { image: string })[] }
+  | { type: 'cards'; title: string; text?: string; items: (Item & { image: string })[] }
   /** 5 or 6 reasons or steps on the empty wall of one picture, which opens from a small `shape` over the whole screen. `color`: the wall in the picture. `base`: the section before it opens. `light`: dark words. An item can be one sentence. */
   | { type: 'opening'; shape: OpeningShape; image: string; color: string; base: string; accent: string; light?: boolean; title: string; text?: string; items: (string | Item)[]; end?: string; action?: Action }
   /** What clients say, as a fan of cards. 5 or more look best. Only their own words. */

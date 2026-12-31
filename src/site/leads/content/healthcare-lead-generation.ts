@@ -1,30 +1,31 @@
 import type { LeadsContent } from '../types';
 
-/** seofat.com/healthcare-lead-generation/. A clinic at night: the lamps go on for the people who come. The words are those of the live page and must stay as they are. */
+/** seofat.com/healthcare-lead-generation/. A clinic at night: the lamps go on for the people who come. The words are those of the sheet (31 Dec 2026) and must stay as they are. */
 export default {
   sections: [
     {
       type: 'hero',
       title: ['Healthcare', 'Lead Generation'],
-      more: ['Services for Clinics,', 'Hospitals and Health Brands'],
+      more: ['Services for Clinics, Hospitals', 'and Healthcare Businesses'],
       image: '/assets/images/scenes/card-doctor.avif',
       color: '#013c4a',
-      action: { label: 'Buy Qualified Medical Leads Now', href: '/contact-us/' },
+      action: { label: 'Get a Free Healthcare Lead Generation Consultation', href: '/contact-us/' },
     },
     {
       type: 'statement',
       title: '',
       color: '#013c4a',
       texts: [
-        'Healthcare lead generation services connect clinics, hospitals, medical practices and healthcare businesses with people and organizations that are ready to engage.',
-        'SEOFAT generates patient inquiries for the specialties and locations you serve, and B2B healthcare leads for companies that sell to hospitals, clinics and practices.',
-        'Leads are sourced through policy-compliant channels, verified before delivery and sent exclusively to you by email or straight into your CRM. Healthcare lead generation packages start at just $799.',
+        'SEOFAT provides healthcare lead generation services that help clinics, hospitals, medical practices and healthcare businesses attract relevant patient inquiries and B2B prospects. We build targeted campaigns around your medical specialty, services, audience and location to connect your business with potential patients or healthcare decision-makers.',
+        'Our healthcare lead generation solutions combine search marketing, paid campaigns, landing pages, targeted outreach and lead verification. Leads can be delivered directly to your email or CRM, with tracking to help your team monitor campaign performance.',
+        'Healthcare lead generation packages start at $799.',
       ],
       points: [
-        'Exclusive Medical Leads Only',
-        'Privacy-First, HIPAA-Aware Process',
-        'Real-Time Delivery',
-        'Specialty and Location Targeting',
+        'Exclusive leads for your business',
+        'Specialty and location-based targeting',
+        'Lead verification and real-time delivery',
+        'Patient and B2B healthcare lead generation',
+        'Privacy-aware campaign processes',
       ],
     },
     {
@@ -37,10 +38,7 @@ export default {
     },
     {
       type: 'board',
-      first: {
-        title: 'See How Healthcare Leads Are *Tracked in Real Time*',
-        text: 'This short walkthrough of the SEOFAT dashboard shows how each healthcare lead is captured, verified and tracked, with its source campaign, status and quality in one place.',
-      },
+      first: { title: 'Track Your Healthcare Leads with *Live Insights*', text: "Monitor your healthcare lead generation campaigns through SEOFAT's Live Insights Dashboard. View lead sources, verification status, target specialties, locations and campaign activity in one place. The dashboard helps your team understand where inquiries come from, review lead quality and identify which campaigns need improvement. This makes it easier to track campaign performance and make informed marketing decisions." },
       second: {
         title: '*Live* Insights',
         text: "Every campaign in our healthcare lead generation services includes access to SEOFAT's Live Insights Dashboard. You can see each lead's source and verification status, compare specialties, locations and channels, and share results with practice managers or leadership, so you always know what your budget is producing.",
@@ -63,12 +61,30 @@ export default {
     },
     {
       type: 'sides',
-      title: '*Patient* Leads and *B2B* Healthcare Leads',
+      title: 'Healthcare Lead Generation for *Patient Acquisition* and *B2B Growth*',
+      text: 'SEOFAT supports two main types of healthcare lead generation: patient inquiries for healthcare providers and B2B prospects for companies selling products or services to the healthcare industry.',
       items: [
-        { title: 'Patient Leads', text: 'Patient lead generation is for providers: clinics, hospitals, dental and specialty practices, med spas and telehealth services. A patient lead is a person who asks for an appointment or for information about a treatment, usually through local search, paid search, landing pages or social ads. The cycle is short, so a fast response and an easy booking process matter most.', image: '/assets/images/leads/front-desk.avif' },
-        { title: 'B2B Healthcare Leads', text: 'B2B healthcare leads are for companies that sell to providers, such as medical equipment suppliers, health technology vendors, pharma services and healthcare staffing firms. Here the lead is a practice manager, administrator or department head, reached through targeted outreach, LinkedIn, content and paid search. Cycles are longer, so accurate targeting and steady follow-up count. In both cases, leads are exclusive to your business and are not resold to competitors.', image: '/assets/images/leads/supply-talk.avif' },
+        { title: 'Patient Lead Generation Services', short: 'Patient Leads', text: 'Patient lead generation helps clinics, hospitals, dental practices, specialty centers and telehealth providers connect with people interested in their services. Campaigns can use local search, paid advertising, optimized landing pages and social media to encourage appointment or treatment inquiries.', image: '/assets/images/leads/front-desk.avif' },
+        { title: 'B2B Healthcare Lead Generation Services', short: 'B2B Leads', text: 'B2B healthcare lead generation helps medical equipment suppliers, health technology companies, healthcare software providers and other healthcare businesses reach relevant organizations and decision-makers. Targeted research, professional outreach, LinkedIn campaigns and relevant landing pages can help generate business inquiries and sales opportunities.', image: '/assets/images/leads/supply-talk.avif' },
       ],
-      end: 'We support family medicine and multi-specialty clinics, dental practices, dermatology and aesthetics, plastic and cosmetic surgery, hospitals and specialty centers, and medical equipment and health technology providers. For long-term organic visibility alongside medical lead generation, see our [managed SEO services](/managed-seo-services/).',
+    },
+    {
+      type: 'statement',
+      title: 'Healthcare Industries We Support',
+      color: '#151923',
+      texts: [
+        'For long-term organic search visibility, explore our [managed SEO services](/managed-seo-services/).',
+        'Our healthcare lead generation campaigns can be tailored for:',
+      ],
+      points: [
+        'Hospitals and multi-specialty clinics',
+        'Dental and specialty medical practices',
+        'Dermatology and aesthetic clinics',
+        'Plastic and cosmetic surgery practices',
+        'Telehealth and healthcare service providers',
+        'Medical equipment and healthcare technology companies',
+        'Healthcare software and staffing businesses',
+      ],
       action: { label: 'Buy Quality Medical Leads from SEOFAT Today', href: '/contact-us/' },
     },
     {
@@ -86,13 +102,13 @@ export default {
     {
       type: 'films',
       title: 'Our Healthcare *Lead Generation* Process',
-      text: 'Our healthcare lead generation services follow five steps, from agreeing what a qualified lead looks like for your practice or business to refining targeting based on which leads become appointments or deals.',
+      text: 'Our healthcare lead generation process is designed to attract relevant prospects, verify inquiries and deliver leads to your team. Each campaign follows five steps:',
       items: [
-        { title: 'Understanding Business Goals', text: 'We define your services, specialties, locations, ideal patient or customer profile and how many leads your team can handle, then build a targeting plan around the areas you want to grow.', image: '/assets/images/leads/bone-compass.avif' },
-        { title: 'Lead Sourcing', text: "We generate inquiries through search, paid campaigns, landing pages and targeted outreach, following each ad platform's healthcare advertising policies.", image: '/assets/images/leads/bone-grip.avif' },
-        { title: 'Multi-Step Verification', text: 'Each lead is checked for accuracy, relevance and fit before delivery. Forms collect only the information needed to respond, and we work with your compliance team on the HIPAA or GDPR obligations that apply to you.', image: '/assets/images/leads/bone-lens.avif' },
-        { title: 'Deliver Quality Lead', text: 'Verified leads are sent to your inbox or synced to your CRM, so your front desk or sales team can follow up while interest is high.', image: '/assets/images/leads/bone-phone.avif' },
-        { title: 'Post-Delivery Assistance', text: 'We review which leads became appointments or opportunities and adjust targeting, landing pages and channels to improve lead quality over time.', image: '/assets/images/leads/bone-shake.avif' },
+        { title: 'Understand Your Business Goals', text: 'We learn about your healthcare services, specialties, target locations, ideal patient or buyer profile and lead requirements. This helps us build a campaign around your business objectives.', image: '/assets/images/leads/bone-compass.avif' },
+        { title: 'Identify and Source Relevant Leads', text: 'We use suitable channels such as search marketing, paid campaigns, landing pages and targeted B2B outreach to attract potential patients or healthcare decision-makers.', image: '/assets/images/leads/bone-grip.avif' },
+        { title: 'Multi-Step Lead Verification', text: 'Each lead is checked for contact accuracy, relevance and alignment with your targeting criteria before delivery. Forms collect only the information needed to respond, with applicable privacy and compliance requirements considered.', image: '/assets/images/leads/bone-lens.avif' },
+        { title: 'Delivering Qualified Leads', text: 'Verified leads are sent to your inbox or synced with your CRM, depending on the agreed setup. This helps your front desk or sales team follow up with prospects promptly.', image: '/assets/images/leads/bone-phone.avif' },
+        { title: 'Performance Monitoring and Optimization', text: 'We review lead quality, campaign sources and conversion feedback to identify opportunities to improve targeting, landing pages and campaign performance.', image: '/assets/images/leads/bone-shake.avif' },
       ],
     },
     {
@@ -160,25 +176,16 @@ export default {
     },
     {
       type: 'scope',
-      title: 'Why Choose SEOFAT as Your *Healthcare Lead Generation* Company',
-      text: 'SEOFAT focuses on verified, exclusive leads that match your specialty and location, a transparent dashboard and a process built around patient privacy, so the healthcare lead generation services you pay for produce inquiries that can become appointments or contracts.',
+      title: 'Why Choose SEOFAT for *Healthcare Lead Generation?*',
+      text: 'SEOFAT combines healthcare-focused targeting, lead verification and campaign tracking to help healthcare providers and businesses attract relevant inquiries. Our approach is built around your services, target audience, locations and lead requirements.',
       items: [
-        { title: 'Performance-Backed Leads', text: 'Every lead is tracked from source to outcome, and reporting focuses on the contacts that turn into appointments, contracts or revenue, not on raw volume.', image: '/assets/images/leads/visit-book.avif' },
-        { title: 'Smart Targeting', text: 'Campaigns target patients, providers or decision-makers by specialty, service, role and region, so your budget goes to people who match what you offer.', image: '/assets/images/leads/city-lights.avif' },
-        { title: 'End-to-End Support', text: 'We handle strategy, landing pages, campaign management, verification and delivery, and work with your team on follow-up and optimization.', image: '/assets/images/leads/night-team.avif' },
-        { title: 'Niche-Specific Expertise', text: 'Campaigns are planned for healthcare from the start, with ad-policy and privacy constraints built in and messaging tailored to hospitals, clinics and medical centers.', image: '/assets/images/leads/surgeon-mask.avif' },
+        { title: 'Targeted Healthcare Lead Generation', text: 'We tailor campaigns to your medical specialty, service area, ideal patient profile or B2B buyer criteria.', image: '/assets/images/leads/surgeon-mask.avif' },
+        { title: 'Verified and Exclusive Leads', text: 'Leads are checked against the agreed targeting and verification criteria before delivery. Your delivered leads are exclusive to your business and are not resold to competitors.', image: '/assets/images/leads/visit-book.avif' },
+        { title: 'Transparent Lead Tracking', text: 'Our Live Insights Dashboard helps you monitor lead sources, verification status and campaign activity.', image: '/assets/images/leads/city-lights.avif' },
+        { title: 'Patient and B2B Lead Generation', text: 'We support patient acquisition for healthcare providers as well as B2B lead generation for medical equipment, healthcare software and health technology businesses.', image: '/assets/images/industries/health-care.avif' },
+        { title: 'Campaign Support and Optimization', text: 'We review campaign performance and lead quality to identify improvements in targeting, landing pages and delivery.', image: '/assets/images/leads/night-team.avif' },
       ],
       action: { label: 'Invest & Get Qualified Leads Now', href: '/contact-us/' },
-    },
-    {
-      type: 'voices',
-      items: [
-        { quote: '“SEOFAT helped us connect with the right US-based patients and providers. Our appointments increased by 60% in just two months!”', name: 'Dr. Emily Johnson', role: 'Family Clinic, Texas' },
-        { quote: '“Finding decision-makers was a challenge until we partnered with SEOFAT. Their leads are verified, relevant, and highly effective. The results were immediate and measurable.”', name: 'Michael Davis', role: 'Medical Equipment Distributor, California' },
-        { quote: '“They provided leads very fast, and all were accurate and organic. SEOFAT’s team guided us every step of the way, helping us convert more patients faster.”', name: 'Sarah Thompson', role: 'Dental Practice, New York' },
-        { quote: '“Exclusive leads delivered on time, every time. Our US clinic network saw immediate growth thanks to SEOFAT’s targeted approach.”', name: 'Dr. Robert Allen', role: 'Multi-Specialty Clinic, Florida' },
-        { quote: '“SEOFAT’s verified leads and real-time dashboard transformed our US-based marketing efforts. We can now track conversions and scale confidently.”', name: 'Linda Carter', role: 'Healthcare Technology Provider, Illinois' },
-      ],
     },
     {
       type: 'logos',
@@ -195,15 +202,19 @@ export default {
     },
     {
       type: 'faq',
-      title: 'Frequently Asked Questions',
+      title: 'Frequently Asked Questions About Healthcare Lead Generation',
       questions: [
-        { question: 'What types of healthcare leads do you provide?', answer: 'Our healthcare lead generation services cover patient leads for healthcare providers, such as clinics, hospitals and dental or specialty practices, and B2B healthcare leads for companies that sell to providers. Each campaign is targeted to your specialty, location and goals.' },
-        { question: 'Are your healthcare leads HIPAA and GDPR compliant?', answer: 'Our process is designed to support HIPAA and GDPR obligations: we collect only the information needed, verify each lead and review forms and tracking tags with your team. Your organization stays responsible for its own compliance, so your privacy or legal team should review consent wording, tags and any agreements before launch.' },
-        { question: 'How quickly are healthcare leads delivered?', answer: 'Leads are sent to your inbox or synced to your CRM as soon as they pass verification. Starter plans include delivery to your inbox within 24 hours.' },
-        { question: 'Can I get leads specific to my healthcare niche or location?', answer: 'Yes. Campaigns can be targeted by specialty, service and location and, for B2B healthcare leads, by job role and organization type, depending on your plan.' },
-        { question: 'Do you resell leads to other businesses?', answer: 'No. Healthcare leads delivered to you are exclusive to your business and are not resold or shared with competitors.' },
-        { question: 'What is the difference between patient leads and B2B healthcare leads?', answer: 'Patient leads are people asking about an appointment or treatment, and they convert best with a quick response and easy booking. B2B healthcare leads are decision-makers at hospitals, clinics or practices, and they need longer nurturing because several people are usually involved in a purchase.' },
-        { question: 'How does SEOFAT verify the quality of its leads?', answer: 'Automated checks confirm that contact details are accurate and active, and lead scoring compares each prospect with your ideal patient or customer profile and looks for signs of intent before delivery. If you want to discuss healthcare lead generation services for your practice, use the form below.' },
+        { question: 'What is healthcare lead generation?', answer: 'Healthcare lead generation is the process of attracting and connecting healthcare providers or businesses with potential patients, customers or institutional buyers. It uses channels such as SEO, paid advertising, landing pages and targeted outreach to generate relevant inquiries.' },
+        { question: 'What types of healthcare leads does SEOFAT provide?', answer: 'SEOFAT supports patient leads for clinics, hospitals, dental practices and specialty providers, along with B2B healthcare leads for medical equipment suppliers, healthcare software companies and health technology businesses.' },
+        { question: 'Are your healthcare leads HIPAA and GDPR compliant?', answer: 'Healthcare lead generation campaigns are planned with applicable privacy requirements in mind. HIPAA and GDPR obligations depend on the organizations involved, the data collected and how it is processed. Your organization should review its requirements with its compliance or legal team.' },
+        { question: 'How quickly are healthcare leads delivered?', answer: 'Lead delivery timelines depend on the campaign setup, targeting requirements, lead generation channel and agreed delivery process. Contact SEOFAT to discuss the expected timeline for your campaign.' },
+        { question: 'Can I get leads specific to my healthcare niche or location?', answer: 'Yes. Campaigns can be planned around medical specialties, healthcare services, geographic areas and audience requirements. B2B campaigns can also target organization types and relevant decision-making roles.' },
+        { question: 'How does SEOFAT verify the quality of its leads?', answer: 'Leads are reviewed against agreed contact accuracy, relevance and targeting criteria before delivery. Verification requirements depend on the campaign and the information collected through its forms or outreach process.' },
+        { question: 'Do you resell healthcare leads to other businesses?', answer: 'SEOFAT offers exclusive leads based on the agreed campaign terms. Leads delivered under an exclusive arrangement are not resold to competitors. Confirm the exclusivity conditions in your campaign agreement.' },
+        { question: 'What is the difference between patient leads and B2B healthcare leads?', answer: 'Patient lead generation attracts individuals interested in healthcare services or appointments. B2B healthcare lead generation targets organizations and decision-makers that may purchase medical equipment, software, technology or professional services.' },
+        { question: 'How much do healthcare lead generation services cost?', answer: "SEOFAT's healthcare lead generation packages start at $799. The final cost depends on your target locations, specialty, required lead volume, campaign channels and verification requirements." },
+        { question: 'Can SEO help generate healthcare leads?', answer: "Yes. Healthcare SEO can improve a website's visibility for relevant medical services, specialty and location searches. Organic search can attract visitors researching providers or healthcare solutions, while optimized landing pages help turn relevant visits into inquiries." },
+        { question: 'Do you offer healthcare lead generation services for hospitals?', answer: 'Yes. Campaigns can be tailored for hospitals, multi-specialty centers and other healthcare organizations based on their services, locations and lead requirements.' },
       ],
     },
     { type: 'contact', title: 'Let’s Drive Results Together', texts: ['Fill your requirements to get started!'] },

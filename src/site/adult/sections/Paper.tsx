@@ -49,7 +49,7 @@ export function Paper({ title, texts, points, action }: Of<'paper'>) {
           {points.map((point, index) => (
             <li key={point} className={tilts[index % tilts.length]}>
               <span data-stamp className="grid min-h-18 place-items-center rounded-lg border-[3px] border-[#d81b60] px-3 py-2 text-center font-display text-xl leading-tight text-balance text-[#d81b60] uppercase outline-[1.5px] outline-offset-3 outline-[#d81b60] lg:min-h-24">
-                {point}
+                <Rich text={point} />
               </span>
             </li>
           ))}
