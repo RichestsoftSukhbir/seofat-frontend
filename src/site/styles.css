@@ -432,3 +432,10 @@ body:has([data-light-start]) header[data-clear] {
     filter: blur(0) brightness(1);
   }
 }
+
+/* Footer: the line under the lit place fills, then the next place follows. */
+@keyframes footer-place {
+  from {
+    transform: scaleX(0);
+  }
+}

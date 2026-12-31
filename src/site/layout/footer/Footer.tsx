@@ -14,12 +14,17 @@ export function Footer() {
         <p className="text-lead text-white/80">{footer.line}</p>
         <CopyEmail email={footer.email} />
 
-        <div className="mt-14 flex flex-col gap-12 border-t border-white/15 pt-10 lg:mt-20 lg:flex-row lg:justify-between lg:gap-20 lg:pt-14">
-          <a href={footer.phone.href} className="self-start text-subhead font-semibold underline decoration-transparent decoration-2 underline-offset-8 transition-colors duration-300 hover:decoration-lime">
-            {footer.phone.label}
-          </a>
+        <div className="mt-14 flex flex-col gap-12 border-t border-white/15 pt-10 lg:mt-20 lg:pt-14 xl:flex-row xl:justify-between xl:gap-20">
+          <div className="xl:min-w-0 xl:max-w-3xl xl:flex-1">
+            <a href={footer.phone.href} className="inline-block text-subhead font-semibold underline decoration-transparent decoration-2 underline-offset-8 transition-colors duration-300 hover:decoration-lime">
+              {footer.phone.label}
+            </a>
+            <div className="mt-10 lg:mt-12">
+              <Locations />
+            </div>
+          </div>
 
-          <nav aria-label="Footer" className="group/links grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 xl:gap-x-20">
+          <nav aria-label="Footer" className="group/links grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 xl:gap-x-12 2xl:gap-x-20">
             {footer.columns.map(({ title, links }) => (
               <div key={title}>
                 <p className="text-base font-semibold">{title}</p>
@@ -40,8 +45,6 @@ export function Footer() {
             ))}
           </nav>
         </div>
-
-        <Locations />
       </div>
 
       {/* The letters follow this block: they are complete exactly when the page ends. */}
