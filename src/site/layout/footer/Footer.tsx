@@ -1,6 +1,7 @@
 import { footer } from '@/site/content/footer';
 import { BigLogo } from './BigLogo';
 import { CopyEmail } from './CopyEmail';
+import { Locations } from './Locations';
 import { ToTop } from './ToTop';
 
 const outside = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
@@ -40,23 +41,7 @@ export function Footer() {
           </nav>
         </div>
 
-        <section aria-label="Locations in the USA" className="mt-14 border-t border-white/15 pt-10 lg:mt-20 lg:pt-14">
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-x-10">
-            {footer.locations.map(({ place, address }) => (
-              <li key={place}>
-                <p className="font-display text-[clamp(1.625rem,2.6vw,3rem)] leading-[1.1]">{place}</p>
-                <address className="mt-3 text-base text-white/75 not-italic sm:text-body">
-                  {address.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                  <span className="block">USA</span>
-                </address>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <Locations />
       </div>
 
       {/* The letters follow this block: they are complete exactly when the page ends. */}

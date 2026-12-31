@@ -19,7 +19,7 @@ for (const file of readdirSync(folder).filter((name) => /\.(png|jpe?g)$/.test(na
   // Already done.
   if (existsSync(`${out}.avif`) && statSync(`${out}.avif`).mtimeMs > statSync(join(folder, file)).mtimeMs) continue;
   const cut = join(folder, file);
-  let image = sharp(cut).resize({ width: widths[photo.shape], withoutEnlargement: true });
+  let image = sharp(cut).resize({ width: photo.folder === 'footer' ? 720 : widths[photo.shape], withoutEnlargement: true });
   // Wide openings: the empty wall on the left grows, so that big screens show the whole picture.
   if (photo.shape === 'wide') {
     const { width, height } = await sharp(cut).metadata();
