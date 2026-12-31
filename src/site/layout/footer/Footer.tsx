@@ -11,22 +11,21 @@ export function Footer() {
   return (
     <footer className="relative overflow-clip bg-[#0c0f16] text-white [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-lime">
       <div className="px-5 pt-20 md:px-12 lg:pt-32">
-        <p className="text-lead text-white/80">{footer.line}</p>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3">
+          <p className="text-lead text-white/80">{footer.line}</p>
+          <a href={footer.phone.href} className="inline-flex min-h-11 items-center text-subhead font-semibold underline decoration-transparent decoration-2 underline-offset-8 transition-colors duration-300 hover:decoration-lime">
+            {footer.phone.label}
+          </a>
+        </div>
         <CopyEmail email={footer.email} />
 
-        <div className="mt-14 flex flex-col gap-12 border-t border-white/15 pt-10 lg:mt-20 lg:pt-14 xl:flex-row xl:justify-between xl:gap-20">
-          <div className="xl:min-w-0 xl:max-w-3xl xl:flex-1">
-            <a href={footer.phone.href} className="inline-block text-subhead font-semibold underline decoration-transparent decoration-2 underline-offset-8 transition-colors duration-300 hover:decoration-lime">
-              {footer.phone.label}
-            </a>
-            <div className="mt-10 lg:mt-12">
-              <Locations />
-            </div>
-          </div>
+        <div className="mt-14 lg:mt-20">
+          <Locations />
 
-          <nav aria-label="Footer" className="group/links grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 xl:gap-x-12 2xl:gap-x-20">
+          {/* Same columns as the cards above, so every list starts under its card. */}
+          <nav aria-label="Footer" className="group/links mt-12 grid grid-cols-2 gap-x-3 gap-y-10 px-3.5 sm:grid-cols-4 sm:gap-x-5 sm:px-0 lg:mt-14">
             {footer.columns.map(({ title, links }) => (
-              <div key={title}>
+              <div key={title} className="sm:pl-7">
                 <p className="text-base font-semibold">{title}</p>
                 <ul className="mt-3">
                   {links.map(([label, href]) => (
