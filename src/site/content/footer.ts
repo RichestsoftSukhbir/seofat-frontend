@@ -48,12 +48,12 @@ export const footer = {
     },
   ] as { title: string; links: Link[] }[],
   /** Addresses from the live footer. There the place names sit beside the wrong addresses; here each name follows its address. */
-  locationsTitle: 'Find us in the USA',
+  locationsTitle: 'Locations in the USA',
   locations: [
-    { place: 'Silicon Valley', picture: 'valley-dusk', address: ['Santa Clara St,', 'San Jose, CA 95113'] },
-    { place: 'New York', picture: 'york-dusk', address: ['8th Ave,', 'New York, NY 10001'] },
-    { place: 'Texas', picture: 'texas-dusk', address: ['Business Towers,', 'Helotes, TX 78023'] },
-    { place: 'California', picture: 'palm-dusk', address: ['Business Bay,', 'Irvine, CA 92612'] },
+    { place: 'Silicon Valley', icon: 'valley-tower', address: ['Santa Clara St,', 'San Jose, CA 95113'] },
+    { place: 'New York', icon: 'york-liberty', address: ['8th Ave,', 'New York, NY 10001'] },
+    { place: 'Texas', icon: 'texas-hall', address: ['Business Towers,', 'Helotes, TX 78023'] },
+    { place: 'California', icon: 'state-dome', address: ['Business Bay,', 'Irvine, CA 92612'] },
   ],
   privacy: ['Privacy policy', '/privacy-policy/'] as Link,
 };
