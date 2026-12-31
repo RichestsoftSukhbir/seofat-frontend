@@ -111,6 +111,13 @@ body:has([data-light-start]) header[data-clear] {
   }
 }
 
+/* A point takes a drop: ui/DropPoint.tsx */
+@keyframes splash {
+  25% { scale: 1.16 0.88; }
+  55% { scale: 0.94 1.08; }
+  80% { scale: 1.03 0.98; }
+}
+
 @keyframes logo-rise {
   from {
     transform: translateY(130px);

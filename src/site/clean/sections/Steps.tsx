@@ -2,7 +2,8 @@
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import { DropPoint } from '@/site/ui/DropPoint';
 import { RevealHeadline } from '@/site/ui/RevealHeadline';
 import { Rich } from '@/site/ui/Rich';
 import { useSectionMotion } from '@/site/ui/useSectionMotion';
@@ -10,18 +11,20 @@ import type { CleanOf } from '../types';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** The steps of a process. A lime line is drawn down the page; every number that it reaches lights up and its text comes in. The picture stays beside it. */
+/** The steps of a process. The numbers are one connected shape: a drop runs down to every number that is reached, and its text comes in. The picture stays beside it. */
 export function Steps({ title, text, image, items, end }: CleanOf<'steps'>) {
   const root = useRef<HTMLElement>(null);
+  const [reached, setReached] = useState(0);
 
   useSectionMotion(
     () => {
+      gsap.utils.toArray<HTMLElement>('[data-step]', root.current).forEach((step, index) => {
+        ScrollTrigger.create({ trigger: step, start: 'top 62%', onEnter: () => setReached(index + 1), onLeaveBack: () => setReached(index) });
+      });
       gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('[data-line]', { scaleY: 0, transformOrigin: '50% 0', ease: 'none', scrollTrigger: { trigger: '[data-steps]', start: 'top 62%', end: 'bottom 62%', scrub: 0.4 } });
         gsap.from('[data-picture]', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top 95%', end: 'top 20%', scrub: 0.5 } });
         gsap.utils.toArray<HTMLElement>('[data-step]', root.current).forEach((step) => {
           const scrollTrigger = { trigger: step, start: 'top 72%', end: 'top 48%', scrub: 0.4 };
-          gsap.from(step.querySelector('[data-number]'), { color: 'rgb(255 255 255 / 0.45)', scale: 0.6, transformOrigin: '0 50%', ease: 'none', scrollTrigger });
           gsap.from(step.querySelector('[data-words]'), { x: 70, opacity: 0.35, ease: 'none', scrollTrigger });
         });
       });
@@ -43,15 +46,11 @@ export function Steps({ title, text, image, items, end }: CleanOf<'steps'>) {
             <Rich text={text} />
           </p>
         )}
-        <ol data-steps className="relative mt-9 grid gap-9 pl-8 lg:mt-14 lg:gap-14 lg:pl-14">
-          <span aria-hidden className="absolute inset-y-2 left-0 w-1 rounded-full bg-white/15" />
-          <span data-line aria-hidden className="absolute inset-y-2 left-0 w-1 rounded-full bg-lime" />
+        <ol className="mt-9 grid gap-(--gap) [--gap:2.25rem] [--point:3.25rem] lg:mt-14 lg:[--gap:3.5rem] lg:[--point:min(5vw,10svh)]">
           {items.map((item, index) => (
-            <li key={item.title} data-step className="grid grid-cols-[auto_1fr] gap-x-5 lg:gap-x-9">
-              <span data-number aria-hidden className="font-display text-[clamp(3rem,14vw,4.5rem)] leading-none text-lime tabular-nums lg:text-[min(6.4vw,13svh)]">
-                {index + 1}
-              </span>
-              <div data-words>
+            <li key={item.title} data-step className="relative isolate grid grid-cols-[auto_1fr] gap-x-5 lg:gap-x-9">
+              <DropPoint number={index + 1} on={reached > index} next={reached > index + 1} last={index === items.length - 1} />
+              <div data-words className="pt-2 lg:pt-3">
                 <h3 className="text-[1.375rem] leading-tight font-bold lg:text-[clamp(1.5rem,1.9vw,2.4rem)]">{item.title}</h3>
                 <p className="mt-2 leading-normal text-white/85 lg:text-body">{item.text}</p>
               </div>
