@@ -432,3 +432,33 @@ body:has([data-light-start]) header[data-clear] {
     filter: blur(0) brightness(1);
   }
 }
+
+/* Footer: the moving details of the location drawings. */
+@keyframes cross {
+  to {
+    transform: translateX(290px);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateX(14px);
+  }
+}
+@keyframes lamp {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  55%,
+  85% {
+    opacity: 0.15;
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.8deg);
+  }
+}
